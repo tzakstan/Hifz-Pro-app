@@ -453,10 +453,80 @@
     .prev-stop-badge {
       font-size: 11px;
       background: #f8fafc;
-      padding: 5px 10px;
+      padding: 6px 10px;
       border-radius: 6px;
       color: var(--text-muted);
       border: 1px solid var(--border);
+    }
+    .session-plan-badge {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      line-height: 1.4;
+    }
+    .session-plan-badge.has-plan {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef9e7 100%);
+      border: 1px solid #f59e0b;
+      border-left: 3.5px solid #b45309;
+      color: #78350f;
+      font-weight: 600;
+    }
+    .session-plan-badge.fallback-plan {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    .btn-apply-plan {
+      padding: 2px 8px;
+      font-size: 10px;
+      font-weight: 700;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-apply-plan:active {
+      transform: scale(0.96);
+    }
+    .next-session-card {
+      background: linear-gradient(135deg, #fffdf7 0%, #ffffff 100%);
+      border: 1.5px solid #e7dfd3;
+      border-top: 3px solid var(--accent-gold);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-top: 12px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .next-session-field {
+      border-left: 3px solid var(--primary);
+      background: #fcfbf8;
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      border-top: 1px solid #efe8dc;
+      border-right: 1px solid #efe8dc;
+      border-bottom: 1px solid #efe8dc;
+      margin-bottom: 8px;
+    }
+    .next-session-field.ns-murajaat { border-left-color: #0284c7; }
+    .next-session-field.ns-juzhaali { border-left-color: #b45309; }
+    .next-session-field.ns-jadeed { border-left-color: #047857; }
+    .btn-ns-helper {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .btn-ns-helper:hover {
+      background: #f1f5f9;
     }
     .question-card {
       background: #ffffff;
@@ -2303,6 +2373,9 @@
           <!-- Section Form Body -->
           <div id="single-section-container">
             <div id="single-jadeed-fields">
+              <div class="prev-stop-badge session-plan-badge fallback-plan" id="single-jadeed-prev-badge" style="margin-bottom: 10px;">
+                ⏳ Loading session Jadeed plan...
+              </div>
               <div class="form-row" style="grid-template-columns: 1fr 1fr;">
                 <div class="form-group">
                   <label class="form-label">Juz</label>
@@ -2332,6 +2405,9 @@
 
             <!-- Single Murajaat / Juz Haali Fields with Multi-Questions Support & Average Marks -->
             <div id="single-page-only-fields" style="display: none;">
+              <div class="prev-stop-badge session-plan-badge fallback-plan" id="single-revision-prev-badge" style="margin-bottom: 10px;">
+                ⏳ Loading session revision plan...
+              </div>
               <!-- Live Average Marks Summary Banner & Formula for Single Student Entry -->
               <div class="avg-grade-card" id="single-avg-summary" style="display: none; background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%); border: 1.5px solid #22c55e; border-radius: var(--radius-sm); padding: 10px 14px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(34,197,94,0.1);">
                 <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;">
@@ -2422,8 +2498,45 @@
               </button>
             </div>
 
+            <!-- Dedicated Next Session Plan Card (Single Entry) -->
+            <div class="next-session-card" id="single-next-session-card">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 6px;">
+                <div style="display: flex; align-items: center; gap: 6px;">
+                  <span style="font-size: 16px;">📅</span>
+                  <span style="font-weight: 800; font-size: 13px; color: #78350f;">Next Session Plan (للجلسة القادمة)</span>
+                </div>
+                <span style="font-size: 10px; color: #92400e; background: #fef3c7; padding: 2px 8px; border-radius: 12px; font-weight: 700;">
+                  Auto-shown Next Class & in Report
+                </span>
+              </div>
+
+              <div class="next-session-field ns-murajaat">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                  <label class="form-label" style="margin-bottom: 0; font-size: 11px; color: #0369a1;">1. Muraja'at for Next Session</label>
+                  <button type="button" class="btn-ns-helper" onclick="App.autoFillNextSession('single', 'murajaat', 'today')">↺ Use Today's</button>
+                </div>
+                <input type="text" class="form-input" id="single-next-murajaat" placeholder="e.g. Fajr si Amma or Juz 30, Page 593" oninput="App.onNextSessionFieldInput('single')" style="font-size: 12px;">
+              </div>
+
+              <div class="next-session-field ns-juzhaali">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                  <label class="form-label" style="margin-bottom: 0; font-size: 11px; color: #b45309;">2. Juz Haali for Next Session</label>
+                  <button type="button" class="btn-ns-helper" onclick="App.autoFillNextSession('single', 'juzhaali', 'today')">↺ Use Today's</button>
+                </div>
+                <input type="text" class="form-input" id="single-next-juzhaali" placeholder="e.g. Saff si Mujadalah or Juz 28, Page 552" oninput="App.onNextSessionFieldInput('single')" style="font-size: 12px;">
+              </div>
+
+              <div class="next-session-field ns-jadeed" style="margin-bottom: 0;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                  <label class="form-label" style="margin-bottom: 0; font-size: 11px; color: #047857;">3. Jadeed for Next Session</label>
+                  <button type="button" class="btn-ns-helper" onclick="App.autoFillNextSession('single', 'jadeed', 'next')">⏭️ Suggest Next</button>
+                </div>
+                <input type="text" class="form-input" id="single-next-jadeed" placeholder="e.g. Juz 27, Ar-Rahman, Page 533, Ayat 1-15" oninput="App.onNextSessionFieldInput('single')" style="font-size: 12px;">
+              </div>
+            </div>
+
             <!-- Consolidated Daily Report Card in Single Entry -->
-            <div class="card" style="margin-top: 14px; background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%); border: 1.5px solid #22c55e; padding: 14px; border-radius: var(--radius); box-shadow: 0 1px 3px rgba(34,197,94,0.1);">
+            <div class="card" style="margin-top: 12px; background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%); border: 1.5px solid #22c55e; padding: 14px; border-radius: var(--radius); box-shadow: 0 1px 3px rgba(34,197,94,0.1);">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 6px;">
                 <div style="display: flex; align-items: center; gap: 6px;">
                   <span style="font-size: 16px;">📋</span>
@@ -2434,11 +2547,11 @@
                 </span>
               </div>
               <div style="font-size: 11px; color: var(--text-muted); margin-bottom: 10px; line-height: 1.4;">
-                Combines all evaluated sections for today into one systematic report with overall remarks.
+                Combines today's Muraja'at, Juz Haali, Jadeed, and your Next Session Plan into one message.
               </div>
               <div class="form-group" style="margin-bottom: 10px;">
-                <label class="form-label" style="font-size: 11px; font-weight: 700;">Overall Daily Remarks (ملاحظات عامة لليوم):</label>
-                <textarea class="form-input" id="single-overall-remarks" rows="2" placeholder="e.g. Murajat- Fajr si Amma&#10;juzz haali- Saff si Mujadalah&#10;jadeed" style="resize: vertical; font-size: 12px;"></textarea>
+                <label class="form-label" style="font-size: 11px; font-weight: 700;">Optional Overall Daily Remarks (ملاحظات عامة لليوم):</label>
+                <textarea class="form-input" id="single-overall-remarks" rows="2" placeholder="Optional general note or Du'a for parents..." style="resize: vertical; font-size: 12px;"></textarea>
               </div>
               <button type="button" class="btn-primary" id="btn-single-consolidated-report" style="width: 100%; background: #16a34a; border-color: #15803d; font-weight: 800; font-size: 13px; padding: 12px; display: flex; align-items: center; justify-content: center; gap: 8px;" onclick="App.openConsolidatedReportModal('single')">
                 <span>📲</span>
@@ -2514,7 +2627,7 @@
           <span class="section-title">1. Jadeed (New Lesson)</span>
           <span class="grade-pill" id="jadeed-grade-pill">10.0/10</span>
         </div>
-        <div class="prev-stop-badge" id="jadeed-prev-badge" style="margin-bottom: 10px;">
+        <div class="prev-stop-badge session-plan-badge fallback-plan" id="jadeed-prev-badge" style="margin-bottom: 10px;">
           Yesterday: Juz 29, Surah Al-Mulk, Page 562, Ayah 14
         </div>
         
@@ -2579,7 +2692,7 @@
           <span class="grade-pill" id="murajaat-grade-pill">10.0/10</span>
         </div>
 
-        <div class="prev-stop-badge" id="murajaat-prev-badge" style="margin-bottom: 10px;">
+        <div class="prev-stop-badge session-plan-badge fallback-plan" id="murajaat-prev-badge" style="margin-bottom: 10px;">
           Yesterday: Juz 28, Surah Al-Hashr, Page 546
         </div>
 
@@ -2659,6 +2772,10 @@
           </label>
         </div>
 
+        <div class="prev-stop-badge session-plan-badge fallback-plan" id="juzhaali-prev-badge" style="margin-top: 8px; margin-bottom: 6px;">
+          No Juz Haali plan logged for this session yet.
+        </div>
+
         <div id="juzhaali-inputs" style="display: none; margin-top: 10px;">
           <!-- Live Average Marks Summary Banner & Formula -->
           <div class="avg-grade-card" id="juzhaali-avg-summary" style="display: none; background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%); border: 1.5px solid #22c55e; border-radius: var(--radius-sm); padding: 10px 14px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(34,197,94,0.1);">
@@ -2727,16 +2844,48 @@
         </div>
       </div>
 
-      <!-- Target Notes -->
-      <div class="card" style="margin-bottom: 80px;">
-        <label class="form-label" style="margin-bottom: 4px; display: block;">Next Lesson Target</label>
-        <input type="text" class="form-input" id="next-target" placeholder="Target for tomorrow (e.g. Complete Surah Al-Mulk to Ayah 30)">
+      <!-- Dedicated Next Session Plan & General Remarks Card -->
+      <div class="next-session-card" id="tasmee-next-session-card" style="margin-bottom: 14px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 6px;">
+          <div style="display: flex; align-items: center; gap: 6px;">
+            <span style="font-size: 16px;">📅</span>
+            <span style="font-weight: 800; font-size: 13px; color: #78350f;">Next Session Plan (للجلسة القادمة)</span>
+          </div>
+          <span style="font-size: 10px; color: #92400e; background: #fef3c7; padding: 2px 8px; border-radius: 12px; font-weight: 700;">
+            Auto-carried into Next Day's Sections
+          </span>
+        </div>
+
+        <div class="next-session-field ns-murajaat">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+            <label class="form-label" style="margin-bottom: 0; font-size: 11px; color: #0369a1;">1. Muraja'at for Next Session</label>
+            <button type="button" class="btn-ns-helper" onclick="App.autoFillNextSession('tasmee', 'murajaat', 'today')">↺ Use Today's</button>
+          </div>
+          <input type="text" class="form-input" id="tasmee-next-murajaat" placeholder="e.g. Fajr si Amma or Juz 30, Page 593" oninput="App.onNextSessionFieldInput('tasmee')" style="font-size: 12px;">
+        </div>
+
+        <div class="next-session-field ns-juzhaali">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+            <label class="form-label" style="margin-bottom: 0; font-size: 11px; color: #b45309;">2. Juz Haali for Next Session</label>
+            <button type="button" class="btn-ns-helper" onclick="App.autoFillNextSession('tasmee', 'juzhaali', 'today')">↺ Use Today's</button>
+          </div>
+          <input type="text" class="form-input" id="tasmee-next-juzhaali" placeholder="e.g. Saff si Mujadalah or Juz 28, Page 552" oninput="App.onNextSessionFieldInput('tasmee')" style="font-size: 12px;">
+        </div>
+
+        <div class="next-session-field ns-jadeed">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+            <label class="form-label" style="margin-bottom: 0; font-size: 11px; color: #047857;">3. Jadeed for Next Session</label>
+            <button type="button" class="btn-ns-helper" onclick="App.autoFillNextSession('tasmee', 'jadeed', 'next')">⏭️ Suggest Next</button>
+          </div>
+          <input type="text" class="form-input" id="tasmee-next-jadeed" placeholder="e.g. Juz 27, Ar-Rahman, Page 533, Ayat 1-15" oninput="App.onNextSessionFieldInput('tasmee')" style="font-size: 12px;">
+        </div>
+
         <div class="form-group" style="margin-top: 10px; margin-bottom: 4px;">
           <label class="form-label" style="display: flex; justify-content: space-between; align-items: center; font-size: 11px;">
-            <span>Overall Daily Remarks (ملاحظات عامة لليوم)</span>
+            <span>Optional Overall Daily Remarks (ملاحظات عامة لليوم)</span>
             <span style="font-size: 10px; color: var(--text-muted);">Shared in Consolidated Report</span>
           </label>
-          <textarea class="form-input" id="tasmee-overall-remarks" rows="2" placeholder="e.g. Murajat- Fajr si Amma&#10;juzz haali- Saff si Mujadalah&#10;jadeed" style="resize: vertical; font-size: 12px;"></textarea>
+          <textarea class="form-input" id="tasmee-overall-remarks" rows="2" placeholder="Optional general remarks or Du'a..." style="resize: vertical; font-size: 12px;"></textarea>
         </div>
       </div>
 
@@ -6303,6 +6452,374 @@ ${exam.overallRemarks.trim()}
         return s || "Surah";
       },
 
+      // ---------------------------------------------------------
+      // NEXT SESSION PLAN & PER-SECTION CARRYOVER ENGINE
+      // ---------------------------------------------------------
+      getTodayDateKey(d = new Date()) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      },
+
+      escapeHtmlStr(str) {
+        if (!str) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      },
+
+      syncStudentSessionRollover(st) {
+        if (!st) return;
+        const todayKey = this.getTodayDateKey();
+        if (st.nextSession && st.nextSession.loggedDayKey && st.nextSession.loggedDayKey !== todayKey) {
+          const ns = st.nextSession;
+          const prevPlan = st.currentSessionPlan || {};
+          const hasAny = Boolean((ns.murajaat && ns.murajaat.trim()) || (ns.juzhaali && ns.juzhaali.trim()) || (ns.jadeed && ns.jadeed.trim()));
+          if (hasAny) {
+            st.currentSessionPlan = {
+              murajaat: (ns.murajaat && ns.murajaat.trim()) ? ns.murajaat.trim() : (prevPlan.murajaat || ''),
+              juzhaali: (ns.juzhaali && ns.juzhaali.trim()) ? ns.juzhaali.trim() : (prevPlan.juzhaali || ''),
+              jadeed: (ns.jadeed && ns.jadeed.trim()) ? ns.jadeed.trim() : (prevPlan.jadeed || ''),
+              jadeedMeta: (ns.jadeed && ns.jadeed.trim()) ? (ns.jadeedMeta || null) : (prevPlan.jadeedMeta || null),
+              murajaatMeta: (ns.murajaat && ns.murajaat.trim()) ? (ns.murajaatMeta || null) : (prevPlan.murajaatMeta || null),
+              juzhaaliMeta: (ns.juzhaali && ns.juzhaali.trim()) ? (ns.juzhaaliMeta || null) : (prevPlan.juzhaaliMeta || null),
+              loggedDate: ns.loggedDate || ns.loggedDayKey,
+              loggedDayKey: ns.loggedDayKey
+            };
+          }
+          st.nextSession = {
+            murajaat: '',
+            juzhaali: '',
+            jadeed: '',
+            jadeedMeta: null,
+            murajaatMeta: null,
+            juzhaaliMeta: null,
+            loggedDate: '',
+            loggedDayKey: todayKey
+          };
+          this.saveStudents();
+        }
+      },
+
+      getLastRecordForSection(st, secType) {
+        if (!st || !Array.isArray(this.records)) return null;
+        const cleanStName = (st.name || '').replace(/\s+\.\s*/g, ' ').trim().toLowerCase();
+        return this.records.find(r => {
+          const recName = (r.studentName || '').replace(/\s+\.\s*/g, ' ').trim().toLowerCase();
+          const nameMatch = (recName === cleanStName) || (r.its && st.its && r.its === st.its);
+          if (!nameMatch) return false;
+          const sec = (r.section || '').toUpperCase();
+          if (secType === 'jadeed') return sec === 'JADEED';
+          if (secType === 'murajaat') return sec.includes('MURAJA');
+          if (secType === 'juzhaali') return sec.includes('JUZ') && sec.includes('HAALI');
+          return false;
+        }) || null;
+      },
+
+      renderSessionCarryoverBadge(badgeId, st, secType, contextMode = 'tasmee') {
+        const el = document.getElementById(badgeId);
+        if (!el) return;
+        if (!st) {
+          el.className = 'prev-stop-badge session-plan-badge fallback-plan';
+          el.textContent = 'Select a student to view session details.';
+          return;
+        }
+        this.syncStudentSessionRollover(st);
+        const plan = st.currentSessionPlan || {};
+        const planText = plan[secType];
+        const secLabel = secType === 'jadeed' ? 'Jadeed' : (secType === 'murajaat' ? "Muraja'at" : 'Juz Haali');
+
+        if (planText && planText.trim()) {
+          el.className = 'prev-stop-badge session-plan-badge has-plan';
+          const dateLabel = plan.loggedDate ? ` (${this.escapeHtmlStr(plan.loggedDate)})` : '';
+          const metaKey = `${secType}Meta`;
+          const canApply = Boolean(plan[metaKey]) || /Juz\s+\d+|Page\s+\d+|P\.\s*\d+/i.test(planText);
+          el.innerHTML = `
+            <span>📌 <strong>Logged for This Session${dateLabel}:</strong> ${this.escapeHtmlStr(planText)}</span>
+            ${canApply ? `<button type="button" class="btn-apply-plan" onclick="App.applySessionPlanToForm('${secType}', '${contextMode}')">Apply ✓</button>` : ''}
+          `;
+        } else {
+          el.className = 'prev-stop-badge session-plan-badge fallback-plan';
+          if (secType === 'jadeed') {
+            const lastRec = this.getLastRecordForSection(st, 'jadeed');
+            if (lastRec && lastRec.details) {
+              el.innerHTML = `<span>🕒 <strong>Last Jadeed (${this.escapeHtmlStr(lastRec.date)}):</strong> ${this.escapeHtmlStr(lastRec.details)}</span>`;
+            } else {
+              el.textContent = `Yesterday: Juz ${st.curJuz || 29}, Page ${st.curPage || 562}, Ayah ${st.curAyah || 1}`;
+            }
+          } else {
+            const lastRec = this.getLastRecordForSection(st, secType);
+            if (lastRec && lastRec.details) {
+              el.innerHTML = `<span>🕒 <strong>Last ${secLabel} (${this.escapeHtmlStr(lastRec.date)}):</strong> ${this.escapeHtmlStr(lastRec.details)}</span>`;
+            } else {
+              el.textContent = `No previous ${secLabel} plan logged for this session yet.`;
+            }
+          }
+        }
+      },
+
+      renderSingleRevisionCarryoverBadge(st = null) {
+        if (!st) {
+          const idx = parseInt(document.getElementById('single-student-select')?.value, 10);
+          st = !isNaN(idx) ? this.students[idx] : null;
+        }
+        const secType = (this.currentSingleSection === 'juzhaali') ? 'juzhaali' : 'murajaat';
+        this.renderSessionCarryoverBadge('single-revision-prev-badge', st, secType, 'single');
+      },
+
+      safeSetSelectValue(el, val) {
+        if (!el || val === null || val === undefined || val === '') return false;
+        const targetStr = String(val);
+        const exists = Array.from(el.options).some(o => String(o.value) === targetStr);
+        if (exists) {
+          el.value = targetStr;
+          return true;
+        }
+        return false;
+      },
+
+      parseMetaFromText(text) {
+        if (!text) return null;
+        const mJuz = text.match(/Juz\s*(\d+)/i);
+        const mPage = text.match(/(?:Page|P\.?)\s*(\d+)/i);
+        const mAyah = text.match(/Ayat?\s*(\d+)/i);
+        const juz = mJuz ? parseInt(mJuz[1], 10) : null;
+        const page = mPage ? parseInt(mPage[1], 10) : null;
+        const startAyah = mAyah ? parseInt(mAyah[1], 10) : null;
+
+        // Fuzzy transliteration normalizer (handles Ar-Rahman vs Ar-Rahmaan, Al-Bayinah vs Al-Bayyina, etc.)
+        const norm = (str) => String(str || '')
+          .toLowerCase()
+          .replace(/['`\-_\s]+/g, '')
+          .replace(/aa/g, 'a')
+          .replace(/ee|ii|yy/g, 'i')
+          .replace(/oo|uu/g, 'u');
+
+        let surah = null;
+        if (typeof QURAN_DATA !== 'undefined' && Array.isArray(QURAN_DATA.surahs)) {
+          const lower = text.toLowerCase();
+          const normText = norm(text);
+          let found = QURAN_DATA.surahs.find(s => lower.includes(s.name.toLowerCase()));
+          if (!found) {
+            found = QURAN_DATA.surahs.find(s => normText.includes(norm(s.name)));
+          }
+          if (found) surah = found.number;
+        }
+        // Fallback: derive surah from pageSurahAyahs map if page is specified
+        if (!surah && page && typeof QURAN_DATA !== 'undefined' && QURAN_DATA.pageSurahAyahs) {
+          const pMap = QURAN_DATA.pageSurahAyahs[String(page)];
+          if (pMap) {
+            const keys = Object.keys(pMap);
+            if (keys.length > 0) surah = parseInt(keys[0], 10);
+          }
+        }
+        if (!juz && !surah && !page) return null;
+        return { juz, surah, page, startAyah };
+      },
+
+      applySessionPlanToForm(secType, contextMode = 'tasmee') {
+        const st = (contextMode === 'single')
+          ? this.students[parseInt(document.getElementById('single-student-select')?.value, 10)]
+          : this.students[this.currentIndex];
+        if (!st || !st.currentSessionPlan) return;
+
+        const plan = st.currentSessionPlan;
+        const meta = plan[`${secType}Meta`] || this.parseMetaFromText(plan[secType] || '');
+        if (!meta) {
+          this.showMilestoneToast("ℹ️ Info", "Plan text doesn't specify Juz/Page numbers.");
+          return;
+        }
+
+        if (secType === 'jadeed') {
+          const prefix = (contextMode === 'single') ? 'single' : 'jadeed';
+          const juzEl = document.getElementById(`${prefix}-juz`);
+          if (juzEl && meta.juz && this.safeSetSelectValue(juzEl, meta.juz)) {
+            if (prefix === 'single') this.onSingleJuzChange(); else this.onJadeedJuzChange();
+          }
+          const surahEl = document.getElementById(`${prefix}-surah`);
+          if (surahEl && meta.surah && this.safeSetSelectValue(surahEl, meta.surah)) {
+            if (prefix === 'single') this.onSingleSurahChange(); else this.onJadeedSurahChange();
+          }
+          const pageEl = document.getElementById(`${prefix}-page-select`);
+          if (pageEl && meta.page && this.safeSetSelectValue(pageEl, meta.page)) {
+            if (prefix === 'single') this.onSinglePageChange(); else this.onJadeedPageChange();
+          }
+          const startEl = document.getElementById(`${prefix}-start-ayah-select`);
+          if (startEl && meta.startAyah) {
+            this.safeSetSelectValue(startEl, meta.startAyah);
+          }
+        } else {
+          const secKey = (contextMode === 'single')
+            ? (secType === 'murajaat' ? 'singleMurajaat' : 'singleJuzhaali')
+            : secType;
+          const list = this.getQuestionsList(secKey);
+          const q = list[0];
+          if (q) {
+            if (meta.juz) q.juz = meta.juz;
+            if (meta.surah) {
+              q.surah = meta.surah;
+              const sObj = QuranFilters.getSurah(meta.surah);
+              if (sObj) q.surahName = sObj.name;
+            } else if (meta.juz) {
+              const surahs = QuranFilters.getSurahsForJuz(meta.juz);
+              if (surahs[0]) {
+                q.surah = surahs[0].surah;
+                q.surahName = surahs[0].name;
+              }
+            }
+            if (meta.page) q.page = meta.page;
+          }
+          if (contextMode === 'tasmee' && secType === 'juzhaali') {
+            const skipEl = document.getElementById('juzhaali-skip');
+            if (skipEl && skipEl.checked) {
+              skipEl.checked = false;
+              this.toggleJuzHaaliSkip();
+            }
+          }
+          this.renderQuestionsUI(secKey);
+        }
+        this.triggerHaptic('light');
+        this.showMilestoneToast("✓ Plan Applied", `Pre-filled ${secType} portion from session plan.`);
+      },
+
+      loadNextSessionFieldsUI(st, source = 'tasmee') {
+        const prefix = (source === 'single') ? 'single-next' : 'tasmee-next';
+        const mEl = document.getElementById(`${prefix}-murajaat`);
+        const jhEl = document.getElementById(`${prefix}-juzhaali`);
+        const jEl = document.getElementById(`${prefix}-jadeed`);
+
+        if (!st) {
+          if (mEl) mEl.value = '';
+          if (jhEl) jhEl.value = '';
+          if (jEl) jEl.value = '';
+          return;
+        }
+        this.syncStudentSessionRollover(st);
+        const ns = st.nextSession || {};
+        if (mEl) mEl.value = ns.murajaat || '';
+        if (jhEl) jhEl.value = ns.juzhaali || '';
+        if (jEl) jEl.value = ns.jadeed || '';
+      },
+
+      onNextSessionFieldInput(source = 'tasmee') {
+        let st = null;
+        if (source === 'single') {
+          const idx = parseInt(document.getElementById('single-student-select')?.value, 10);
+          st = !isNaN(idx) ? this.students[idx] : null;
+        } else {
+          st = this.students[this.currentIndex];
+        }
+        if (!st) return;
+
+        const prefix = (source === 'single') ? 'single-next' : 'tasmee-next';
+        const mVal = document.getElementById(`${prefix}-murajaat`)?.value || '';
+        const jhVal = document.getElementById(`${prefix}-juzhaali`)?.value || '';
+        const jVal = document.getElementById(`${prefix}-jadeed`)?.value || '';
+
+        const dateStr = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+        const todayKey = this.getTodayDateKey();
+        const prev = st.nextSession || {};
+
+        st.nextSession = {
+          murajaat: mVal,
+          juzhaali: jhVal,
+          jadeed: jVal,
+          jadeedMeta: (jVal.trim() === (prev.jadeed || '').trim()) ? (prev.jadeedMeta || null) : this.parseMetaFromText(jVal),
+          murajaatMeta: (mVal.trim() === (prev.murajaat || '').trim()) ? (prev.murajaatMeta || null) : this.parseMetaFromText(mVal),
+          juzhaaliMeta: (jhVal.trim() === (prev.juzhaali || '').trim()) ? (prev.juzhaaliMeta || null) : this.parseMetaFromText(jhVal),
+          loggedDate: dateStr,
+          loggedDayKey: todayKey
+        };
+        this.saveStudents();
+      },
+
+      autoFillNextSession(source = 'tasmee', sec = 'jadeed', mode = 'next') {
+        const st = (source === 'single')
+          ? this.students[parseInt(document.getElementById('single-student-select')?.value, 10)]
+          : this.students[this.currentIndex];
+        if (!st) return;
+
+        const prefix = (source === 'single') ? 'single-next' : 'tasmee-next';
+        const dateStr = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+        const todayKey = this.getTodayDateKey();
+        if (!st.nextSession) st.nextSession = {};
+
+        if (sec === 'murajaat' || sec === 'juzhaali') {
+          const secKey = (source === 'single')
+            ? (sec === 'murajaat' ? 'singleMurajaat' : 'singleJuzhaali')
+            : sec;
+          const qList = this.getQuestionsList(secKey);
+          const q = qList[0];
+          if (q) {
+            const sName = this.cleanSystematicSurah(q.surahName || (QuranFilters.getSurah(q.surah)?.name || 'Surah'));
+            const text = qList.length > 1
+              ? qList.map(item => `Juz ${item.juz}, ${this.cleanSystematicSurah(item.surahName)}, Page ${item.page}`).join(' + ')
+              : `Juz ${q.juz}, ${sName}, Page ${q.page}`;
+            const inputEl = document.getElementById(`${prefix}-${sec}`);
+            if (inputEl) inputEl.value = text;
+            st.nextSession[sec] = text;
+            st.nextSession[`${sec}Meta`] = { juz: q.juz, surah: q.surah, page: q.page };
+          }
+        } else if (sec === 'jadeed') {
+          const pfx = (source === 'single') ? 'single' : 'jadeed';
+          const jJuz = parseInt(document.getElementById(`${pfx}-juz`)?.value || 29, 10);
+          const jSurah = parseInt(document.getElementById(`${pfx}-surah`)?.value || 67, 10);
+          const jPage = parseInt(document.getElementById(`${pfx}-page-select`)?.value || 562, 10);
+          const jEnd = parseInt(document.getElementById(`${pfx}-end-ayah-select`)?.value || 1, 10);
+
+          const curAyahs = QuranFilters.getAyahsForPageAndSurah(jPage, jSurah);
+          const maxAyahOnPage = curAyahs && curAyahs.length ? curAyahs[curAyahs.length - 1] : jEnd;
+
+          let nJuz = jJuz;
+          let nSurah = jSurah;
+          let nPage = jPage;
+          let nStartAyah = jEnd + 1;
+
+          if (jEnd >= maxAyahOnPage) {
+            const sPages = QuranFilters.getPagesForSurah(jSurah);
+            const pIdx = sPages.indexOf(jPage);
+            if (pIdx !== -1 && pIdx < sPages.length - 1) {
+              nPage = sPages[pIdx + 1];
+              const nextAyahs = QuranFilters.getAyahsForPageAndSurah(nPage, jSurah);
+              nStartAyah = nextAyahs[0] || 1;
+            } else {
+              // Next Surah
+              const surahsInJuz = QuranFilters.getSurahsForJuz(jJuz);
+              const sIdx = surahsInJuz.findIndex(s => s.surah === jSurah);
+              if (sIdx !== -1 && sIdx < surahsInJuz.length - 1) {
+                nSurah = surahsInJuz[sIdx + 1].surah;
+                nPage = QuranFilters.getPagesForSurah(nSurah)[0] || (jPage + 1);
+                nStartAyah = 1;
+              } else if (jJuz < 30) {
+                nJuz = jJuz + 1;
+                const nextJuzSurahs = QuranFilters.getSurahsForJuz(nJuz);
+                nSurah = nextJuzSurahs[0] ? nextJuzSurahs[0].surah : Math.min(114, jSurah + 1);
+                nPage = QuranFilters.getPagesForSurah(nSurah)[0] || (jPage + 1);
+                nStartAyah = 1;
+              } else {
+                nStartAyah = 1;
+              }
+            }
+          }
+
+          const sObj = QuranFilters.getSurah(nSurah);
+          const sName = this.cleanSystematicSurah(sObj ? sObj.name : 'Surah');
+          const text = `Juz ${nJuz}, ${sName}, Page ${nPage}, from Ayah ${nStartAyah}`;
+          const inputEl = document.getElementById(`${prefix}-jadeed`);
+          if (inputEl) inputEl.value = text;
+          st.nextSession.jadeed = text;
+          st.nextSession.jadeedMeta = { juz: nJuz, surah: nSurah, surahName: sName, page: nPage, startAyah: nStartAyah };
+        }
+
+        st.nextSession.loggedDate = dateStr;
+        st.nextSession.loggedDayKey = todayKey;
+        this.saveStudents();
+        this.triggerHaptic('light');
+      },
+
       getStudentTodaySectionsData(st, source = 'single') {
         const todayStr = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
         const cleanStName = st.name.replace(/\s+\.\s*/g, ' ').trim();
@@ -6317,8 +6834,21 @@ ${exam.overallRemarks.trim()}
           murajaat: null,
           juzhaali: null,
           jadeed: null,
+          nextSession: {
+            murajaat: "",
+            juzhaali: "",
+            jadeed: ""
+          },
           overallRemarks: ""
         };
+
+        // Pre-fill nextSession from student's saved nextSession (if for today/active draft)
+        this.syncStudentSessionRollover(st);
+        if (st.nextSession) {
+          data.nextSession.murajaat = st.nextSession.murajaat || "";
+          data.nextSession.juzhaali = st.nextSession.juzhaali || "";
+          data.nextSession.jadeed = st.nextSession.jadeed || "";
+        }
 
         // 1. Check saved records for Muraja'at
         const mRec = todayRecs.find(r => (r.section || '').toUpperCase().includes('MURAJA'));
@@ -6437,6 +6967,13 @@ ${exam.overallRemarks.trim()}
 
           const tOverall = document.getElementById('tasmee-overall-remarks') ? document.getElementById('tasmee-overall-remarks').value : '';
           if (tOverall.trim()) data.overallRemarks = tOverall.trim();
+
+          const tNextM = document.getElementById('tasmee-next-murajaat')?.value || '';
+          const tNextJH = document.getElementById('tasmee-next-juzhaali')?.value || '';
+          const tNextJ = document.getElementById('tasmee-next-jadeed')?.value || '';
+          if (tNextM.trim()) data.nextSession.murajaat = tNextM.trim();
+          if (tNextJH.trim()) data.nextSession.juzhaali = tNextJH.trim();
+          if (tNextJ.trim()) data.nextSession.jadeed = tNextJ.trim();
         }
 
         if (source === 'single') {
@@ -6477,6 +7014,13 @@ ${exam.overallRemarks.trim()}
 
             const sOverall = document.getElementById('single-overall-remarks') ? document.getElementById('single-overall-remarks').value : '';
             if (sOverall.trim()) data.overallRemarks = sOverall.trim();
+
+            const sNextM = document.getElementById('single-next-murajaat')?.value || '';
+            const sNextJH = document.getElementById('single-next-juzhaali')?.value || '';
+            const sNextJ = document.getElementById('single-next-jadeed')?.value || '';
+            if (sNextM.trim()) data.nextSession.murajaat = sNextM.trim();
+            if (sNextJH.trim()) data.nextSession.juzhaali = sNextJH.trim();
+            if (sNextJ.trim()) data.nextSession.jadeed = sNextJ.trim();
           }
         }
 
@@ -6539,7 +7083,16 @@ ${exam.overallRemarks.trim()}
                  `Jadeed Remarks: ${sectionsData.jadeed.remarks || 'no remarks'}\n`;
         }
 
-        // 4. Overall Remarks
+        // 4. Next Session Plan (Murajaat, Juz Haali, Jadeed)
+        const ns = sectionsData.nextSession || {};
+        if ((ns.murajaat && ns.murajaat.trim()) || (ns.juzhaali && ns.juzhaali.trim()) || (ns.jadeed && ns.jadeed.trim())) {
+          msg += `\nNext Session:\n`;
+          if (ns.murajaat && ns.murajaat.trim()) msg += `* Murajaat: ${ns.murajaat.trim()}\n`;
+          if (ns.juzhaali && ns.juzhaali.trim()) msg += `* Juz Haali: ${ns.juzhaali.trim()}\n`;
+          if (ns.jadeed && ns.jadeed.trim()) msg += `* Jadeed: ${ns.jadeed.trim()}\n`;
+        }
+
+        // 5. Overall Remarks
         const finalOverall = (customOverallRemarks || sectionsData.overallRemarks || '').trim();
         if (finalOverall) {
           msg += `\nOverall Remarks:\n${finalOverall}\n`;
@@ -6567,6 +7120,7 @@ ${exam.overallRemarks.trim()}
 
         this._consolidatedTargetStudent = st;
         this._consolidatedTargetPhone = st.phone;
+        this._consolidatedSource = source;
 
         // Gather sections data
         const secData = this.getStudentTodaySectionsData(st, source);
@@ -6615,6 +7169,14 @@ ${exam.overallRemarks.trim()}
           }
         }
 
+        // Next session inputs prefill
+        const nsM = document.getElementById('consolidated-next-murajaat');
+        const nsJH = document.getElementById('consolidated-next-juzhaali');
+        const nsJ = document.getElementById('consolidated-next-jadeed');
+        if (nsM) nsM.value = (secData.nextSession && secData.nextSession.murajaat) || "";
+        if (nsJH) nsJH.value = (secData.nextSession && secData.nextSession.juzhaali) || "";
+        if (nsJ) nsJ.value = (secData.nextSession && secData.nextSession.jadeed) || "";
+
         // Remarks input prefill
         const remarksArea = document.getElementById('consolidated-overall-remarks');
         if (remarksArea) {
@@ -6631,6 +7193,16 @@ ${exam.overallRemarks.trim()}
       closeConsolidatedReportModal() {
         const modal = document.getElementById('consolidated-report-modal');
         if (modal) modal.style.display = 'none';
+      },
+
+      onConsolidatedNextSessionChange() {
+        if (this._consolidatedSectionsData) {
+          if (!this._consolidatedSectionsData.nextSession) this._consolidatedSectionsData.nextSession = {};
+          this._consolidatedSectionsData.nextSession.murajaat = document.getElementById('consolidated-next-murajaat')?.value || '';
+          this._consolidatedSectionsData.nextSession.juzhaali = document.getElementById('consolidated-next-juzhaali')?.value || '';
+          this._consolidatedSectionsData.nextSession.jadeed = document.getElementById('consolidated-next-jadeed')?.value || '';
+        }
+        this.updateConsolidatedPreview();
       },
 
       onConsolidatedRemarksChange(val) {
@@ -6670,11 +7242,48 @@ ${exam.overallRemarks.trim()}
         const remarksArea = document.getElementById('consolidated-overall-remarks');
         const customRemarks = remarksArea ? remarksArea.value.trim() : "";
 
-        // Also sync overall remarks back to UI inputs if open
+        // Also sync overall remarks & next session plan back to student and UI inputs
         const singleRem = document.getElementById('single-overall-remarks');
         if (singleRem) singleRem.value = customRemarks;
         const tasmeeRem = document.getElementById('tasmee-overall-remarks');
         if (tasmeeRem) tasmeeRem.value = customRemarks;
+
+        const cNextM = document.getElementById('consolidated-next-murajaat')?.value || '';
+        const cNextJH = document.getElementById('consolidated-next-juzhaali')?.value || '';
+        const cNextJ = document.getElementById('consolidated-next-jadeed')?.value || '';
+
+        if (this._consolidatedTargetStudent) {
+          const st = this._consolidatedTargetStudent;
+          const dateStr = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+          const todayKey = this.getTodayDateKey();
+          const prev = st.nextSession || {};
+          st.nextSession = {
+            murajaat: cNextM.trim(),
+            juzhaali: cNextJH.trim(),
+            jadeed: cNextJ.trim(),
+            jadeedMeta: (cNextJ.trim() === (prev.jadeed || '').trim()) ? (prev.jadeedMeta || null) : this.parseMetaFromText(cNextJ),
+            murajaatMeta: (cNextM.trim() === (prev.murajaat || '').trim()) ? (prev.murajaatMeta || null) : this.parseMetaFromText(cNextM),
+            juzhaaliMeta: (cNextJH.trim() === (prev.juzhaali || '').trim()) ? (prev.juzhaaliMeta || null) : this.parseMetaFromText(cNextJH),
+            loggedDate: dateStr,
+            loggedDayKey: todayKey
+          };
+          this.saveStudents();
+
+          // Sync visible inputs back if open
+          const sNM = document.getElementById('single-next-murajaat');
+          const sNJH = document.getElementById('single-next-juzhaali');
+          const sNJ = document.getElementById('single-next-jadeed');
+          if (sNM) sNM.value = st.nextSession.murajaat;
+          if (sNJH) sNJH.value = st.nextSession.juzhaali;
+          if (sNJ) sNJ.value = st.nextSession.jadeed;
+
+          const tNM = document.getElementById('tasmee-next-murajaat');
+          const tNJH = document.getElementById('tasmee-next-juzhaali');
+          const tNJ = document.getElementById('tasmee-next-jadeed');
+          if (tNM) tNM.value = st.nextSession.murajaat;
+          if (tNJH) tNJH.value = st.nextSession.juzhaali;
+          if (tNJ) tNJ.value = st.nextSession.jadeed;
+        }
 
         this.closeConsolidatedReportModal();
         this.showMilestoneToast("📲 Opening WhatsApp", `Sending systematic consolidated report for ${this._consolidatedTargetStudent?.name}...`);
@@ -6705,6 +7314,10 @@ ${exam.overallRemarks.trim()}
           const startAyah = document.getElementById('single-start-ayah-select').value;
           const endAyah = document.getElementById('single-end-ayah-select').value;
           details = `Juz ${jJuz}, ${surahName}, Page ${page}, Ayat ${startAyah}-${endAyah}`;
+          st.curJuz = parseInt(jJuz, 10) || st.curJuz;
+          st.curPage = parseInt(page, 10) || st.curPage;
+          st.curAyah = parseInt(endAyah, 10) || st.curAyah;
+          this.saveStudents();
         } else {
           const qList = this.getQuestionsForSection(secKeyToUse);
           const avgScore = this.getAverageScore(secKeyToUse);
@@ -6738,6 +7351,7 @@ ${exam.overallRemarks.trim()}
           remarks: remarks.trim() ? remarks.trim() : "no remarks"
         });
 
+        this.onNextSessionFieldInput('single');
         this.saveRecords();
         this.renderAllRecords();
         this.updateDashboardKPIs();
@@ -6774,13 +7388,23 @@ ${exam.overallRemarks.trim()}
 
       initQuestionsForStudent() {
         const curStudent = (this.students && this.students[this.currentIndex]) || {};
-        const curJuz = curStudent.curJuz || 29;
-        const curPage = curStudent.curPage || 562;
-        const revJuz = Math.max(1, curJuz - 1);
+        this.syncStudentSessionRollover(curStudent);
+        const plan = curStudent.currentSessionPlan || {};
+        const mMeta = plan.murajaatMeta || this.parseMetaFromText(plan.murajaat || '');
+        const jhMeta = plan.juzhaaliMeta || this.parseMetaFromText(plan.juzhaali || '');
+
+        const curJuz = (jhMeta && jhMeta.juz) ? jhMeta.juz : (curStudent.curJuz || 29);
+        const curPage = (jhMeta && jhMeta.page) ? jhMeta.page : (curStudent.curPage || 562);
+        const revJuz = (mMeta && mMeta.juz) ? mMeta.juz : Math.max(1, (curStudent.curJuz || 29) - 1);
+
         const jhSurahs = QuranFilters.getSurahsForJuz(curJuz);
-        const jhSurah = jhSurahs[0] || { surah: 67, name: 'Al-Mulk' };
+        const jhSurahObj = (jhMeta && jhMeta.surah) ? QuranFilters.getSurah(jhMeta.surah) : null;
+        const jhSurah = jhSurahObj ? { surah: jhSurahObj.number, name: jhSurahObj.name } : (jhSurahs[0] || { surah: 67, name: 'Al-Mulk' });
+
         const mSurahs = QuranFilters.getSurahsForJuz(revJuz);
-        const mSurah = mSurahs[0] || { surah: 59, name: 'Al-Hashr' };
+        const mSurahObj = (mMeta && mMeta.surah) ? QuranFilters.getSurah(mMeta.surah) : null;
+        const mSurah = mSurahObj ? { surah: mSurahObj.number, name: mSurahObj.name } : (mSurahs[0] || { surah: 59, name: 'Al-Hashr' });
+        const mPage = (mMeta && mMeta.page) ? mMeta.page : (QuranFilters.getPagesForSurah(mSurah.surah)[0] || 546);
 
         if (!this.questions) this.questions = {};
 
@@ -6789,7 +7413,7 @@ ${exam.overallRemarks.trim()}
           juz: revJuz,
           surah: mSurah.surah,
           surahName: mSurah.name,
-          page: QuranFilters.getPagesForSurah(mSurah.surah)[0] || 546,
+          page: mPage,
           tanbeeh: 0,
           talqeen: 0,
           score: 10.0
@@ -7443,12 +8067,17 @@ ${exam.overallRemarks.trim()}
           const jTal = parseInt(document.getElementById('single-talqeen-val').textContent) || 0;
           const jGrade = Math.max(0, 10.0 - (jTan * 0.5) - (jTal * 1.0));
           this.morphGradePill('single-grade-pill', jGrade);
+          const sIdx = parseInt(document.getElementById('single-student-select')?.value, 10);
+          if (!isNaN(sIdx) && this.students[sIdx]) {
+            this.renderSessionCarryoverBadge('single-jadeed-prev-badge', this.students[sIdx], 'jadeed', 'single');
+          }
         } else {
           document.getElementById('single-jadeed-fields').style.display = 'none';
           document.getElementById('single-page-only-fields').style.display = 'block';
           document.querySelector('#single-entry-view .counter-row').style.display = 'none';
           const secKey = (sec === 'murajaat') ? 'singleMurajaat' : 'singleJuzhaali';
           this.renderQuestionsUI(secKey);
+          this.renderSingleRevisionCarryoverBadge();
         }
       },
 
@@ -7521,6 +8150,19 @@ ${exam.overallRemarks.trim()}
         const finalQuestions = secKeyToUse ? JSON.parse(JSON.stringify(this.getQuestionsForSection(secKeyToUse))) : null;
         const finalGrade = (this.currentSingleSection === 'jadeed') ? grade : `${this.getAverageScore(secKeyToUse).toFixed(1)}/10`;
 
+        this.onNextSessionFieldInput('single');
+
+        const sNextM = document.getElementById('single-next-murajaat')?.value.trim() || '';
+        const sNextJH = document.getElementById('single-next-juzhaali')?.value.trim() || '';
+        const sNextJ = document.getElementById('single-next-jadeed')?.value.trim() || '';
+        let nextSecMsg = '';
+        if (sNextM || sNextJH || sNextJ) {
+          nextSecMsg = `\nNext Session:\n`;
+          if (sNextM) nextSecMsg += `* Murajaat: ${sNextM}\n`;
+          if (sNextJH) nextSecMsg += `* Juz Haali: ${sNextJH}\n`;
+          if (sNextJ) nextSecMsg += `* Jadeed: ${sNextJ}\n`;
+        }
+
         this.records.unshift({
           studentName: st.name,
           date: dateStr,
@@ -7536,7 +8178,7 @@ ${exam.overallRemarks.trim()}
         this.renderAllRecords();
         this.updateDashboardKPIs();
 
-        const msg = `*HIFZ PRO – DAILY HIFZ REPORT*\nDate: ${dateStr}\nStudent: *${st.name}*\n${sectionMsg}`;
+        const msg = `*HIFZ PRO – DAILY HIFZ REPORT*\nDate: ${dateStr}\nStudent: *${st.name}*\n${sectionMsg}${nextSecMsg}`;
         const waUrl = `https://wa.me/${st.phone}?text=${encodeURIComponent(msg)}`;
         window.open(waUrl, '_blank');
       },
@@ -7706,6 +8348,7 @@ ${exam.overallRemarks.trim()}
           return;
         }
 
+        this.syncStudentSessionRollover(st);
         detailsBox.style.display = 'block';
         const nameDisp = document.getElementById('single-name-display');
         if (nameDisp) nameDisp.textContent = st.name;
@@ -7713,14 +8356,34 @@ ${exam.overallRemarks.trim()}
         if (metaDisp) metaDisp.textContent = `Class ${st.class || '4-B'} • ITS: ${st.its || '—'} • Mobile: ${st.phone || '—'}`;
         this.setSingleAttendance(st.attendance || 'Present');
 
-        // Automatically set student's current Juz in Single Jadeed if available
-        if (st.curJuz) {
+        // Automatically set student's current Juz or currentSessionPlan in Single Jadeed
+        const plan = st.currentSessionPlan || {};
+        const jMeta = plan.jadeedMeta || this.parseMetaFromText(plan.jadeed || '');
+        const targetJuz = (jMeta && jMeta.juz) ? jMeta.juz : st.curJuz;
+        if (targetJuz) {
           const sj = document.getElementById('single-juz');
-          if (sj) {
-            sj.value = st.curJuz;
+          if (sj && this.safeSetSelectValue(sj, targetJuz)) {
             try { this.onSingleJuzChange(); } catch(e) {}
           }
         }
+        if (jMeta && jMeta.surah) {
+          const ss = document.getElementById('single-surah');
+          if (ss && this.safeSetSelectValue(ss, jMeta.surah)) { try { this.onSingleSurahChange(); } catch(e) {} }
+        }
+        if (jMeta && jMeta.page) {
+          const sp = document.getElementById('single-page-select');
+          if (sp && this.safeSetSelectValue(sp, jMeta.page)) { try { this.onSinglePageChange(); } catch(e) {} }
+        }
+        if (jMeta && jMeta.startAyah) {
+          const sa = document.getElementById('single-start-ayah-select');
+          if (sa) this.safeSetSelectValue(sa, jMeta.startAyah);
+        }
+
+        // Populate Per-Section Session Carryover Banners & Next Session Inputs
+        this.renderSessionCarryoverBadge('single-jadeed-prev-badge', st, 'jadeed', 'single');
+        this.renderSingleRevisionCarryoverBadge(st);
+        this.loadNextSessionFieldsUI(st, 'single');
+
         this.updateMobileStickyBar();
       },
 
@@ -7749,6 +8412,8 @@ ${exam.overallRemarks.trim()}
         const st = this.students[this.currentIndex];
         if (!st) return;
 
+        this.syncStudentSessionRollover(st);
+
         document.getElementById('cur-name').textContent = st.name;
         document.getElementById('cur-avatar').textContent = st.name.split(' ').map(n=>n[0]).join('').substring(0,2).toUpperCase();
         const isAr = this.lang === 'ar';
@@ -7758,15 +8423,34 @@ ${exam.overallRemarks.trim()}
         const itsLabel = isAr ? `رقم الهوية: ${st.its}` : `ITS: ${st.its}`;
         document.getElementById('cur-meta').textContent = `${itsLabel} • ${sanahText} • ${daurText} • ${seatText}`;
 
-        const yestLabel = isAr ? `أمس: جزء ${st.curJuz}، صفحة ${st.curPage}، آية ${st.curAyah}` : `Yesterday: Juz ${st.curJuz}, Page ${st.curPage}, Ayah ${st.curAyah}`;
-        document.getElementById('jadeed-prev-badge').textContent = yestLabel;
+        // Render carryover session badges in ALL THREE sections (Jadeed, Muraja'at, Juz Haali)
+        this.renderSessionCarryoverBadge('jadeed-prev-badge', st, 'jadeed', 'tasmee');
+        this.renderSessionCarryoverBadge('murajaat-prev-badge', st, 'murajaat', 'tasmee');
+        this.renderSessionCarryoverBadge('juzhaali-prev-badge', st, 'juzhaali', 'tasmee');
         
-        // Select student's Juz in Jadeed
+        // Select student's planned or current Juz/Surah/Page/Ayah in Jadeed
+        const plan = st.currentSessionPlan || {};
+        const jMeta = plan.jadeedMeta || this.parseMetaFromText(plan.jadeed || '');
         const jEl = document.getElementById('jadeed-juz');
-        if (jEl) {
-          jEl.value = st.curJuz;
+        if (jEl && this.safeSetSelectValue(jEl, (jMeta && jMeta.juz) ? jMeta.juz : st.curJuz)) {
           this.onJadeedJuzChange();
         }
+        if (jMeta && jMeta.surah) {
+          const jsEl = document.getElementById('jadeed-surah');
+          if (jsEl && this.safeSetSelectValue(jsEl, jMeta.surah)) { this.onJadeedSurahChange(); }
+        }
+        if (jMeta && jMeta.page) {
+          const jpEl = document.getElementById('jadeed-page-select');
+          if (jpEl && this.safeSetSelectValue(jpEl, jMeta.page)) { this.onJadeedPageChange(); }
+        }
+        if (jMeta && jMeta.startAyah) {
+          const jsaEl = document.getElementById('jadeed-start-ayah-select');
+          if (jsaEl) this.safeSetSelectValue(jsaEl, jMeta.startAyah);
+        }
+
+        this.loadNextSessionFieldsUI(st, 'tasmee');
+        const tRem = document.getElementById('tasmee-overall-remarks');
+        if (tRem) tRem.value = '';
 
         this.setAttendance(st.attendance || 'Present');
         this.resetCounters();
@@ -8121,13 +8805,15 @@ ${exam.overallRemarks.trim()}
           prevRemarks: jRemarks
         };
 
-        // Update student station
+        // Update student station & save Next Session Plan
+        const jJuz = document.getElementById('jadeed-juz').value;
+        curStudent.curJuz = parseInt(jJuz, 10) || curStudent.curJuz;
         curStudent.curPage = page;
         curStudent.curAyah = endAyah;
+        this.onNextSessionFieldInput('tasmee');
         this.saveStudents();
 
         // Push new Jadeed record to log
-        const jJuz = document.getElementById('jadeed-juz').value;
         const jSurahEl = document.getElementById('jadeed-surah');
         const jSurahName = jSurahEl ? jSurahEl.options[jSurahEl.selectedIndex].text.split(' - ')[0] : "Al-Mulk";
         const cleanStudentName = curStudent.name.replace(/\s+\.\s*/g, ' ').trim();
@@ -8440,7 +9126,12 @@ ${exam.overallRemarks.trim()}
         const mRemarks = document.getElementById('murajaat-remarks').value;
         const jhRemarksEl = document.getElementById('juzhaali-remarks');
         const jhRemarks = jhRemarksEl ? jhRemarksEl.value : '';
-        const nextTarget = document.getElementById('next-target').value;
+        const tNextM = document.getElementById('tasmee-next-murajaat')?.value.trim() || '';
+        const tNextJH = document.getElementById('tasmee-next-juzhaali')?.value.trim() || '';
+        const tNextJ = document.getElementById('tasmee-next-jadeed')?.value.trim() || '';
+        const nextTargetEl = document.getElementById('next-target');
+        const nextTarget = nextTargetEl ? nextTargetEl.value : '';
+        this.onNextSessionFieldInput('tasmee');
         const isSkipJuzHaali = document.getElementById('juzhaali-skip').checked;
 
         const cleanName = st.name.replace(/\s+\.\s*/g, ' ').trim();
@@ -8515,7 +9206,12 @@ ${exam.overallRemarks.trim()}
           if (jhRemarks.trim()) msg += `Remarks: ${jhRemarks.trim()}\n`;
         }
 
-        if (nextTarget.trim()) {
+        if (tNextM || tNextJH || tNextJ) {
+          msg += `\nNext Session:\n`;
+          if (tNextM) msg += `* Murajaat: ${tNextM}\n`;
+          if (tNextJH) msg += `* Juz Haali: ${tNextJH}\n`;
+          if (tNextJ) msg += `* Jadeed: ${tNextJ}\n`;
+        } else if (nextTarget.trim()) {
           msg += `\nNext Target: ${nextTarget.trim()}`;
         }
 
@@ -10079,13 +10775,35 @@ ${exam.overallRemarks.trim()}
         </div>
       </div>
 
-      <!-- Overall Remarks Input (The requested feature!) -->
+      <!-- Dedicated Next Session Plan Inputs (Auto-included in Consolidated Report!) -->
+      <div style="background: #fffdf7; border: 1.5px solid #fde68a; border-radius: var(--radius-sm); padding: 10px; margin-bottom: 12px;">
+        <div style="font-size: 11px; font-weight: 800; color: #78350f; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center;">
+          <span>📅 Next Session Plan (للجلسة القادمة)</span>
+          <span style="font-size: 10px; font-weight: 600; color: #92400e;">Auto-saved for tomorrow</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          <div style="display: grid; grid-template-columns: 90px 1fr; gap: 6px; align-items: center;">
+            <label style="font-size: 11px; font-weight: 700; color: #0369a1;">Muraja'at:</label>
+            <input type="text" class="form-input" id="consolidated-next-murajaat" placeholder="Next Muraja'at..." oninput="App.onConsolidatedNextSessionChange()" style="font-size: 12px; padding: 6px 8px;">
+          </div>
+          <div style="display: grid; grid-template-columns: 90px 1fr; gap: 6px; align-items: center;">
+            <label style="font-size: 11px; font-weight: 700; color: #b45309;">Juz Haali:</label>
+            <input type="text" class="form-input" id="consolidated-next-juzhaali" placeholder="Next Juz Haali..." oninput="App.onConsolidatedNextSessionChange()" style="font-size: 12px; padding: 6px 8px;">
+          </div>
+          <div style="display: grid; grid-template-columns: 90px 1fr; gap: 6px; align-items: center;">
+            <label style="font-size: 11px; font-weight: 700; color: #047857;">Jadeed:</label>
+            <input type="text" class="form-input" id="consolidated-next-jadeed" placeholder="Next Jadeed..." oninput="App.onConsolidatedNextSessionChange()" style="font-size: 12px; padding: 6px 8px;">
+          </div>
+        </div>
+      </div>
+
+      <!-- Overall Remarks Input -->
       <div class="form-group" style="margin-bottom: 12px;">
         <label class="form-label" style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700;">
-          <span>📝 Overall Remarks (ملاحظات عامة لليوم):</span>
+          <span>📝 Optional Overall Remarks (ملاحظات عامة لليوم):</span>
           <span style="font-size: 10px; color: var(--text-muted); font-weight: normal;">Included at the bottom of the message</span>
         </label>
-        <textarea class="form-input" id="consolidated-overall-remarks" rows="3" placeholder="Enter overall remarks, e.g.:&#10;Murajat- Fajr si Amma&#10;juzz haali- Saff si Mujadalah&#10;jadeed" style="resize: vertical; font-size: 12px; font-family: inherit; line-height: 1.4;" oninput="App.onConsolidatedRemarksChange(this.value)"></textarea>
+        <textarea class="form-input" id="consolidated-overall-remarks" rows="2" placeholder="Optional overall remarks or Du'a..." style="resize: vertical; font-size: 12px; font-family: inherit; line-height: 1.4;" oninput="App.onConsolidatedRemarksChange(this.value)"></textarea>
       </div>
 
       <!-- Live Message Preview Box -->

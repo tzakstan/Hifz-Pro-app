@@ -1,6 +1,6 @@
-// Hifz Pro – Progressive Web App Service Worker (v3.9 - Live Ikhtebaar Conductor & Unfrozen Dashboard)
+// Hifz Pro – Progressive Web App Service Worker (v4.0 - Next Session Plan & Per-Section Carryover)
 // Network-First for HTML navigation + Stale-While-Revalidate for static assets
-const CACHE_NAME = 'hifz-pro-v3.9';
+const CACHE_NAME = 'hifz-pro-v4.0';
 const CORE_ASSETS = [
   './',
   './index.html',
