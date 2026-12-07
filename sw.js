@@ -1,6 +1,6 @@
 // Hifz Pro – Progressive Web App Service Worker (v4.1 - eLearningQuran Daily Sync Queue & Reminders)
 // Network-First for HTML navigation + Stale-While-Revalidate for static assets
-const CACHE_NAME = 'hifz-pro-v4.1';
+const CACHE_NAME = 'hifz-pro-v4.2';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -132,6 +132,21 @@ self.addEventListener('notificationclick', (event) => {
       if (clients.openWindow) {
         return clients.openWindow(targetUrl);
       }
+    })
+  );
+});
+
+
+self.addEventListener('push', (event) => {
+  let payload = { title: 'Hifz Pro: Update elearningquran.com', body: 'Pending evaluations ready to upload.', url: './?open=portal-sync' };
+  try {
+    if (event.data) payload = Object.assign(payload, event.data.json());
+  } catch(e) {}
+  event.waitUntil(
+    self.registration.showNotification(payload.title, {
+      body: payload.body,
+      tag: payload.tag || 'hifz-pro-portal-sync',
+      data: { url: payload.url || './?open=portal-sync' }
     })
   );
 });

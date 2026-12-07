@@ -630,6 +630,236 @@
       border-color: #22c55e !important;
       color: #15803d !important;
     }
+
+    /* =============================================================
+       6 CROSS-APP UPGRADES: AURA, DOUBLE-BEZEL, BANNERS, SWIPE, SHEETS, SANAD
+       ============================================================= */
+    /* 1. Dynamic Ambient Dashboard Aura */
+    #dashboard-view {
+      position: relative;
+    }
+    .ambient-aura-layer {
+      position: absolute;
+      top: -28px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 108%;
+      height: 170px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(28px);
+      transition: background 0.55s ease, opacity 0.45s ease;
+    }
+    .ambient-aura-layer.aura-pending {
+      background: radial-gradient(circle, rgba(198, 146, 20, 0.22) 0%, rgba(107, 15, 36, 0.12) 45%, rgba(255,255,255,0) 75%);
+    }
+    .ambient-aura-layer.aura-active {
+      background: radial-gradient(circle, rgba(2, 132, 199, 0.18) 0%, rgba(198, 146, 20, 0.12) 45%, rgba(255,255,255,0) 75%);
+    }
+    .ambient-aura-layer.aura-safe {
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.22) 0%, rgba(198, 146, 20, 0.12) 45%, rgba(255,255,255,0) 75%);
+    }
+    #dashboard-view > *:not(.ambient-aura-layer) {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* 2. Double-Bezel Concentric Hardware Cards */
+    .kpi-card, .action-tile, .student-stepper, .section-card {
+      border-radius: 16px !important;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.72), 0 4px 14px rgba(107, 15, 36, 0.06), inset 0 1px 1px rgba(255, 255, 255, 0.85) !important;
+      transition: transform 0.16s ease, box-shadow 0.18s ease !important;
+    }
+    .action-tile:hover, .kpi-card:hover {
+      box-shadow: 0 0 0 1.5px rgba(198, 146, 20, 0.55), 0 8px 20px rgba(107, 15, 36, 0.11), inset 0 1px 1px rgba(255, 255, 255, 0.9) !important;
+    }
+
+    /* 3. Collapsible Section Banners (PracticeFlow TodayView Pattern) */
+    .dash-section-block {
+      margin-bottom: 10px;
+    }
+    .dash-section-banner {
+      width: 100%;
+      min-height: 54px;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      transition: transform 0.12s ease, box-shadow 0.15s ease;
+    }
+    .dash-section-banner:active { transform: scale(0.985); }
+    .dash-section-banner.banner-pending {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: #f59e0b;
+      color: #78350f;
+    }
+    .dash-section-banner.banner-done {
+      background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+      border-color: #22c55e;
+      color: #166534;
+    }
+    .dash-banner-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+    .banner-pending .dash-banner-icon { background: #d97706; }
+    .banner-done .dash-banner-icon { background: #16a34a; }
+    .dash-pill-count {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(255,255,255,0.9);
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+    .dash-chevron {
+      font-size: 12px;
+      transition: transform 0.2s ease;
+      display: inline-block;
+    }
+    .dash-section-banner[aria-expanded="true"] .dash-chevron {
+      transform: rotate(180deg);
+    }
+    .dash-section-panel {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      animation: fadeInCard 0.2s ease-out;
+    }
+
+    /* 4. Swipeable Rows & Stepper Visual Feedback (Budget App Pattern) */
+    .student-stepper {
+      touch-action: pan-y;
+      user-select: none;
+      transition: transform 0.18s ease, box-shadow 0.18s ease !important;
+    }
+    .student-avatar {
+      cursor: pointer;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .student-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+    .swipe-row-wrap {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-sm);
+      touch-action: pan-y;
+    }
+    .swipe-action-left, .swipe-action-right {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: #ffffff;
+      user-select: none;
+      cursor: pointer;
+      z-index: 1;
+    }
+    .swipe-action-left { left: 0; background: #16a34a; }
+    .swipe-action-right { right: 0; background: #dc2626; }
+    .swipe-row-content {
+      position: relative;
+      background: #ffffff;
+      z-index: 2;
+      transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* 5. Mobile Bottom-Sheet Drawers (PracticeFlow Sheets Pattern) */
+    .sheet-handle-wrap {
+      display: none;
+      padding: 8px 0 4px;
+      justify-content: center;
+      cursor: grab;
+      touch-action: none;
+    }
+    .sheet-handle {
+      width: 42px;
+      height: 4px;
+      border-radius: 99px;
+      background: #cbd5e1;
+    }
+    @keyframes sheetUp {
+      from { transform: translateY(48px); opacity: 0.7; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    @media (max-width: 768px) {
+      .modal-overlay.bottom-sheet-capable,
+      .modal-backdrop.bottom-sheet-capable {
+        align-items: flex-end !important;
+        padding: 0 !important;
+      }
+      .modal-overlay.bottom-sheet-capable .modal-card,
+      .modal-backdrop.bottom-sheet-capable .modal-card {
+        max-width: 100% !important;
+        width: 100% !important;
+        max-height: 92dvh !important;
+        border-radius: 22px 22px 0 0 !important;
+        padding: 10px 16px calc(20px + env(safe-area-inset-bottom)) !important;
+        animation: sheetUp 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+        transition: transform 0.18s ease-out;
+      }
+      .modal-overlay.bottom-sheet-capable .sheet-handle-wrap,
+      .modal-backdrop.bottom-sheet-capable .sheet-handle-wrap {
+        display: flex !important;
+      }
+    }
+
+    /* 6. Student Sanad Profile Card Header & Avatar */
+    .student-sanad-banner {
+      background: linear-gradient(135deg, #fdfaf3 0%, #ffffff 100%);
+      border: 1.5px solid #facc15;
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+    .sanad-photo-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 14px;
+      border: 2.5px solid var(--primary);
+      background: var(--accent-gold-light);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(107, 15, 36, 0.14);
+    }
+    .sanad-photo-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
     .question-card {
       background: #ffffff;
       border: 1.5px solid #e2e8f0;
@@ -2294,6 +2524,7 @@
     <!-- 1. DASHBOARD VIEW -->
     <!-- ============================================================= -->
     <div id="dashboard-view" class="view-screen">
+      <div id="dash-ambient-aura" class="ambient-aura-layer aura-pending" aria-hidden="true"></div>
       <div class="kpi-grid">
         <div class="kpi-card">
           <span class="kpi-label">Total Students</span>
@@ -2334,6 +2565,43 @@
           <button type="button" class="btn-secondary" style="padding: 7px 10px; font-size: 11px; font-weight: 700;" onclick="App.launchElearningPortal()">
             🔗 elearningquran.com ↗
           </button>
+        </div>
+      </div>
+
+      <!-- Collapsible Today's Progress Banners (Pending Tasmee vs Completed Today) -->
+      <div id="dash-today-collapsible-wrap" style="margin-bottom: 14px;">
+        <div class="dash-section-block" id="dash-block-pending">
+          <button type="button" class="dash-section-banner banner-pending" id="dash-banner-pending" aria-expanded="false" aria-controls="dash-pending-list" onclick="App.toggleDashSection('pending')">
+            <div style="display: flex; align-items: center; gap: 10px; min-width: 0;">
+              <div class="dash-banner-icon">⏳</div>
+              <div style="min-width: 0;">
+                <div style="font-weight: 800; font-size: 13.5px;">Pending Tasmee Today</div>
+                <div style="font-size: 11px; opacity: 0.85;">Tap to view & jump directly to remaining students</div>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px; flex-shrink: 0;">
+              <span class="dash-pill-count" id="dash-pending-count-pill">Pending (0)</span>
+              <span class="dash-chevron">▼</span>
+            </div>
+          </button>
+          <div id="dash-pending-list" class="dash-section-panel" style="display: none;"></div>
+        </div>
+
+        <div class="dash-section-block" id="dash-block-completed">
+          <button type="button" class="dash-section-banner banner-done" id="dash-banner-completed" aria-expanded="false" aria-controls="dash-completed-list" onclick="App.toggleDashSection('completed')">
+            <div style="display: flex; align-items: center; gap: 10px; min-width: 0;">
+              <div class="dash-banner-icon">✅</div>
+              <div style="min-width: 0;">
+                <div style="font-weight: 800; font-size: 13.5px;">Completed Today</div>
+                <div style="font-size: 11px; opacity: 0.85;">Evaluated students • Inspect Sanad or share WhatsApp</div>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px; flex-shrink: 0;">
+              <span class="dash-pill-count" id="dash-completed-count-pill">Completed (0)</span>
+              <span class="dash-chevron">▼</span>
+            </div>
+          </button>
+          <div id="dash-completed-list" class="dash-section-panel" style="display: none;"></div>
         </div>
       </div>
 
@@ -2725,13 +2993,14 @@
         بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
       </div>
 
-      <div class="student-stepper">
+      <div class="student-stepper" id="tasmee-student-stepper" title="Swipe left/right to switch students • Tap avatar for Sanad Profile">
         <button class="btn-step" id="btn-stepper-prev" onclick="App.prevStudent()" title="Previous Student">‹</button>
-        <div class="student-info">
+        <div class="student-info" onclick="App.openStudentSanadDrawer(App.currentIndex)" style="cursor: pointer;" title="Tap to view Student Sanad Profile">
           <div class="student-avatar" id="cur-avatar">ZA</div>
           <div>
             <div class="student-name" id="cur-name">Zayd Ali</div>
             <div class="student-meta" id="cur-meta">ITS: 30491823 • Seat #4 of 24</div>
+            <div style="font-size: 10px; color: var(--accent-gold-dark); font-weight: 700;">👤 Tap for Sanad • ↔ Swipe to switch</div>
           </div>
         </div>
         <div style="display: flex; gap: 4px; align-items: center;">
@@ -4253,9 +4522,14 @@
           </span>
         </div>
 
-        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <!-- 5-State Platform-Aware Notification Diagnostic Strip -->
+        <div id="portal-notif-state-msg" style="font-size: 11px; color: #78350f; background: rgba(255,255,255,0.75); border: 1px solid #fde68a; border-radius: 6px; padding: 6px 10px; margin-bottom: 10px;">
+          Checking device push capabilities...
+        </div>
+
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
           <button type="button" class="btn-secondary" id="btn-enable-portal-notif" style="padding: 8px 12px; font-size: 12px; font-weight: 700; border-color: #f59e0b; color: #92400e; background: #ffffff;" onclick="App.requestPortalNotificationPermission()">
-            🔔 Enable Browser Notification
+            🔔 Enable Push Notification
           </button>
           <button type="button" class="btn-primary" style="padding: 8px 12px; font-size: 12px; font-weight: 800; background: #b45309; border-color: #92400e;" onclick="App.downloadDailyReminderICS()">
             📅 Add Daily Phone Calendar Alarm (.ics)
@@ -4264,6 +4538,26 @@
             💬 Send Checklist to My WhatsApp
           </button>
         </div>
+
+        <!-- Optional Cloudflare Worker Push Relay Config -->
+        <details style="background: #ffffff; border: 1px solid #fde68a; border-radius: 8px; padding: 8px 10px;">
+          <summary style="font-size: 11.5px; font-weight: 700; color: #78350f; cursor: pointer;">
+            ☁️ Live Background Web Push Relay (Optional Cloudflare Worker Setup)
+          </summary>
+          <div style="margin-top: 8px; display: flex; flex-direction: column; gap: 6px; font-size: 11px;">
+            <div>Connect a free Cloudflare Worker relay (<code>scripts/hifz_push_worker.js</code>) + VAPID Public Key to receive background push alerts even when closed:</div>
+            <input type="url" class="form-input" id="push-worker-url" placeholder="https://hifz-pro-push.yourname.workers.dev" style="font-size: 12px; padding: 6px 8px;">
+            <input type="text" class="form-input" id="push-vapid-public" placeholder="VAPID Public Key (Base64URL)" style="font-size: 12px; padding: 6px 8px;">
+            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+              <button type="button" class="btn-primary" style="padding: 6px 10px; font-size: 11px; background: #0284c7; border-color: #0369a1;" onclick="App.saveCloudPushConfig()">
+                💾 Save & Subscribe Device
+              </button>
+              <button type="button" class="btn-secondary" style="padding: 6px 10px; font-size: 11px;" onclick="App.checkCloudPushSubscription()">
+                🔍 Verify Relay Health
+              </button>
+            </div>
+          </div>
+        </details>
       </div>
 
       <!-- Queue Filter & Search Bar -->
@@ -4302,9 +4596,10 @@
 
   </main>
 
-  <!-- Add Student Modal -->
-  <div class="modal-backdrop" id="add-student-modal" style="display: none;">
+  <!-- Add Student Modal (Bottom-Sheet Capable on Mobile) -->
+  <div class="modal-backdrop bottom-sheet-capable" id="add-student-modal" style="display: none;">
     <div class="modal-card">
+      <div class="sheet-handle-wrap"><div class="sheet-handle"></div></div>
       <div class="modal-title">Add New Student</div>
       <div class="form-group" style="margin-bottom: 8px;">
         <label class="form-label">Student Full Name</label>
@@ -4665,6 +4960,8 @@
           this.initQuestionsForStudent();
           this.initIkhtebaarState();
           this.initPortalSyncAndReminders();
+          this.initBottomSheetGestures();
+          this.initStudentStepperSwipe();
           this.renderSingleEntryView();
           this.updateAttendanceCounts();
           this.updateDashboardKPIs();
@@ -7208,28 +7505,138 @@ ${exam.overallRemarks.trim()}
         }
       },
 
-      updateNotificationStatusBadge() {
+      // 5-State Web Push Capability & Permission Detector (PracticeFlow Notifications Pattern)
+      async detectPortalNotificationState() {
+        const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent || '');
+        const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+        if (!('serviceWorker' in navigator) || !('Notification' in window)) {
+          return { status: 'unsupported', cloudPushReady: false };
+        }
+        if (isIOS && !isStandalone) {
+          return { status: 'needs-install', cloudPushReady: false };
+        }
+        if (Notification.permission === 'denied') {
+          return { status: 'blocked', cloudPushReady: false };
+        }
+        if (Notification.permission !== 'granted') {
+          return { status: 'off', cloudPushReady: false };
+        }
+
+        const relayCfg = this.getSafeJSON('musajjal_cloud_push_cfg', null);
+        if (relayCfg && relayCfg.workerUrl && relayCfg.vapidPublicKey && 'PushManager' in window) {
+          try {
+            const reg = await navigator.serviceWorker.ready;
+            const sub = await reg.pushManager.getSubscription();
+            if (sub) return { status: 'on', cloudPushReady: true };
+          } catch(e) {}
+        }
+        return { status: 'on', cloudPushReady: false };
+      },
+
+      async updateNotificationStatusBadge() {
         const badge = document.getElementById('portal-notif-status-badge');
+        const msgBox = document.getElementById('portal-notif-state-msg');
         const btn = document.getElementById('btn-enable-portal-notif');
         if (!badge) return;
-        if (!('Notification' in window)) {
-          badge.textContent = 'Browser Alerts: Not Supported (Use .ics Calendar Alarm)';
-          return;
+
+        // Populate Cloud Push inputs if saved
+        const relayCfg = this.getSafeJSON('musajjal_cloud_push_cfg', null);
+        if (relayCfg) {
+          const wEl = document.getElementById('push-worker-url');
+          const vEl = document.getElementById('push-vapid-public');
+          if (wEl && !wEl.value) wEl.value = relayCfg.workerUrl || '';
+          if (vEl && !vEl.value) vEl.value = relayCfg.vapidPublicKey || '';
         }
-        const perm = Notification.permission;
-        if (perm === 'granted') {
-          badge.textContent = 'Browser Alerts: Enabled ✅';
-          badge.style.background = '#dcfce7';
-          badge.style.color = '#15803d';
-          if (btn) btn.textContent = '🔔 Send Test Notification';
-        } else if (perm === 'denied') {
-          badge.textContent = 'Browser Alerts: Blocked (Use .ics Calendar Alarm)';
-          badge.style.background = '#fee2e2';
-          badge.style.color = '#b91c1c';
-        } else {
-          badge.textContent = 'Browser Alerts: Not Enabled';
+
+        const res = await this.detectPortalNotificationState();
+        this.portalSyncState.notifState = res.status;
+
+        if (res.status === 'needs-install') {
+          badge.textContent = 'iOS PWA Required 📱';
+          badge.style.background = '#fef3c7';
+          badge.style.color = '#92400e';
+          if (msgBox) msgBox.innerHTML = '📱 <strong>iPhone/iPad Tip:</strong> Tap Share ⎋ → <strong>Add to Home Screen</strong> first so Safari unlocks background Web Push alerts, or tap <strong>Add Daily Phone Calendar Alarm (.ics)</strong> right away.';
+          if (btn) btn.style.display = 'none';
+        } else if (res.status === 'unsupported') {
+          badge.textContent = 'Browser Push Unsupported';
           badge.style.background = '#f1f5f9';
           badge.style.color = '#475569';
+          if (msgBox) msgBox.textContent = 'Web Push is unavailable in this browser. Use the .ics Phone Calendar Alarm button for guaranteed daily alerts.';
+          if (btn) btn.style.display = 'none';
+        } else if (res.status === 'blocked') {
+          badge.textContent = 'Blocked in Browser ⚠️';
+          badge.style.background = '#fee2e2';
+          badge.style.color = '#b91c1c';
+          if (msgBox) msgBox.textContent = 'Notifications are blocked in your browser site settings. Allow Notifications for this site or use the .ics Phone Calendar Alarm.';
+          if (btn) btn.style.display = 'none';
+        } else if (res.status === 'off') {
+          badge.textContent = 'Push Alerts: Off';
+          badge.style.background = '#f1f5f9';
+          badge.style.color = '#475569';
+          if (msgBox) msgBox.textContent = 'Enable Web Push notifications so Hifz Pro alerts you daily when records are still waiting for elearningquran.com.';
+          if (btn) { btn.style.display = 'inline-block'; btn.textContent = '🔔 Enable Push Notification'; }
+        } else {
+          badge.textContent = res.cloudPushReady ? 'Cloud Web Push: Ready ☁️✅' : 'Local Push Alerts: Enabled ✅';
+          badge.style.background = '#dcfce7';
+          badge.style.color = '#15803d';
+          if (msgBox) msgBox.textContent = res.cloudPushReady
+            ? 'Device subscribed to Cloudflare Worker Push Relay + local browser reminders active.'
+            : 'Browser notifications active whenever Hifz Pro is open. Add a Cloudflare Worker below or use .ics Alarm for closed-app alerts.';
+          if (btn) { btn.style.display = 'inline-block'; btn.textContent = '🔔 Send Test Notification'; }
+        }
+      },
+
+      urlBase64ToUint8Array(base64String) {
+        const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
+        const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+        const raw = atob(base64);
+        const output = new Uint8Array(raw.length);
+        for (let i = 0; i < raw.length; i++) output[i] = raw.charCodeAt(i);
+        return output;
+      },
+
+      async saveCloudPushConfig() {
+        const workerUrl = (document.getElementById('push-worker-url')?.value || '').trim().replace(/\/$/, '');
+        const vapidPublicKey = (document.getElementById('push-vapid-public')?.value || '').trim();
+        localStorage.setItem('musajjal_cloud_push_cfg', JSON.stringify({ workerUrl, vapidPublicKey }));
+        if (workerUrl && vapidPublicKey && 'PushManager' in window && Notification.permission === 'granted') {
+          try {
+            const reg = await navigator.serviceWorker.ready;
+            let sub = await reg.pushManager.getSubscription();
+            if (!sub) {
+              sub = await reg.pushManager.subscribe({
+                userVisibleOnly: true,
+                applicationServerKey: this.urlBase64ToUint8Array(vapidPublicKey)
+              });
+            }
+            localStorage.setItem('musajjal_push_subscription', JSON.stringify(sub.toJSON()));
+            this.showMilestoneToast('☁️ Cloud Push Subscribed', 'Device subscribed to your Cloudflare Push Relay!');
+          } catch(err) {
+            this.showMilestoneToast('⚠️ Push Subscribe Note', err.message || 'Check VAPID key format.');
+          }
+        } else {
+          this.showMilestoneToast('💾 Relay Settings Saved', 'Saved Cloudflare Worker push relay settings locally.');
+        }
+        this.updateNotificationStatusBadge();
+      },
+
+      async checkCloudPushSubscription() {
+        const workerUrl = (document.getElementById('push-worker-url')?.value || '').trim().replace(/\/$/, '');
+        if (!workerUrl) {
+          alert('Enter your deployed Cloudflare Worker URL first (e.g. https://hifz-pro-push.workers.dev).');
+          return;
+        }
+        try {
+          const res = await fetch(`${workerUrl}/health`);
+          const data = await res.json();
+          if (data && data.ok) {
+            this.showMilestoneToast('✅ Relay Online', `Connected to ${data.service || 'Cloudflare Worker'}!`);
+          } else {
+            alert('Relay responded unexpectedly.');
+          }
+        } catch(e) {
+          alert('Could not reach Cloudflare Worker: ' + e.message);
         }
       },
 
@@ -7372,6 +7779,525 @@ ${exam.overallRemarks.trim()}
         const target = phone ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
         this.triggerHaptic('light');
         window.open(target, '_blank');
+      },
+
+      // ---------------------------------------------------------
+      // DASHBOARD AMBIENT AURA & COLLAPSIBLE DAILY LISTS
+      // ---------------------------------------------------------
+      _expandedDashSection: null,
+
+      updateDashboardAmbientAura() {
+        const aura = document.getElementById('dash-ambient-aura');
+        if (!aura) return;
+        const todayIso = this.getTodayDateKey();
+        const evaluated = this.getEvaluatedStudentsForDate(todayIso);
+        const totalStudents = (this.students || []).length;
+        const allSynced = evaluated.length > 0 && evaluated.every(i => i.isSynced);
+
+        aura.classList.remove('aura-pending', 'aura-active', 'aura-safe');
+        if (totalStudents > 0 && evaluated.length >= totalStudents && allSynced) {
+          aura.classList.add('aura-safe');
+        } else if (evaluated.length > 0) {
+          aura.classList.add('aura-active');
+        } else {
+          aura.classList.add('aura-pending');
+        }
+      },
+
+      toggleDashSection(key) {
+        this._expandedDashSection = (this._expandedDashSection === key) ? null : key;
+        this.renderDashboardCollapsibleLists();
+        this.triggerHaptic('light');
+      },
+
+      renderDashboardCollapsibleLists() {
+        const todayIso = this.getTodayDateKey();
+        const evaluated = this.getEvaluatedStudentsForDate(todayIso);
+        const evalKeySet = new Set(evaluated.map(i => i.studentKey));
+        const evalMap = new Map(evaluated.map(i => [i.studentKey, i]));
+
+        const pendingStudents = [];
+        const completedStudents = [];
+        (this.students || []).forEach((st, idx) => {
+          const cleanName = (st.name || '').replace(/\s+\.\s*/g, ' ').trim();
+          const stKey = st.id || cleanName;
+          if (evalKeySet.has(stKey)) {
+            completedStudents.push({ st, idx, evalItem: evalMap.get(stKey) });
+          } else {
+            pendingStudents.push({ st, idx });
+          }
+        });
+
+        const pPill = document.getElementById('dash-pending-count-pill');
+        if (pPill) pPill.textContent = `Pending (${pendingStudents.length})`;
+        const cPill = document.getElementById('dash-completed-count-pill');
+        if (cPill) cPill.textContent = `Completed (${completedStudents.length})`;
+
+        const pBanner = document.getElementById('dash-banner-pending');
+        const pListEl = document.getElementById('dash-pending-list');
+        const isPendingOpen = (this._expandedDashSection === 'pending');
+        if (pBanner) pBanner.setAttribute('aria-expanded', String(isPendingOpen));
+        if (pListEl) {
+          pListEl.style.display = isPendingOpen ? 'flex' : 'none';
+          if (isPendingOpen) {
+            if (pendingStudents.length === 0) {
+              pListEl.innerHTML = `<div style="padding: 12px; text-align: center; background: #fff; border-radius: 10px; border: 1px dashed #22c55e; font-size: 12px; color: #15803d; font-weight: 700;">🎉 All students evaluated for today!</div>`;
+            } else {
+              pListEl.innerHTML = pendingStudents.map(({ st, idx }) => {
+                const avatar = st.photo
+                  ? `<img src="${st.photo}" style="width:32px;height:32px;border-radius:50%;object-fit:cover;border:1.5px solid var(--primary);flex-shrink:0;">`
+                  : `<div style="width:32px;height:32px;border-radius:50%;background:var(--accent-gold-light);color:var(--primary);font-weight:800;font-size:11px;display:flex;align-items:center;justify-content:center;border:1px solid var(--accent-gold);flex-shrink:0;">${this.escapeHtmlStr(st.name.split(' ').map(n=>n[0]).join('').substring(0,2).toUpperCase())}</div>`;
+                const planHint = st.currentSessionPlan?.jadeed ? `Plan: ${this.escapeHtmlStr(st.currentSessionPlan.jadeed)}` : `Juz ${st.curJuz || 29}, P. ${st.curPage || 562}`;
+                return `
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;background:#fff;border:1px solid var(--border);border-radius:10px;">
+                    <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;cursor:pointer;" onclick="App.openStudentSanadDrawer(${idx})">
+                      ${avatar}
+                      <div style="min-width:0;">
+                        <div style="font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text-main);">${this.escapeHtmlStr(st.name)}</div>
+                        <div style="font-size:11px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${planHint}</div>
+                      </div>
+                    </div>
+                    <div style="display:flex;gap:5px;flex-shrink:0;">
+                      <button type="button" class="btn-secondary" style="padding:5px 8px;font-size:11px;" onclick="App.openStudentSanadDrawer(${idx})">📜</button>
+                      <button type="button" class="btn-primary" style="padding:5px 9px;font-size:11px;" onclick="App.selectStudentFromRoster(${idx})">⚡ Start</button>
+                    </div>
+                  </div>
+                `;
+              }).join('');
+            }
+          }
+        }
+
+        const cBanner = document.getElementById('dash-banner-completed');
+        const cListEl = document.getElementById('dash-completed-list');
+        const isCompOpen = (this._expandedDashSection === 'completed');
+        if (cBanner) cBanner.setAttribute('aria-expanded', String(isCompOpen));
+        if (cListEl) {
+          cListEl.style.display = isCompOpen ? 'flex' : 'none';
+          if (isCompOpen) {
+            if (completedStudents.length === 0) {
+              cListEl.innerHTML = `<div style="padding: 12px; text-align: center; background: #fff; border-radius: 10px; border: 1px dashed var(--border); font-size: 12px; color: var(--text-muted);">No students completed yet today.</div>`;
+            } else {
+              cListEl.innerHTML = completedStudents.map(({ st, idx, evalItem }) => {
+                const avatar = st.photo
+                  ? `<img src="${st.photo}" style="width:32px;height:32px;border-radius:50%;object-fit:cover;border:1.5px solid #16a34a;flex-shrink:0;">`
+                  : `<div style="width:32px;height:32px;border-radius:50%;background:#dcfce7;color:#15803d;font-weight:800;font-size:11px;display:flex;align-items:center;justify-content:center;border:1px solid #86efac;flex-shrink:0;">✓</div>`;
+                const summary = [evalItem.jadeed ? 'Jadeed' : null, evalItem.murajaat ? "Muraja'at" : null, evalItem.juzhaali ? 'Juz Haali' : null].filter(Boolean).join(' • ') || 'Evaluated';
+                return `
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;background:#fff;border:1px solid #bbf7d0;border-radius:10px;">
+                    <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;cursor:pointer;" onclick="App.openStudentSanadDrawer(${idx})">
+                      ${avatar}
+                      <div style="min-width:0;">
+                        <div style="font-weight:700;font-size:13px;color:#166534;">${this.escapeHtmlStr(st.name)}</div>
+                        <div style="font-size:11px;color:var(--text-muted);">${summary} • ${evalItem.isSynced ? '☁️ Portal Synced' : '⏳ Sync Pending'}</div>
+                      </div>
+                    </div>
+                    <div style="display:flex;gap:5px;flex-shrink:0;">
+                      <button type="button" class="btn-secondary" style="padding:5px 8px;font-size:11px;" onclick="App.openStudentSanadDrawer(${idx})">📜</button>
+                      <button type="button" class="btn-save-wa" style="padding:5px 9px;font-size:11px;" onclick="App.openConsolidatedReportModal('log', ${idx})">📲 WA</button>
+                    </div>
+                  </div>
+                `;
+              }).join('');
+            }
+          }
+        }
+      },
+
+      // ---------------------------------------------------------
+      // STUDENT SANAD PROFILE DRAWER (PHOTO & MULTI-TAB HISTORY)
+      // ---------------------------------------------------------
+      _sanadStudentIdx: 0,
+      _sanadActiveTab: 'timeline',
+
+      openStudentSanadDrawerByName(name) {
+        const clean = (name || '').replace(/\s+\.\s*/g, ' ').trim().toLowerCase();
+        const idx = (this.students || []).findIndex(s => (s.name || '').replace(/\s+\.\s*/g, ' ').trim().toLowerCase() === clean);
+        if (idx !== -1) this.openStudentSanadDrawer(idx);
+        else alert('Student not found in current roster.');
+      },
+
+      openStudentSanadDrawer(idx = 0) {
+        const st = this.students[idx];
+        if (!st) return;
+        this._sanadStudentIdx = idx;
+        this._sanadActiveTab = this._sanadActiveTab || 'timeline';
+
+        this.renderSanadProfileHeader(st);
+        this.switchSanadTab(this._sanadActiveTab);
+
+        const drawer = document.getElementById('student-sanad-drawer');
+        if (drawer) drawer.style.display = 'flex';
+        this.triggerHaptic('light');
+      },
+
+      closeStudentSanadDrawer() {
+        const drawer = document.getElementById('student-sanad-drawer');
+        if (drawer) drawer.style.display = 'none';
+      },
+
+      renderSanadProfileHeader(st) {
+        const av = document.getElementById('sanad-profile-avatar');
+        const clearBtn = document.getElementById('sanad-clear-photo-btn');
+        if (av) {
+          if (st.photo) {
+            av.innerHTML = `<img src="${st.photo}" alt="${this.escapeHtmlStr(st.name)}">`;
+            if (clearBtn) clearBtn.style.display = 'inline-block';
+          } else {
+            av.textContent = st.name.split(' ').map(n=>n[0]).join('').substring(0,2).toUpperCase();
+            if (clearBtn) clearBtn.style.display = 'none';
+          }
+        }
+        const nEl = document.getElementById('sanad-profile-name');
+        if (nEl) nEl.textContent = st.name;
+        const cEl = document.getElementById('sanad-profile-class');
+        if (cEl) cEl.textContent = `Sanah ${st.class || '4-B'}`;
+        const mEl = document.getElementById('sanad-profile-meta');
+        if (mEl) mEl.textContent = `ITS: ${st.its || 'N/A'} • Mobile: ${st.phone || 'N/A'}`;
+        const stEl = document.getElementById('sanad-profile-station');
+        if (stEl) stEl.textContent = `Station: Juz ${st.curJuz || 1}, Page ${st.curPage || 1}, Ayah ${st.curAyah || 1}`;
+        const ringSlot = document.getElementById('sanad-profile-ring-slot');
+        if (ringSlot) ringSlot.innerHTML = this.getStudentProgressRingSVG(st.curPage || 1, 46);
+      },
+
+      handleStudentPhotoUpload(event) {
+        const file = event?.target?.files?.[0];
+        const st = this.students[this._sanadStudentIdx];
+        if (!file || !st) return;
+
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const size = 140;
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            const minDim = Math.min(img.width, img.height);
+            const sx = (img.width - minDim) / 2;
+            const sy = (img.height - minDim) / 2;
+            ctx.drawImage(img, sx, sy, minDim, minDim, 0, 0, size, size);
+            st.photo = canvas.toDataURL('image/jpeg', 0.78);
+            this.saveStudents();
+            this.renderSanadProfileHeader(st);
+            this.renderRoster();
+            if (this.currentIndex === this._sanadStudentIdx) this.renderCurrentStudent();
+            this.renderDashboardCollapsibleLists();
+            this.showMilestoneToast('📷 Photo Saved', `Updated avatar for ${st.name}`);
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      },
+
+      clearStudentPhoto() {
+        const st = this.students[this._sanadStudentIdx];
+        if (!st) return;
+        delete st.photo;
+        this.saveStudents();
+        this.renderSanadProfileHeader(st);
+        this.renderRoster();
+        if (this.currentIndex === this._sanadStudentIdx) this.renderCurrentStudent();
+        this.renderDashboardCollapsibleLists();
+      },
+
+      switchSanadTab(tab) {
+        this._sanadActiveTab = tab;
+        ['timeline', 'attendance', 'murajaat', 'ikhtebaar', 'remedial'].forEach(t => {
+          const b = document.getElementById(`sanad-tab-${t}`);
+          if (b) {
+            if (t === tab) b.classList.add('active');
+            else b.classList.remove('active');
+          }
+        });
+        this.renderSanadTabBody();
+        this.triggerHaptic('light');
+      },
+
+      renderSanadTabBody() {
+        const st = this.students[this._sanadStudentIdx];
+        const body = document.getElementById('sanad-tab-body');
+        if (!st || !body) return;
+
+        const cleanName = (st.name || '').replace(/\s+\.\s*/g, ' ').trim().toLowerCase();
+        const studentRecs = (this.records || []).filter(r => {
+          const rn = (r.studentName || '').replace(/\s+\.\s*/g, ' ').trim().toLowerCase();
+          return rn === cleanName || (r.its && st.its && r.its === st.its);
+        });
+        const studentExams = (this.ikhtebaarRecords || []).filter(ex => {
+          const en = (ex.studentName || '').replace(/\s+\.\s*/g, ' ').trim().toLowerCase();
+          return en === cleanName || (ex.its && st.its && ex.its === st.its);
+        });
+
+        const tab = this._sanadActiveTab;
+        if (tab === 'timeline') {
+          if (studentRecs.length === 0) {
+            body.innerHTML = `<div style="text-align:center;padding:24px;color:var(--text-muted);font-size:12px;">No recitation entries logged yet for ${this.escapeHtmlStr(st.name)}.</div>`;
+            return;
+          }
+          body.innerHTML = studentRecs.slice(0, 20).map(r => `
+            <div style="border-left:3px solid var(--primary);padding:8px 10px;background:#fcfbf8;border-radius:6px;margin-bottom:8px;border-top:1px solid #f1f5f9;">
+              <div style="display:flex;justify-content:space-between;font-size:12px;">
+                <strong style="color:var(--primary);">${this.escapeHtmlStr(r.section)}</strong>
+                <span class="grade-pill" style="font-size:10px;padding:2px 7px;">${this.escapeHtmlStr(r.grade || '10/10')}</span>
+              </div>
+              <div style="font-size:11.5px;color:#334155;margin-top:2px;">${this.escapeHtmlStr(r.details)}</div>
+              <div style="font-size:10.5px;color:var(--text-muted);margin-top:2px;">${this.escapeHtmlStr(r.date)} ${r.remarks ? '• ' + this.escapeHtmlStr(r.remarks) : ''}</div>
+            </div>
+          `).join('');
+        } else if (tab === 'attendance') {
+          const curStatus = st.attendance || 'Present';
+          body.innerHTML = `
+            <div style="background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:10px;">
+              <div style="font-size:12px;font-weight:700;margin-bottom:8px;">Today's Attendance Status: <span style="color:var(--primary);">${this.escapeHtmlStr(curStatus)}</span></div>
+              <div class="attendance-selector" style="justify-content:flex-start;display:inline-flex;">
+                <button class="att-pill ${curStatus==='Present'?'active-p':''}" onclick="App.setSanadAttendance('Present')">Present (ح)</button>
+                <button class="att-pill ${curStatus==='Absent'?'active-a':''}" onclick="App.setSanadAttendance('Absent')">Absent (غ)</button>
+                <button class="att-pill ${curStatus==='Excused'?'active-e':''}" onclick="App.setSanadAttendance('Excused')">Excused (ر)</button>
+              </div>
+            </div>
+            <div style="font-size:12px;color:var(--text-muted);">
+              Total Recitation Days Logged: <strong>${new Set(studentRecs.map(r => r.date)).size}</strong> • Current Juz Station: <strong>Juz ${st.curJuz || 1}</strong>
+            </div>
+          `;
+        } else if (tab === 'murajaat') {
+          const revRecs = studentRecs.filter(r => {
+            const s = (r.section || '').toUpperCase();
+            return s.includes('MURAJA') || s.includes('HAALI');
+          });
+          if (revRecs.length === 0) {
+            body.innerHTML = `<div style="text-align:center;padding:24px;color:var(--text-muted);font-size:12px;">No Muraja'at or Juz Haali history recorded yet.</div>`;
+            return;
+          }
+          body.innerHTML = revRecs.slice(0, 20).map(r => `
+            <div style="border-left:3px solid #0284c7;padding:8px 10px;background:#f0f9ff;border-radius:6px;margin-bottom:8px;">
+              <div style="display:flex;justify-content:space-between;font-size:12px;">
+                <strong style="color:#0369a1;">${this.escapeHtmlStr(r.section)} • ${this.escapeHtmlStr(r.date)}</strong>
+                <strong style="color:#047857;">Avg: ${this.escapeHtmlStr(r.grade)}</strong>
+              </div>
+              <div style="font-size:11.5px;color:#1e293b;margin-top:3px;">${this.escapeHtmlStr(r.details)}</div>
+            </div>
+          `).join('');
+        } else if (tab === 'ikhtebaar') {
+          if (studentExams.length === 0) {
+            body.innerHTML = `<div style="text-align:center;padding:24px;color:var(--text-muted);font-size:12px;">No formal Ikhtebaar examination records found for this student yet.</div>`;
+            return;
+          }
+          body.innerHTML = studentExams.map((ex, i) => `
+            <div style="border:1.5px solid #fde68a;border-left:4px solid #b45309;background:#fffdf7;border-radius:8px;padding:10px;margin-bottom:8px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <strong style="font-size:12.5px;color:#78350f;">${this.escapeHtmlStr(ex.examTitle)}</strong>
+                <span class="badge" style="background:#dcfce7;color:#15803d;font-size:11px;font-weight:800;padding:2px 8px;border-radius:6px;">${ex.compositeScore.toFixed(1)}/10 • ${this.escapeHtmlStr(ex.merit.split('(')[0].trim())}</span>
+              </div>
+              <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">${this.escapeHtmlStr(ex.date)} • Recitation: ${ex.recitationAvg.toFixed(1)} • Makhaarij: ${ex.makhaarijScore.toFixed(1)} • Ahkam: ${ex.ahkamScore.toFixed(1)}</div>
+            </div>
+          `).join('');
+        } else if (tab === 'remedial') {
+          const notes = Array.isArray(st.remedialNotes) ? st.remedialNotes : [];
+          body.innerHTML = `
+            <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:10px;margin-bottom:10px;">
+              <div style="display:flex;gap:6px;margin-bottom:6px;">
+                <select class="form-select" id="sanad-remedial-tag" style="font-size:11.5px;padding:5px 8px;width:150px;">
+                  <option value="Tajweed Focus">🗣️ Tajweed Focus</option>
+                  <option value="Fluency / Mutashabihat">📖 Fluency / Mutashabihat</option>
+                  <option value="Revision Pacing">⏳ Revision Pacing</option>
+                  <option value="Parent Follow-up">📞 Parent Follow-up</option>
+                </select>
+                <button type="button" class="btn-primary" style="font-size:11px;padding:5px 12px;" onclick="App.addStudentRemedialNote()">+ Add Note</button>
+              </div>
+              <textarea class="form-input" id="sanad-remedial-text" rows="2" placeholder="Log intervention goal or observation for this student..." style="font-size:12px;"></textarea>
+            </div>
+            ${notes.length === 0 ? `<div style="text-align:center;padding:14px;font-size:12px;color:var(--text-muted);">No remedial notes recorded yet.</div>` :
+              notes.map((n, ni) => `
+                <div style="border-left:3px solid #d97706;background:#fff;border:1px solid #e2e8f0;border-left-width:4px;border-radius:6px;padding:8px 10px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+                  <div>
+                    <div style="font-size:11px;font-weight:800;color:#b45309;">${this.escapeHtmlStr(n.tag)} • ${this.escapeHtmlStr(n.date)}</div>
+                    <div style="font-size:12px;color:#1e293b;margin-top:2px;">${this.escapeHtmlStr(n.text)}</div>
+                  </div>
+                  <button type="button" style="background:none;border:none;color:#dc2626;cursor:pointer;font-size:12px;" onclick="App.deleteStudentRemedialNote(${ni})">🗑️</button>
+                </div>
+              `).join('')
+            }
+          `;
+        }
+      },
+
+      setSanadAttendance(status) {
+        const st = this.students[this._sanadStudentIdx];
+        if (!st) return;
+        st.attendance = status;
+        this.saveStudents();
+        this.updateAttendanceCounts();
+        this.renderSanadTabBody();
+        this.triggerHaptic('light');
+      },
+
+      addStudentRemedialNote() {
+        const st = this.students[this._sanadStudentIdx];
+        const tag = document.getElementById('sanad-remedial-tag')?.value || 'Tajweed Focus';
+        const txt = (document.getElementById('sanad-remedial-text')?.value || '').trim();
+        if (!st || !txt) return;
+        if (!Array.isArray(st.remedialNotes)) st.remedialNotes = [];
+        st.remedialNotes.unshift({
+          id: Date.now(),
+          date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
+          tag,
+          text: txt
+        });
+        this.saveStudents();
+        this.renderSanadTabBody();
+        this.triggerHaptic('success');
+      },
+
+      deleteStudentRemedialNote(noteIdx) {
+        const st = this.students[this._sanadStudentIdx];
+        if (!st || !Array.isArray(st.remedialNotes)) return;
+        st.remedialNotes.splice(noteIdx, 1);
+        this.saveStudents();
+        this.renderSanadTabBody();
+      },
+
+      sanadJumpToTasmee() {
+        this.closeStudentSanadDrawer();
+        this.selectStudentFromRoster(this._sanadStudentIdx);
+      },
+
+      sanadJumpToSingle() {
+        this.closeStudentSanadDrawer();
+        this.openSingleEntryForStudent(this._sanadStudentIdx);
+      },
+
+      sanadOpenConsolidatedWA() {
+        this.closeStudentSanadDrawer();
+        this.openConsolidatedReportModal('log', this._sanadStudentIdx);
+      },
+
+      // ---------------------------------------------------------
+      // GESTURES ENGINE: BOTTOM SHEETS, STEPPER SWIPE & SWIPEABLE LOG ROWS
+      // ---------------------------------------------------------
+      initBottomSheetGestures() {
+        document.querySelectorAll('.bottom-sheet-capable .modal-card').forEach(panel => {
+          if (panel.dataset.sheetBound) return;
+          panel.dataset.sheetBound = 'true';
+          const handle = panel.querySelector('.sheet-handle-wrap');
+          if (!handle) return;
+
+          let startY = 0;
+          let deltaY = 0;
+          handle.addEventListener('touchstart', (e) => {
+            if (!e.touches || !e.touches[0]) return;
+            startY = e.touches[0].clientY;
+            deltaY = 0;
+            panel.style.transition = 'none';
+          }, { passive: true });
+
+          handle.addEventListener('touchmove', (e) => {
+            if (!e.touches || !e.touches[0]) return;
+            deltaY = Math.max(0, e.touches[0].clientY - startY);
+            panel.style.transform = `translateY(${deltaY}px)`;
+          }, { passive: true });
+
+          handle.addEventListener('touchend', () => {
+            panel.style.transition = 'transform 0.18s ease-out';
+            if (deltaY > 90) {
+              panel.style.transform = '';
+              const backdrop = panel.closest('.modal-overlay, .modal-backdrop');
+              if (backdrop) backdrop.style.display = 'none';
+              this.triggerHaptic('light');
+            } else {
+              panel.style.transform = 'translateY(0)';
+            }
+          });
+        });
+      },
+
+      initStudentStepperSwipe() {
+        const stepper = document.getElementById('tasmee-student-stepper');
+        if (!stepper || stepper.dataset.swipeBound) return;
+        stepper.dataset.swipeBound = 'true';
+
+        let startX = 0;
+        let startY = 0;
+        let dx = 0;
+        let dy = 0;
+        stepper.addEventListener('touchstart', (e) => {
+          if (!e.touches || !e.touches[0]) return;
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+          dx = 0;
+          dy = 0;
+        }, { passive: true });
+
+        stepper.addEventListener('touchmove', (e) => {
+          if (!e.touches || !e.touches[0]) return;
+          dx = e.touches[0].clientX - startX;
+          dy = e.touches[0].clientY - startY;
+          if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 10) {
+            const clamped = Math.max(-45, Math.min(45, dx * 0.4));
+            stepper.style.transform = `translateX(${clamped}px)`;
+          }
+        }, { passive: true });
+
+        stepper.addEventListener('touchend', () => {
+          stepper.style.transform = '';
+          if (Math.abs(dx) > 55 && Math.abs(dy) < 40) {
+            if (dx < 0) {
+              this.nextStudent();
+              this.triggerHaptic('light');
+            } else {
+              this.prevStudent();
+              this.triggerHaptic('light');
+            }
+          }
+        });
+      },
+
+      bindSwipeableLogRows() {
+        document.querySelectorAll('#all-records-list .swipe-row-wrap').forEach(wrap => {
+          if (wrap.dataset.swipeBound) return;
+          wrap.dataset.swipeBound = 'true';
+          const content = wrap.querySelector('.swipe-row-content');
+          if (!content) return;
+
+          let startX = 0;
+          let startY = 0;
+          let curX = 0;
+          let isHoriz = false;
+
+          content.addEventListener('touchstart', (e) => {
+            if (!e.touches || !e.touches[0]) return;
+            startX = e.touches[0].clientX;
+            startY = e.touches[0].clientY;
+            curX = 0;
+            isHoriz = false;
+            content.style.transition = 'none';
+          }, { passive: true });
+
+          content.addEventListener('touchmove', (e) => {
+            if (!e.touches || !e.touches[0]) return;
+            const dx = e.touches[0].clientX - startX;
+            const dy = e.touches[0].clientY - startY;
+            if (!isHoriz && Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy)) {
+              isHoriz = true;
+            }
+            if (isHoriz) {
+              curX = Math.max(-88, Math.min(88, dx));
+              content.style.transform = `translateX(${curX}px)`;
+            }
+          }, { passive: true });
+
+          content.addEventListener('touchend', () => {
+            content.style.transition = 'transform 0.18s cubic-bezier(0.16, 1, 0.3, 1)';
+            if (curX < -48) {
+              content.style.transform = 'translateX(-84px)';
+            } else if (curX > 48) {
+              content.style.transform = 'translateX(84px)';
+            } else {
+              content.style.transform = 'translateX(0)';
+            }
+          });
+        });
       },
 
       // ---------------------------------------------------------
@@ -9337,7 +10263,14 @@ ${exam.overallRemarks.trim()}
         this.syncStudentSessionRollover(st);
 
         document.getElementById('cur-name').textContent = st.name;
-        document.getElementById('cur-avatar').textContent = st.name.split(' ').map(n=>n[0]).join('').substring(0,2).toUpperCase();
+        const avatarEl = document.getElementById('cur-avatar');
+        if (avatarEl) {
+          if (st.photo) {
+            avatarEl.innerHTML = `<img src="${st.photo}" alt="${this.escapeHtmlStr(st.name)}">`;
+          } else {
+            avatarEl.textContent = st.name.split(' ').map(n=>n[0]).join('').substring(0,2).toUpperCase();
+          }
+        }
         const isAr = this.lang === 'ar';
         const sanahText = isAr ? `سنة ${st.class}` : `Sanah ${st.class}`;
         const daurText = isAr ? `الدور الأول` : `Daur 1`;
@@ -9983,6 +10916,12 @@ ${exam.overallRemarks.trim()}
         if (typeof this.updatePortalSyncIndicators === 'function') {
           this.updatePortalSyncIndicators();
         }
+        if (typeof this.updateDashboardAmbientAura === 'function') {
+          this.updateDashboardAmbientAura();
+        }
+        if (typeof this.renderDashboardCollapsibleLists === 'function') {
+          this.renderDashboardCollapsibleLists();
+        }
       },
 
       renderAllRecords(filterQuery = "") {
@@ -10013,35 +10952,41 @@ ${exam.overallRemarks.trim()}
 
         list.forEach(rec => {
           const originalIdx = this.records.indexOf(rec);
-          const card = document.createElement('div');
-          card.style.cssText = "padding: 12px; background: #fff; border: 1px solid var(--border); border-radius: var(--radius-sm); position: relative;";
-          card.innerHTML = `
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-              <span style="font-weight: 700; font-size: 14px; color: var(--primary);">${rec.studentName}</span>
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <span class="grade-pill">${rec.grade}</span>
-                <button class="btn-danger" style="padding: 4px 8px; font-size: 11px; border-radius: 4px; background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; cursor: pointer; display: flex; align-items: center; gap: 3px;" onclick="App.deleteSingleRecord(${originalIdx})" title="Delete this entry">
-                  <span>🗑️</span>
-                  <span>Delete</span>
+          const wrap = document.createElement('div');
+          wrap.className = 'swipe-row-wrap';
+          const safeNameArg = this.escapeHtmlStr(rec.studentName).replace(/'/g, "\\'");
+          wrap.innerHTML = `
+            <div class="swipe-action-left" onclick="App.openConsolidatedReportModalForStudent('${safeNameArg}')">📲 WA</div>
+            <div class="swipe-action-right" onclick="App.deleteSingleRecord(${originalIdx})">🗑️ Delete</div>
+            <div class="swipe-row-content" style="padding: 12px; background: #fff; border: 1px solid var(--border); border-radius: var(--radius-sm);">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                <span style="font-weight: 700; font-size: 14px; color: var(--primary); cursor: pointer;" onclick="App.openStudentSanadDrawerByName('${safeNameArg}')" title="Open Student Sanad Profile">${this.escapeHtmlStr(rec.studentName)} 👤</span>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <span class="grade-pill">${this.escapeHtmlStr(rec.grade)}</span>
+                  <button class="btn-danger" style="padding: 4px 8px; font-size: 11px; border-radius: 4px; background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; cursor: pointer; display: flex; align-items: center; gap: 3px;" onclick="App.deleteSingleRecord(${originalIdx})" title="Delete this entry">
+                    <span>🗑️</span>
+                    <span>Delete</span>
+                  </button>
+                </div>
+              </div>
+              <div style="font-size: 12px; color: var(--text-muted);">${this.escapeHtmlStr(rec.date)} ${rec.hijriDate ? '• ' + this.escapeHtmlStr(rec.hijriDate) : ''} • <strong>${this.escapeHtmlStr(rec.section)}</strong>: ${this.escapeHtmlStr(rec.details)}</div>
+              ${rec.questions && rec.questions.length > 1 ? `
+                <div style="font-size: 11px; background: #f0fdf4; color: #166534; padding: 4px 8px; border-radius: 4px; margin-top: 4px; border: 1px solid #bbf7d0; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                  <span>⚖️ <strong>Average of ${rec.questions.length} Questions:</strong></span>
+                  ${rec.questions.map((q, qi) => `<span style="background: #ffffff; padding: 1px 6px; border-radius: 3px; border: 1px solid #86efac;">Q${qi+1}: Juz ${q.juz}, P. ${q.page} (<strong>${q.score.toFixed(1)}</strong>)</span>`).join(' ')}
+                </div>
+              ` : ''}
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px; flex-wrap: wrap; gap: 6px;">
+                <div style="font-size: 12px; font-style: italic; color: #475569;">Remarks: ${this.escapeHtmlStr(rec.remarks || 'None')}</div>
+                <button type="button" class="btn-secondary" style="font-size: 11px; padding: 3px 8px; color: #166534; border-color: #86efac; background: #f0fdf4; border-radius: 4px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 4px;" onclick="App.openConsolidatedReportModalForStudent('${safeNameArg}')" title="Generate consolidated daily WhatsApp report for this student">
+                  <span>📲</span> Daily WA Report
                 </button>
               </div>
             </div>
-            <div style="font-size: 12px; color: var(--text-muted);">${rec.date} ${rec.hijriDate ? '• ' + rec.hijriDate : ''} • <strong>${rec.section}</strong>: ${rec.details}</div>
-            ${rec.questions && rec.questions.length > 1 ? `
-              <div style="font-size: 11px; background: #f0fdf4; color: #166534; padding: 4px 8px; border-radius: 4px; margin-top: 4px; border: 1px solid #bbf7d0; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
-                <span>⚖️ <strong>Average of ${rec.questions.length} Questions:</strong></span>
-                ${rec.questions.map((q, qi) => `<span style="background: #ffffff; padding: 1px 6px; border-radius: 3px; border: 1px solid #86efac;">Q${qi+1}: Juz ${q.juz}, P. ${q.page} (<strong>${q.score.toFixed(1)}</strong>)</span>`).join(' ')}
-              </div>
-            ` : ''}
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px; flex-wrap: wrap; gap: 6px;">
-              <div style="font-size: 12px; font-style: italic; color: #475569;">Remarks: ${rec.remarks || 'None'}</div>
-              <button type="button" class="btn-secondary" style="font-size: 11px; padding: 3px 8px; color: #166534; border-color: #86efac; background: #f0fdf4; border-radius: 4px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 4px;" onclick="App.openConsolidatedReportModalForStudent('${rec.studentName}')" title="Generate consolidated daily WhatsApp report for this student">
-                <span>📲</span> Daily WA Report
-              </button>
-            </div>
           `;
-          container.appendChild(card);
+          container.appendChild(wrap);
         });
+        this.bindSwipeableLogRows();
       },
 
       saveAndOpenWhatsApp() {
@@ -10185,20 +11130,24 @@ ${exam.overallRemarks.trim()}
 
         this.students.forEach((st, idx) => {
           const card = document.createElement('div');
-          card.style.cssText = "display: flex; justify-content: space-between; align-items: center; padding: 12px; background: #fff; border: 1px solid var(--border); border-radius: var(--radius-sm); position: relative; gap: 10px;";
+          card.style.cssText = "display: flex; justify-content: space-between; align-items: center; padding: 12px; background: #fff; border: 1px solid var(--border); border-radius: var(--radius-sm); position: relative; gap: 10px; flex-wrap: wrap;";
+          const avatarHtml = st.photo
+            ? `<img src="${st.photo}" style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--primary); flex-shrink: 0;">`
+            : this.getStudentProgressRingSVG(st.curPage || 1, 38);
           card.innerHTML = `
-            <div style="display: flex; align-items: center; gap: 12px; min-width: 0;">
-              ${this.getStudentProgressRingSVG(st.curPage || 1, 38)}
+            <div style="display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; cursor: pointer;" onclick="App.openStudentSanadDrawer(${idx})" title="Open Student Sanad Profile">
+              ${avatarHtml}
               <div style="min-width: 0;">
-                <div style="font-weight: 700; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${st.name}</div>
-                <div style="font-size: 12px; color: var(--text-muted);">Class ${st.class} • ITS: ${st.its} • Mobile: ${st.phone}</div>
+                <div style="font-weight: 700; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--primary);">${this.escapeHtmlStr(st.name)}</div>
+                <div style="font-size: 12px; color: var(--text-muted);">Class ${this.escapeHtmlStr(st.class)} • ITS: ${this.escapeHtmlStr(st.its)} • Mobile: ${this.escapeHtmlStr(st.phone)}</div>
                 <div style="font-size: 11px; color: var(--accent-green); font-weight: 600;">Current: Juz ${st.curJuz}, Page ${st.curPage}</div>
               </div>
             </div>
             <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-              <button class="btn-primary" style="padding: 6px 10px; font-size: 11px; background: var(--primary); color: #fff;" onclick="App.openSingleEntryForStudent(${idx})" title="Record Tasmee for ${st.name}">📝 Record</button>
+              <button class="btn-secondary" style="padding: 6px 9px; font-size: 11px; background: #fffbeb; border-color: #f59e0b; color: #92400e;" onclick="App.openStudentSanadDrawer(${idx})" title="View Student Sanad Dossier">📜 Sanad</button>
+              <button class="btn-primary" style="padding: 6px 10px; font-size: 11px; background: var(--primary); color: #fff;" onclick="App.openSingleEntryForStudent(${idx})" title="Record Tasmee for ${this.escapeHtmlStr(st.name)}">📝 Record</button>
               <button class="btn-secondary" style="padding: 6px 10px; font-size: 11px;" onclick="App.selectStudentFromRoster(${idx})" title="Quick Tasmee carousel">⚡ Tasmee</button>
-              <button class="btn-danger" style="padding: 6px 8px; font-size: 11px;" onclick="App.promptDeleteStudent('${st.id}', '${st.name}')" title="Delete student">🗑️</button>
+              <button class="btn-danger" style="padding: 6px 8px; font-size: 11px;" onclick="App.promptDeleteStudent('${st.id}', '${this.escapeHtmlStr(st.name).replace(/'/g, "\\'")}')" title="Delete student">🗑️</button>
             </div>
           `;
           container.appendChild(card);
@@ -11552,8 +12501,9 @@ ${exam.overallRemarks.trim()}
   <!-- ============================================================= -->
   <!-- IKHTEBAAR PRINTABLE SANAD (CERTIFICATE) MODAL                -->
   <!-- ============================================================= -->
-  <div class="modal-overlay" id="ikhtebaar-sanad-modal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 9999; align-items: center; justify-content: center; backdrop-filter: blur(3px); overflow-y: auto; padding: 16px;">
+  <div class="modal-overlay bottom-sheet-capable" id="ikhtebaar-sanad-modal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 9999; align-items: center; justify-content: center; backdrop-filter: blur(3px); overflow-y: auto; padding: 16px;">
     <div class="modal-card" style="max-width: 680px; width: 100%; max-height: 94vh; display: flex; flex-direction: column; background: #ffffff; border-radius: var(--radius); padding: 20px; box-shadow: 0 25px 35px -5px rgba(0, 0, 0, 0.3); overflow-y: auto;">
+      <div class="sheet-handle-wrap no-print"><div class="sheet-handle"></div></div>
       <div class="no-print" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;">
         <div style="font-weight: 800; font-size: 14px; color: #78350f; display: flex; align-items: center; gap: 6px;">
           <span>📜</span> Formal Examination Sanad Preview (شهادة الإختبار)
@@ -11663,8 +12613,9 @@ ${exam.overallRemarks.trim()}
   <!-- ============================================================= -->
   <!-- CONSOLIDATED DAILY REPORT WHATSAPP MODAL -->
   <!-- ============================================================= -->
-  <div class="modal-overlay" id="consolidated-report-modal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center; backdrop-filter: blur(2px);">
+  <div class="modal-overlay bottom-sheet-capable" id="consolidated-report-modal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center; backdrop-filter: blur(2px);">
     <div class="modal-card" style="max-width: 540px; width: 95%; max-height: 92vh; display: flex; flex-direction: column; background: #ffffff; border-radius: var(--radius); padding: 18px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2); overflow-y: auto;">
+      <div class="sheet-handle-wrap"><div class="sheet-handle"></div></div>
       
       <!-- Modal Header -->
       <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; border-bottom: 1px solid #f1f5f9; padding-bottom: 10px;">
@@ -11756,6 +12707,71 @@ ${exam.overallRemarks.trim()}
           <span>📲</span>
           <span>Send on WhatsApp</span>
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================= -->
+  <!-- STUDENT SANAD PROFILE DRAWER (PHOTO AVATAR & MULTI-TAB HISTORY) -->
+  <!-- ============================================================= -->
+  <div class="modal-overlay bottom-sheet-capable" id="student-sanad-drawer" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 9999; align-items: center; justify-content: center; backdrop-filter: blur(3px);">
+    <div class="modal-card" style="max-width: 600px; width: 96%; max-height: 92vh; display: flex; flex-direction: column; background: #ffffff; border-radius: var(--radius); padding: 18px; box-shadow: 0 20px 35px -5px rgba(0, 0, 0, 0.28); overflow-y: auto;">
+      <div class="sheet-handle-wrap"><div class="sheet-handle"></div></div>
+
+      <!-- Drawer Top Header -->
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1px solid #f1f5f9; padding-bottom: 8px;">
+        <div style="font-weight: 800; font-size: 14px; color: var(--primary); display: flex; align-items: center; gap: 6px;">
+          <span>📜</span> Student Sanad Dossier (سَنَدُ الطَّالِبِ)
+        </div>
+        <button class="btn-icon" style="background: #f1f5f9; color: #475569; width: 28px; height: 28px; border-radius: 50%; border: none; font-size: 14px; cursor: pointer;" onclick="App.closeStudentSanadDrawer()">✕</button>
+      </div>
+
+      <!-- Framed Sanad Identity Card with Photo Avatar -->
+      <div class="student-sanad-banner">
+        <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+            <div class="sanad-photo-avatar" id="sanad-profile-avatar">ZA</div>
+            <div style="display: flex; gap: 4px;">
+              <label style="font-size: 10px; font-weight: 700; color: #78350f; background: #fef3c7; border: 1px solid #f59e0b; padding: 2px 7px; border-radius: 999px; cursor: pointer;">
+                📷 Photo
+                <input type="file" id="sanad-photo-input" accept="image/*" style="display: none;" onchange="App.handleStudentPhotoUpload(event)">
+              </label>
+              <button type="button" id="sanad-clear-photo-btn" style="display: none; font-size: 10px; font-weight: 700; color: #b91c1c; background: #fee2e2; border: 1px solid #fca5a5; padding: 2px 6px; border-radius: 999px; cursor: pointer;" onclick="App.clearStudentPhoto()">✕</button>
+            </div>
+          </div>
+
+          <div style="flex: 1; min-width: 190px;">
+            <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+              <h3 style="margin: 0; font-size: 17px; font-weight: 800; color: var(--primary);" id="sanad-profile-name">Student Name</h3>
+              <span class="badge" id="sanad-profile-class" style="background: #fef3c7; color: #78350f; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 6px;">4-B</span>
+            </div>
+            <div style="font-size: 11.5px; color: var(--text-muted); margin-top: 3px;" id="sanad-profile-meta">ITS: — • Mobile: —</div>
+            <div style="font-size: 12px; color: #047857; font-weight: 700; margin-top: 4px;" id="sanad-profile-station">Current Station: Juz 29, Page 562</div>
+          </div>
+
+          <div id="sanad-profile-ring-slot"></div>
+        </div>
+      </div>
+
+      <!-- Quick Action Strip -->
+      <div style="display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap;">
+        <button type="button" class="btn-primary" style="flex: 1; padding: 7px 10px; font-size: 11px;" onclick="App.sanadJumpToTasmee()">⚡ Quick Tasmee</button>
+        <button type="button" class="btn-secondary" style="flex: 1; padding: 7px 10px; font-size: 11px;" onclick="App.sanadJumpToSingle()">📝 Single Entry</button>
+        <button type="button" class="btn-save-wa" style="flex: 1; padding: 7px 10px; font-size: 11px;" onclick="App.sanadOpenConsolidatedWA()">📲 Daily WA</button>
+      </div>
+
+      <!-- 5-Tab Navigation Strip -->
+      <div class="analytics-nav" style="margin-bottom: 12px; flex-wrap: wrap; gap: 4px;" id="sanad-tabs-bar">
+        <button type="button" class="analytics-tab-btn active" id="sanad-tab-timeline" onclick="App.switchSanadTab('timeline')" style="font-size: 11px; padding: 6px 8px;">📅 Timeline</button>
+        <button type="button" class="analytics-tab-btn" id="sanad-tab-attendance" onclick="App.switchSanadTab('attendance')" style="font-size: 11px; padding: 6px 8px;">✓ Attendance</button>
+        <button type="button" class="analytics-tab-btn" id="sanad-tab-murajaat" onclick="App.switchSanadTab('murajaat')" style="font-size: 11px; padding: 6px 8px;">📖 Muraja'at</button>
+        <button type="button" class="analytics-tab-btn" id="sanad-tab-ikhtebaar" onclick="App.switchSanadTab('ikhtebaar')" style="font-size: 11px; padding: 6px 8px;">🎓 Ikhtebaar</button>
+        <button type="button" class="analytics-tab-btn" id="sanad-tab-remedial" onclick="App.switchSanadTab('remedial')" style="font-size: 11px; padding: 6px 8px;">🎯 Remedial</button>
+      </div>
+
+      <!-- Dynamic Multi-Tab Content Body -->
+      <div id="sanad-tab-body" style="min-height: 180px; max-height: 360px; overflow-y: auto; padding-right: 2px;">
+        <!-- Rendered dynamically by renderSanadTabBody() -->
       </div>
     </div>
   </div>
