@@ -528,6 +528,108 @@
     .btn-ns-helper:hover {
       background: #f1f5f9;
     }
+
+    /* eLearningQuran Daily Sync Queue & Reminder Styles */
+    .sync-count-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: #ef4444;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--primary);
+      box-shadow: 0 2px 6px rgba(239, 68, 68, 0.45);
+      animation: pulseBadge 2s infinite;
+    }
+    @keyframes pulseBadge {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+    .portal-sync-banner {
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+    }
+    .portal-sync-banner.pending {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1.5px solid #f59e0b;
+      border-left: 5px solid #b45309;
+      color: #78350f;
+    }
+    .portal-sync-banner.done {
+      background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+      border: 1.5px solid #22c55e;
+      border-left: 5px solid #15803d;
+      color: #166534;
+    }
+    .portal-sync-banner.idle {
+      background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #0284c7;
+      color: #334155;
+    }
+    .sync-student-card {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-left: 5px solid #d97706;
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s ease;
+    }
+    .sync-student-card.is-synced {
+      border-left-color: #16a34a;
+      background: #f8fdf9;
+      opacity: 0.9;
+    }
+    .sync-copy-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+    }
+    .btn-copy-chip {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #1e293b;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+    .btn-copy-chip:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+    .btn-copy-chip.copied {
+      background: #dcfce7 !important;
+      border-color: #22c55e !important;
+      color: #15803d !important;
+    }
     .question-card {
       background: #ffffff;
       border: 1.5px solid #e2e8f0;
@@ -1977,6 +2079,7 @@
       <div class="header-actions" id="header-action-buttons">
       <button id="btn-lang-toggle" class="lang-pill-btn" onclick="App.toggleLanguage()" title="Switch Language / تبديل اللغة">🌐 عربي</button>
       <button class="btn-icon" id="btn-nav-home" title="Dashboard Home" onclick="App.navTo('dashboard-view')">🏠</button>
+      <button class="btn-icon" id="btn-nav-portal-sync" title="eLearningQuran Daily Sync Queue" onclick="App.navTo('portal-sync-view')" style="position: relative;">🌐<span id="header-portal-pending-badge" class="sync-count-badge" style="display: none;">0</span></button>
       <button class="btn-icon" id="btn-nav-ikhtebaar" title="Ikhtebaar (Hifz Exam)" onclick="App.navTo('ikhtebaar-view')">🎓</button>
       <button class="btn-icon" id="btn-nav-tasmee" title="Quick Tasmee" onclick="App.navTo('tasmee-view')">⚡</button>
       <button class="btn-icon" id="btn-nav-attendance" title="Attendance" onclick="App.navTo('attendance-view')">📅</button>
@@ -2214,11 +2317,40 @@
         </div>
       </div>
 
+      <!-- Dynamic eLearningQuran.com Daily Sync Reminder Banner -->
+      <div id="dashboard-portal-sync-banner" class="portal-sync-banner idle">
+        <div style="flex: 1; min-width: 210px;">
+          <div style="font-weight: 800; font-size: 13px; display: flex; align-items: center; gap: 6px;" id="dash-sync-title">
+            🌐 eLearningQuran Daily Sync Ready
+          </div>
+          <div style="font-size: 11px; margin-top: 2px; opacity: 0.9;" id="dash-sync-subtitle">
+            Log today's Tasmee evaluations to build your daily portal upload queue.
+          </div>
+        </div>
+        <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+          <button type="button" class="btn-primary" style="padding: 7px 12px; font-size: 11px; font-weight: 800; background: #0284c7; border-color: #0369a1;" onclick="App.navTo('portal-sync-view')">
+            📋 Open Sync Queue
+          </button>
+          <button type="button" class="btn-secondary" style="padding: 7px 10px; font-size: 11px; font-weight: 700;" onclick="App.launchElearningPortal()">
+            🔗 elearningquran.com ↗
+          </button>
+        </div>
+      </div>
+
       <div class="action-grid">
         <div class="action-tile primary-tile" onclick="App.navTo('tasmee-view')">
           <div class="action-icon">⚡</div>
           <div class="action-title">Quick Tasmee Flow</div>
           <div class="action-desc">Fast continuous entry for 20+ students with auto-continuation</div>
+        </div>
+
+        <div class="action-tile" onclick="App.navTo('portal-sync-view')" style="border-left: 4px solid #0284c7; background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 100%);">
+          <div class="action-icon" style="background: #e0f2fe; color: #0369a1;">🌐</div>
+          <div class="action-title" style="color: #0369a1; display: flex; align-items: center; justify-content: space-between; gap: 6px;">
+            <span>eLearningQuran Sync Queue</span>
+            <span id="tile-portal-pending-pill" style="font-size: 10px; background: #fee2e2; color: #b91c1c; padding: 2px 7px; border-radius: 10px; font-weight: 800; display: none;">0 Pending</span>
+          </div>
+          <div class="action-desc">Daily upload checklist, 1-tap copy pack, CSV export & daily phone alarms</div>
         </div>
 
         <div class="action-tile" onclick="App.navTo('ikhtebaar-view')" style="border-left: 4px solid #b45309; background: linear-gradient(135deg, #fffbeb 0%, #ffffff 100%);">
@@ -4044,6 +4176,114 @@
       </div>
     </div>
 
+    <!-- ============================================================= -->
+    <!-- 10. ELEARNINGQURAN.COM DAILY SYNC QUEUE & REMINDERS VIEW      -->
+    <!-- ============================================================= -->
+    <div id="portal-sync-view" class="view-screen">
+      <div class="view-title-bar" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="font-size: 26px;">🌐</span>
+          <div>
+            <div class="view-title" style="margin-bottom: 0;">eLearningQuran Daily Sync Queue</div>
+            <div style="font-size: 11px; color: var(--text-muted); font-weight: 600;">1-Tap Copy Pack, Portal Checklist, Excel/CSV Export & Daily Anti-Forget Alarms</div>
+          </div>
+        </div>
+        <button class="btn-back" onclick="App.navTo('dashboard-view')">← Dashboard</button>
+      </div>
+
+      <!-- Top Progress & Launch Card -->
+      <div class="card" style="background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 100%); border: 1.5px solid #bae6fd;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
+          <div>
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <strong style="font-size: 15px; color: #0369a1;" id="portal-sync-summary-text">0 / 0 Students Synced Today</strong>
+              <span id="portal-sync-streak-pill" style="background: #fef3c7; color: #b45309; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; border: 1px solid #f59e0b;">🔥 0 Day Streak</span>
+            </div>
+            <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">
+              Sign into elearningquran.com in another tab, then copy & mark off each student below.
+            </div>
+          </div>
+          <div style="display: flex; gap: 6px; align-items: center;">
+            <input type="date" class="form-input" id="portal-sync-date" onchange="App.renderPortalSyncView()" style="padding: 6px 8px; font-size: 12px; font-weight: 700;">
+            <button type="button" class="btn-primary" style="padding: 8px 14px; font-size: 12px; font-weight: 800; background: #0284c7; border-color: #0369a1; white-space: nowrap;" onclick="App.launchElearningPortal()">
+              🔗 Open elearningquran.com ↗
+            </button>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div style="width: 100%; height: 10px; background: #e0f2fe; border-radius: 999px; overflow: hidden; margin-bottom: 12px;">
+          <div id="portal-sync-progress-bar" style="width: 0%; height: 100%; background: linear-gradient(90deg, #0284c7, #16a34a); transition: width 0.25s ease;"></div>
+        </div>
+
+        <!-- Batch Export & Action Buttons -->
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" class="btn-secondary" style="padding: 7px 12px; font-size: 12px; font-weight: 700;" onclick="App.exportPortalCSV()">
+            📊 Download CSV (.csv)
+          </button>
+          <button type="button" class="btn-secondary" style="padding: 7px 12px; font-size: 12px; font-weight: 700;" onclick="App.copyPortalTSV()">
+            📋 Copy Rows for Excel
+          </button>
+          <button type="button" class="btn-secondary" style="padding: 7px 12px; font-size: 12px; font-weight: 700; background: #f0fdf4; border-color: #86efac; color: #15803d;" onclick="App.markAllPortalSynced()">
+            ✅ Mark All Pending Synced
+          </button>
+        </div>
+      </div>
+
+      <!-- Daily Anti-Forget Reminder & Phone Calendar Alarm Card -->
+      <div class="card" id="portal-reminder-card" style="background: linear-gradient(135deg, #fffbeb 0%, #ffffff 100%); border: 1.5px solid #fde68a;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 6px;">
+          <div style="display: flex; align-items: center; gap: 6px;">
+            <span style="font-size: 18px;">⏰</span>
+            <span style="font-weight: 800; font-size: 14px; color: #78350f;">Daily Anti-Forget Reminder System</span>
+          </div>
+          <label style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; cursor: pointer; color: #78350f;">
+            <input type="checkbox" id="portal-reminder-enabled" checked onchange="App.savePortalReminderPrefs()">
+            <span>Active Daily</span>
+          </label>
+        </div>
+
+        <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 10px;">
+          <div style="display: flex; align-items: center; gap: 6px;">
+            <label class="form-label" style="margin-bottom: 0; font-size: 12px;">Remind me daily at:</label>
+            <input type="time" class="form-input" id="portal-reminder-time" value="14:30" onchange="App.savePortalReminderPrefs()" style="width: 125px; padding: 5px 8px; font-size: 13px; font-weight: 700;">
+          </div>
+          <span id="portal-notif-status-badge" style="font-size: 11px; background: #f1f5f9; color: #475569; padding: 4px 8px; border-radius: 6px; font-weight: 600;">
+            Browser Alerts: Checking...
+          </span>
+        </div>
+
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" class="btn-secondary" id="btn-enable-portal-notif" style="padding: 8px 12px; font-size: 12px; font-weight: 700; border-color: #f59e0b; color: #92400e; background: #ffffff;" onclick="App.requestPortalNotificationPermission()">
+            🔔 Enable Browser Notification
+          </button>
+          <button type="button" class="btn-primary" style="padding: 8px 12px; font-size: 12px; font-weight: 800; background: #b45309; border-color: #92400e;" onclick="App.downloadDailyReminderICS()">
+            📅 Add Daily Phone Calendar Alarm (.ics)
+          </button>
+          <button type="button" class="btn-save-wa" style="padding: 8px 12px; font-size: 12px; font-weight: 700;" onclick="App.sendPortalReminderToSelfWhatsApp()">
+            💬 Send Checklist to My WhatsApp
+          </button>
+        </div>
+      </div>
+
+      <!-- Queue Filter & Search Bar -->
+      <div class="card" style="padding: 10px 12px; margin-bottom: 12px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <div style="display: flex; gap: 6px;">
+            <button type="button" class="analytics-tab-btn active" id="portal-filter-all" onclick="App.setPortalSyncFilter('all')" style="padding: 5px 10px; font-size: 12px;">All Evaluated</button>
+            <button type="button" class="analytics-tab-btn" id="portal-filter-pending" onclick="App.setPortalSyncFilter('pending')" style="padding: 5px 10px; font-size: 12px;">⏳ Pending</button>
+            <button type="button" class="analytics-tab-btn" id="portal-filter-synced" onclick="App.setPortalSyncFilter('synced')" style="padding: 5px 10px; font-size: 12px;">✅ Synced</button>
+          </div>
+          <input type="text" class="form-input" id="portal-sync-search" placeholder="Search name or ITS..." oninput="App.renderPortalSyncList()" style="flex: 1; min-width: 170px; padding: 6px 10px; font-size: 12px;">
+        </div>
+      </div>
+
+      <!-- Student Queue Container -->
+      <div id="portal-sync-list" style="margin-bottom: 60px;">
+        <!-- Dynamically populated daily student sync cards -->
+      </div>
+    </div>
+
   <!-- ============================================================= -->
   <div class="mobile-sticky-action-bar hidden-bar" id="mobile-sticky-bar">
     <div class="sticky-bar-info">
@@ -4424,6 +4664,7 @@
           this._dropdownsInitialized = true;
           this.initQuestionsForStudent();
           this.initIkhtebaarState();
+          this.initPortalSyncAndReminders();
           this.renderSingleEntryView();
           this.updateAttendanceCounts();
           this.updateDashboardKPIs();
@@ -4569,6 +4810,8 @@
           this.refreshWorldwideUrl();
         } else if (screenId === 'ikhtebaar-view') {
           this.renderIkhtebaarView();
+        } else if (screenId === 'portal-sync-view') {
+          this.renderPortalSyncView();
         }
         this.updateMobileStickyBar();
       },
@@ -4768,7 +5011,13 @@
         this.renderTeacherProfile();
         this.refreshWorldwideUrl();
         this.updateDashboardKPIs();
-        this.navTo('dashboard-view');
+        const urlParams = new URLSearchParams(window.location.search || '');
+        if (urlParams.get('open') === 'portal-sync') {
+          this.navTo('portal-sync-view');
+        } else {
+          this.navTo('dashboard-view');
+        }
+        setTimeout(() => this.checkPortalSyncReminder(), 1200);
       },
 
       renderTeacherProfile() {
@@ -6450,6 +6699,679 @@ ${exam.overallRemarks.trim()}
         s = s.replace(/^\d+\.\s*/, '').trim();
         if (s.toLowerCase() === 'ar-rahmaan') s = 'Ar-Rahman';
         return s || "Surah";
+      },
+
+      // ---------------------------------------------------------
+      // ELEARNINGQURAN.COM DAILY SYNC QUEUE & REMINDERS ENGINE
+      // ---------------------------------------------------------
+      portalSyncState: {
+        activeFilter: 'all',
+        syncLog: {},
+        reminderPrefs: {
+          enabled: true,
+          time: '14:30',
+          lastNotifiedDate: ''
+        },
+        _reminderTimer: null
+      },
+
+      initPortalSyncAndReminders() {
+        const savedLog = this.getSafeJSON('musajjal_portal_sync_log', {});
+        this.portalSyncState.syncLog = (savedLog && typeof savedLog === 'object') ? savedLog : {};
+
+        const savedPrefs = this.getSafeJSON('musajjal_portal_reminder_prefs', null);
+        if (savedPrefs && typeof savedPrefs === 'object') {
+          this.portalSyncState.reminderPrefs = Object.assign({ enabled: true, time: '14:30', lastNotifiedDate: '' }, savedPrefs);
+        }
+
+        const datePicker = document.getElementById('portal-sync-date');
+        if (datePicker && !datePicker.value) {
+          datePicker.value = this.getTodayDateKey();
+        }
+
+        const chkEl = document.getElementById('portal-reminder-enabled');
+        if (chkEl) chkEl.checked = this.portalSyncState.reminderPrefs.enabled !== false;
+        const timeEl = document.getElementById('portal-reminder-time');
+        if (timeEl) timeEl.value = this.portalSyncState.reminderPrefs.time || '14:30';
+
+        this.updateNotificationStatusBadge();
+        this.updatePortalSyncIndicators();
+
+        if (this.portalSyncState._reminderTimer) {
+          clearInterval(this.portalSyncState._reminderTimer);
+        }
+        this.portalSyncState._reminderTimer = setInterval(() => {
+          this.checkPortalSyncReminder();
+        }, 30000);
+      },
+
+      savePortalSyncLog() {
+        try {
+          localStorage.setItem('musajjal_portal_sync_log', JSON.stringify(this.portalSyncState.syncLog));
+        } catch(e) {
+          console.warn('[PortalSync] Could not save sync log:', e);
+        }
+      },
+
+      savePortalReminderPrefs() {
+        const enabled = document.getElementById('portal-reminder-enabled')?.checked ?? true;
+        const time = document.getElementById('portal-reminder-time')?.value || '14:30';
+        this.portalSyncState.reminderPrefs.enabled = enabled;
+        this.portalSyncState.reminderPrefs.time = time;
+        try {
+          localStorage.setItem('musajjal_portal_reminder_prefs', JSON.stringify(this.portalSyncState.reminderPrefs));
+        } catch(e) {}
+        this.triggerHaptic('light');
+        this.showMilestoneToast('⏰ Reminder Saved', enabled ? `Daily sync reminder set for ${time}` : 'Daily reminder paused.');
+      },
+
+      formatRecordDateFromIso(isoDateKey) {
+        if (!isoDateKey) return new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+        const parts = isoDateKey.split('-');
+        if (parts.length !== 3) return isoDateKey;
+        const d = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+        return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+      },
+
+      getEvaluatedStudentsForDate(isoDateKey = null) {
+        const targetIso = isoDateKey || this.getTodayDateKey();
+        const targetDisplayDate = this.formatRecordDateFromIso(targetIso);
+        const logEntry = (this.portalSyncState.syncLog && this.portalSyncState.syncLog[targetIso]) || { syncedIds: [] };
+        const syncedSet = new Set(logEntry.syncedIds || []);
+
+        const dateRecs = (this.records || []).filter(r => r.date === targetDisplayDate);
+        const byStudent = new Map();
+
+        // Collect all students who have records on targetDisplayDate
+        dateRecs.forEach(r => {
+          const cleanName = (r.studentName || '').replace(/\s+\.\s*/g, ' ').trim();
+          const stObj = (this.students || []).find(s =>
+            s.name.replace(/\s+\.\s*/g, ' ').trim().toLowerCase() === cleanName.toLowerCase() ||
+            (r.its && s.its && s.its === r.its)
+          );
+          const studentKey = stObj ? (stObj.id || cleanName) : cleanName;
+          if (!studentKey) return;
+
+          if (!byStudent.has(studentKey)) {
+            byStudent.set(studentKey, {
+              studentKey,
+              student: stObj || { name: r.studentName, class: '4-B', its: r.its || 'N/A', attendance: 'Present' },
+              jadeed: null,
+              murajaat: null,
+              juzhaali: null,
+              ikhtebaar: null,
+              remarks: [],
+              isSynced: syncedSet.has(studentKey)
+            });
+          }
+
+          const item = byStudent.get(studentKey);
+          const sec = (r.section || '').toUpperCase();
+          if (sec === 'JADEED' && !item.jadeed) {
+            item.jadeed = `${r.details} (${r.grade || '10/10'})`;
+          } else if (sec.includes('MURAJA') && !item.murajaat) {
+            item.murajaat = `${r.details} (Avg: ${r.grade || '10/10'})`;
+          } else if (sec.includes('JUZ') && sec.includes('HAALI') && !item.juzhaali) {
+            item.juzhaali = `${r.details} (Avg: ${r.grade || '10/10'})`;
+          } else if (sec === 'IKHTEBAAR' && !item.ikhtebaar) {
+            item.ikhtebaar = `${r.details} (${r.grade || ''})`;
+          }
+
+          if (r.remarks && !['Evaluated', 'no remarks', "Muraja'at assessed", 'Juz Haali assessed', 'Good effort'].includes(r.remarks)) {
+            if (!item.remarks.includes(r.remarks)) item.remarks.push(r.remarks);
+          }
+        });
+
+        return Array.from(byStudent.values());
+      },
+
+      getPortalSyncStreak() {
+        const log = this.portalSyncState.syncLog || {};
+        let streak = 0;
+        const d = new Date();
+        // Check today first; if today isn't synced yet, start counting from yesterday
+        const todayKey = this.getTodayDateKey(d);
+        if (log[todayKey] && Array.isArray(log[todayKey].syncedIds) && log[todayKey].syncedIds.length > 0) {
+          streak++;
+        }
+        for (let i = 1; i <= 60; i++) {
+          const prev = new Date(d.getTime() - i * 86400000);
+          const key = this.getTodayDateKey(prev);
+          if (log[key] && Array.isArray(log[key].syncedIds) && log[key].syncedIds.length > 0) {
+            streak++;
+          } else if (i === 1 && streak === 0) {
+            break;
+          } else {
+            break;
+          }
+        }
+        return streak;
+      },
+
+      updatePortalSyncIndicators() {
+        const todayIso = this.getTodayDateKey();
+        const items = this.getEvaluatedStudentsForDate(todayIso);
+        const total = items.length;
+        const syncedCount = items.filter(i => i.isSynced).length;
+        const pendingCount = total - syncedCount;
+        const streak = this.getPortalSyncStreak();
+
+        // 1. Header bell badge
+        const hdrBadge = document.getElementById('header-portal-pending-badge');
+        if (hdrBadge) {
+          if (pendingCount > 0) {
+            hdrBadge.textContent = pendingCount;
+            hdrBadge.style.display = 'flex';
+          } else {
+            hdrBadge.style.display = 'none';
+          }
+        }
+
+        // 2. Dashboard tile pill
+        const tilePill = document.getElementById('tile-portal-pending-pill');
+        if (tilePill) {
+          if (pendingCount > 0) {
+            tilePill.textContent = `${pendingCount} Pending`;
+            tilePill.style.display = 'inline-block';
+            tilePill.style.background = '#fee2e2';
+            tilePill.style.color = '#b91c1c';
+          } else if (total > 0) {
+            tilePill.textContent = `✓ All Synced`;
+            tilePill.style.display = 'inline-block';
+            tilePill.style.background = '#dcfce7';
+            tilePill.style.color = '#15803d';
+          } else {
+            tilePill.style.display = 'none';
+          }
+        }
+
+        // 3. Dashboard banner
+        const banner = document.getElementById('dashboard-portal-sync-banner');
+        const titleEl = document.getElementById('dash-sync-title');
+        const subEl = document.getElementById('dash-sync-subtitle');
+        if (banner && titleEl && subEl) {
+          const rTime = this.portalSyncState.reminderPrefs?.time || '14:30';
+          if (pendingCount > 0) {
+            banner.className = 'portal-sync-banner pending';
+            titleEl.textContent = `⚠️ ${pendingCount} of ${total} Students Pending Upload on elearningquran.com`;
+            subEl.textContent = `Evaluated today • Open the Sync Queue for 1-tap copy & mark uploaded (Daily alert: ${rTime}).`;
+          } else if (total > 0) {
+            banner.className = 'portal-sync-banner done';
+            titleEl.textContent = `✅ All ${total} Evaluations Synced to elearningquran.com Today!`;
+            subEl.textContent = `Mubarak! Streak: 🔥 ${streak} Day${streak === 1 ? '' : 's'} • You're completely up to date.`;
+          } else {
+            banner.className = 'portal-sync-banner idle';
+            titleEl.textContent = `🌐 eLearningQuran Daily Sync Queue`;
+            subEl.textContent = `Log today's Tasmee evaluations to build your upload checklist (Daily alert: ${rTime}).`;
+          }
+        }
+      },
+
+      renderPortalSyncView() {
+        const datePicker = document.getElementById('portal-sync-date');
+        const isoDateKey = (datePicker && datePicker.value) ? datePicker.value : this.getTodayDateKey();
+        if (datePicker && !datePicker.value) datePicker.value = isoDateKey;
+
+        this.updateNotificationStatusBadge();
+        this.renderPortalSyncList();
+        this.updatePortalSyncIndicators();
+      },
+
+      setPortalSyncFilter(filter) {
+        this.portalSyncState.activeFilter = filter;
+        ['all', 'pending', 'synced'].forEach(f => {
+          const btn = document.getElementById(`portal-filter-${f}`);
+          if (btn) {
+            if (f === filter) btn.classList.add('active');
+            else btn.classList.remove('active');
+          }
+        });
+        this.renderPortalSyncList();
+        this.triggerHaptic('light');
+      },
+
+      renderPortalSyncList() {
+        const datePicker = document.getElementById('portal-sync-date');
+        const isoDateKey = (datePicker && datePicker.value) ? datePicker.value : this.getTodayDateKey();
+        const items = this.getEvaluatedStudentsForDate(isoDateKey);
+
+        const total = items.length;
+        const syncedCount = items.filter(i => i.isSynced).length;
+        const pct = total > 0 ? Math.round((syncedCount / total) * 100) : 0;
+
+        const sumEl = document.getElementById('portal-sync-summary-text');
+        if (sumEl) sumEl.textContent = `${syncedCount} / ${total} Students Synced (${pct}%)`;
+        const barEl = document.getElementById('portal-sync-progress-bar');
+        if (barEl) barEl.style.width = `${pct}%`;
+        const streakEl = document.getElementById('portal-sync-streak-pill');
+        if (streakEl) {
+          const streak = this.getPortalSyncStreak();
+          streakEl.textContent = `🔥 ${streak} Day Streak`;
+        }
+
+        const container = document.getElementById('portal-sync-list');
+        if (!container) return;
+        container.innerHTML = '';
+
+        const query = (document.getElementById('portal-sync-search')?.value || '').toLowerCase().trim();
+        const filter = this.portalSyncState.activeFilter || 'all';
+
+        const filtered = items.filter(item => {
+          if (filter === 'pending' && item.isSynced) return false;
+          if (filter === 'synced' && !item.isSynced) return false;
+          if (query) {
+            const hay = `${item.student.name} ${item.student.its || ''}`.toLowerCase();
+            if (!hay.includes(query)) return false;
+          }
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          container.innerHTML = `
+            <div style="text-align: center; padding: 36px 20px; background: #ffffff; border: 1.5px dashed var(--border); border-radius: var(--radius); color: var(--text-muted);">
+              <div style="font-size: 34px; margin-bottom: 8px;">${total === 0 ? '📝' : '🎉'}</div>
+              <div style="font-weight: 800; font-size: 14px; color: var(--text-main);">
+                ${total === 0 ? 'No evaluations logged for this date yet' : (filter === 'pending' ? 'All evaluations for this date are already synced!' : 'No matching students found')}
+              </div>
+              <div style="font-size: 12px; margin-top: 4px; margin-bottom: 12px;">
+                ${total === 0 ? 'Record students in Quick Tasmee or Single Student Record first.' : 'Great work keeping elearningquran.com up to date.'}
+              </div>
+              ${total === 0 ? `<button class="btn-primary" style="font-size: 12px; padding: 8px 14px;" onclick="App.navTo('tasmee-view')">⚡ Go to Quick Tasmee</button>` : ''}
+            </div>
+          `;
+          return;
+        }
+
+        filtered.forEach(item => {
+          const st = item.student;
+          const card = document.createElement('div');
+          card.className = `sync-student-card ${item.isSynced ? 'is-synced' : ''}`;
+          card.id = `sync-card-${item.studentKey.replace(/[^a-zA-Z0-9_-]/g, '_')}`;
+
+          const ns = st.nextSession || {};
+          const nsParts = [];
+          if (ns.murajaat) nsParts.push(`Muraja'at: ${ns.murajaat}`);
+          if (ns.juzhaali) nsParts.push(`Juz Haali: ${ns.juzhaali}`);
+          if (ns.jadeed) nsParts.push(`Jadeed: ${ns.jadeed}`);
+          const remarksText = [...item.remarks, ...nsParts].join(' | ') || 'Satisfactory recitation';
+
+          const fullSummary = [
+            `Student: ${st.name} (ITS: ${st.its || 'N/A'})`,
+            `Attendance: ${st.attendance || 'Present'}`,
+            item.jadeed ? `Jadeed: ${item.jadeed}` : null,
+            item.murajaat ? `Muraja'at: ${item.murajaat}` : null,
+            item.juzhaali ? `Juz Haali: ${item.juzhaali}` : null,
+            `Remarks/Next: ${remarksText}`
+          ].filter(Boolean).join('\n');
+
+          card.innerHTML = `
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; border-bottom: 1px solid #f1f5f9; padding-bottom: 8px;">
+              <div>
+                <div style="font-weight: 800; font-size: 14px; color: var(--text-main);">${this.escapeHtmlStr(st.name)}</div>
+                <div style="font-size: 11px; color: var(--text-muted);">
+                  Class ${this.escapeHtmlStr(st.class || '4-B')} • ITS: <strong>${this.escapeHtmlStr(st.its || 'N/A')}</strong> • Att: <strong>${this.escapeHtmlStr(st.attendance || 'Present')}</strong>
+                </div>
+              </div>
+              <div style="display: flex; gap: 6px; align-items: center;">
+                <button type="button" class="btn-copy-chip" data-copy="${this.escapeHtmlStr(st.its || '')}" onclick="App.copyPortalChip(this)">📋 Copy ITS</button>
+                <button type="button" class="${item.isSynced ? 'btn-secondary' : 'btn-primary'}" style="padding: 5px 11px; font-size: 11px; font-weight: 800; ${item.isSynced ? 'background:#dcfce7; color:#15803d; border-color:#86efac;' : 'background:#16a34a; border-color:#15803d;'}" onclick="App.toggleStudentPortalSynced('${this.escapeHtmlStr(item.studentKey)}', '${isoDateKey}', ${!item.isSynced})">
+                  ${item.isSynced ? '✅ Synced ✓' : '☐ Mark Synced ✓'}
+                </button>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px;">
+              ${item.jadeed ? `
+                <div class="sync-copy-row">
+                  <div><strong style="color: #047857;">Jadeed:</strong> ${this.escapeHtmlStr(item.jadeed)}</div>
+                  <button type="button" class="btn-copy-chip" data-copy="${this.escapeHtmlStr(item.jadeed)}" onclick="App.copyPortalChip(this)">Copy</button>
+                </div>` : ''}
+              ${item.murajaat ? `
+                <div class="sync-copy-row">
+                  <div><strong style="color: #0369a1;">Muraja'at:</strong> ${this.escapeHtmlStr(item.murajaat)}</div>
+                  <button type="button" class="btn-copy-chip" data-copy="${this.escapeHtmlStr(item.murajaat)}" onclick="App.copyPortalChip(this)">Copy</button>
+                </div>` : ''}
+              ${item.juzhaali ? `
+                <div class="sync-copy-row">
+                  <div><strong style="color: #b45309;">Juz Haali:</strong> ${this.escapeHtmlStr(item.juzhaali)}</div>
+                  <button type="button" class="btn-copy-chip" data-copy="${this.escapeHtmlStr(item.juzhaali)}" onclick="App.copyPortalChip(this)">Copy</button>
+                </div>` : ''}
+              ${item.ikhtebaar ? `
+                <div class="sync-copy-row">
+                  <div><strong style="color: #7c3aed;">Ikhtebaar:</strong> ${this.escapeHtmlStr(item.ikhtebaar)}</div>
+                  <button type="button" class="btn-copy-chip" data-copy="${this.escapeHtmlStr(item.ikhtebaar)}" onclick="App.copyPortalChip(this)">Copy</button>
+                </div>` : ''}
+              <div class="sync-copy-row">
+                <div><strong style="color: #475569;">Remarks / Next Plan:</strong> ${this.escapeHtmlStr(remarksText)}</div>
+                <button type="button" class="btn-copy-chip" data-copy="${this.escapeHtmlStr(remarksText)}" onclick="App.copyPortalChip(this)">Copy</button>
+              </div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="btn-copy-chip" data-copy="${this.escapeHtmlStr(fullSummary)}" onclick="App.copyPortalChip(this)" style="padding: 6px 12px;">
+                📋 Copy Full Student Summary
+              </button>
+              <button type="button" class="btn-secondary" style="font-size: 11px; padding: 6px 10px;" onclick="App.launchElearningPortal()">
+                🔗 Open Portal ↗
+              </button>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      },
+
+      copyPortalChip(btn) {
+        if (!btn) return;
+        const text = btn.getAttribute('data-copy') || '';
+        const orig = btn.getAttribute('data-orig-label') || btn.textContent;
+        btn.setAttribute('data-orig-label', orig);
+        btn.classList.add('copied');
+        btn.textContent = 'Copied ✓';
+        this.triggerHaptic('light');
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          btn.textContent = orig;
+        }, 1400);
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => this._fallbackCopyText(text));
+        } else {
+          this._fallbackCopyText(text);
+        }
+      },
+
+      _fallbackCopyText(text) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch(e) {}
+      },
+
+      toggleStudentPortalSynced(studentKey, isoDateKey = null, scrollToNext = false) {
+        const key = isoDateKey || this.getTodayDateKey();
+        if (!this.portalSyncState.syncLog[key]) {
+          this.portalSyncState.syncLog[key] = { syncedIds: [], lastSyncedAt: '' };
+        }
+        const arr = this.portalSyncState.syncLog[key].syncedIds;
+        const idx = arr.indexOf(studentKey);
+        let nowSynced = false;
+        if (idx !== -1) {
+          arr.splice(idx, 1);
+        } else {
+          arr.push(studentKey);
+          nowSynced = true;
+        }
+        this.portalSyncState.syncLog[key].lastSyncedAt = new Date().toTimeString().slice(0, 5);
+        this.savePortalSyncLog();
+
+        this.renderPortalSyncList();
+        this.updatePortalSyncIndicators();
+
+        const items = this.getEvaluatedStudentsForDate(key);
+        const pendingItems = items.filter(i => !i.isSynced);
+        if (nowSynced && items.length > 0 && pendingItems.length === 0) {
+          this.triggerHaptic('celebrate');
+          this.triggerConfetti();
+          this.showMilestoneToast('🎉 All Synced to elearningquran.com!', `All ${items.length} students uploaded for today!`);
+        } else {
+          this.triggerHaptic('success');
+          if (scrollToNext && pendingItems.length > 0) {
+            const nextId = `sync-card-${pendingItems[0].studentKey.replace(/[^a-zA-Z0-9_-]/g, '_')}`;
+            const nextEl = document.getElementById(nextId);
+            if (nextEl) nextEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }
+      },
+
+      markAllPortalSynced() {
+        const datePicker = document.getElementById('portal-sync-date');
+        const isoDateKey = (datePicker && datePicker.value) ? datePicker.value : this.getTodayDateKey();
+        const items = this.getEvaluatedStudentsForDate(isoDateKey);
+        if (items.length === 0) {
+          alert('No evaluations found for this date.');
+          return;
+        }
+        this.portalSyncState.syncLog[isoDateKey] = {
+          syncedIds: items.map(i => i.studentKey),
+          lastSyncedAt: new Date().toTimeString().slice(0, 5)
+        };
+        this.savePortalSyncLog();
+        this.renderPortalSyncList();
+        this.updatePortalSyncIndicators();
+        this.triggerHaptic('celebrate');
+        this.triggerConfetti();
+        this.showMilestoneToast('✅ Marked All Synced', `${items.length} students marked uploaded on elearningquran.com!`);
+      },
+
+      launchElearningPortal() {
+        this.triggerHaptic('light');
+        window.open('https://elearningquran.com', '_blank', 'noopener');
+      },
+
+      _buildPortalRows(isoDateKey) {
+        const items = this.getEvaluatedStudentsForDate(isoDateKey);
+        const dispDate = this.formatRecordDateFromIso(isoDateKey);
+        const headers = ['Date', 'ITS', 'Student_Name', 'Class', 'Attendance', 'Jadeed', 'Murajaat', 'Juz_Haali', 'Next_Murajaat', 'Next_JuzHaali', 'Next_Jadeed', 'Remarks', 'Portal_Synced'];
+        const rows = items.map(item => {
+          const st = item.student;
+          const ns = st.nextSession || {};
+          return [
+            dispDate,
+            st.its || '',
+            st.name || '',
+            st.class || '',
+            st.attendance || 'Present',
+            item.jadeed || '',
+            item.murajaat || '',
+            item.juzhaali || '',
+            ns.murajaat || '',
+            ns.juzhaali || '',
+            ns.jadeed || '',
+            item.remarks.join(' | '),
+            item.isSynced ? 'YES' : 'PENDING'
+          ];
+        });
+        return { headers, rows };
+      },
+
+      exportPortalCSV() {
+        const isoDateKey = document.getElementById('portal-sync-date')?.value || this.getTodayDateKey();
+        const { headers, rows } = this._buildPortalRows(isoDateKey);
+        const csvEscape = (v) => `"${String(v || '').replace(/"/g, '""')}"`;
+        const csv = [headers.map(csvEscape).join(','), ...rows.map(r => r.map(csvEscape).join(','))].join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Hifz_Pro_eLearningQuran_${isoDateKey}.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+        this.triggerHaptic('light');
+        this.showMilestoneToast('📊 CSV Exported', `Exported ${rows.length} rows for ${isoDateKey}`);
+      },
+
+      copyPortalTSV() {
+        const isoDateKey = document.getElementById('portal-sync-date')?.value || this.getTodayDateKey();
+        const { headers, rows } = this._buildPortalRows(isoDateKey);
+        const tsv = [headers.join('\t'), ...rows.map(r => r.map(c => String(c || '').replace(/[\t\n\r]+/g, ' ')).join('\t'))].join('\n');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(tsv).then(() => {
+            this.triggerHaptic('light');
+            this.showMilestoneToast('📋 Copied Excel Rows', `${rows.length} student rows copied cleanly (tab-separated).`);
+          });
+        }
+      },
+
+      updateNotificationStatusBadge() {
+        const badge = document.getElementById('portal-notif-status-badge');
+        const btn = document.getElementById('btn-enable-portal-notif');
+        if (!badge) return;
+        if (!('Notification' in window)) {
+          badge.textContent = 'Browser Alerts: Not Supported (Use .ics Calendar Alarm)';
+          return;
+        }
+        const perm = Notification.permission;
+        if (perm === 'granted') {
+          badge.textContent = 'Browser Alerts: Enabled ✅';
+          badge.style.background = '#dcfce7';
+          badge.style.color = '#15803d';
+          if (btn) btn.textContent = '🔔 Send Test Notification';
+        } else if (perm === 'denied') {
+          badge.textContent = 'Browser Alerts: Blocked (Use .ics Calendar Alarm)';
+          badge.style.background = '#fee2e2';
+          badge.style.color = '#b91c1c';
+        } else {
+          badge.textContent = 'Browser Alerts: Not Enabled';
+          badge.style.background = '#f1f5f9';
+          badge.style.color = '#475569';
+        }
+      },
+
+      requestPortalNotificationPermission() {
+        if (!('Notification' in window)) {
+          alert('Your browser does not support desktop/web notifications. Please use "Add Daily Phone Calendar Alarm (.ics)" instead!');
+          return;
+        }
+        if (Notification.permission === 'granted') {
+          this.firePortalNotification('Hifz Pro Daily Reminder Test', 'Your daily reminder for elearningquran.com is working!');
+          return;
+        }
+        Notification.requestPermission().then(perm => {
+          this.updateNotificationStatusBadge();
+          if (perm === 'granted') {
+            this.firePortalNotification('Hifz Pro Reminders Enabled ✅', `You will be reminded daily at ${this.portalSyncState.reminderPrefs.time} if students are pending upload.`);
+          } else {
+            this.showMilestoneToast('⚠️ Tip', 'Browser notifications blocked — use the .ics Phone Calendar Alarm button!');
+          }
+        });
+      },
+
+      firePortalNotification(title, body) {
+        try {
+          if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
+            navigator.serviceWorker.ready.then(reg => {
+              if (reg && reg.showNotification) {
+                reg.showNotification(title, {
+                  body,
+                  tag: 'hifz-pro-portal-sync',
+                  data: { url: './?open=portal-sync' }
+                });
+              }
+            }).catch(() => {});
+          } else if ('Notification' in window && Notification.permission === 'granted') {
+            new Notification(title, { body });
+          }
+        } catch(e) {
+          console.warn('[PortalSync] Notification dispatch skipped:', e);
+        }
+      },
+
+      checkPortalSyncReminder() {
+        const prefs = this.portalSyncState.reminderPrefs;
+        if (!prefs || !prefs.enabled) return;
+        const todayKey = this.getTodayDateKey();
+        if (prefs.lastNotifiedDate === todayKey) return;
+
+        const now = new Date();
+        const nowHHMM = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        const targetTime = prefs.time || '14:30';
+        if (nowHHMM < targetTime) return;
+
+        const items = this.getEvaluatedStudentsForDate(todayKey);
+        const pending = items.filter(i => !i.isSynced).length;
+        if (pending <= 0) return;
+
+        prefs.lastNotifiedDate = todayKey;
+        try {
+          localStorage.setItem('musajjal_portal_reminder_prefs', JSON.stringify(prefs));
+        } catch(e) {}
+
+        this.triggerHaptic('warning');
+        this.showMilestoneToast(
+          `⏰ Sync Reminder (${pending} Pending)`,
+          `Tap the 🌐 icon to copy today's ${pending} evaluations onto elearningquran.com!`
+        );
+        if ('Notification' in window && Notification.permission === 'granted') {
+          this.firePortalNotification(
+            `Hifz Pro: Update elearningquran.com (${pending} pending)`,
+            `You have ${pending} evaluated student records from today waiting to be uploaded to elearningquran.com.`
+          );
+        }
+      },
+
+      downloadDailyReminderICS() {
+        const timeStr = document.getElementById('portal-reminder-time')?.value || this.portalSyncState.reminderPrefs.time || '14:30';
+        const [hh, mm] = timeStr.split(':');
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        const dtStart = `${y}${m}${d}T${hh || '14'}${mm || '30'}00`;
+        const endDate = new Date(now.getFullYear(), now.getMonth(), now.getDate(), parseInt(hh || 14, 10), parseInt(mm || 30, 10) + 15);
+        const dtEnd = `${y}${m}${d}T${String(endDate.getHours()).padStart(2, '0')}${String(endDate.getMinutes()).padStart(2, '0')}00`;
+
+        const icsLines = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Hifz Pro//eLearningQuran Daily Sync Reminder//EN',
+          'CALSCALE:GREGORIAN',
+          'BEGIN:VEVENT',
+          `UID:hifz-pro-elearningquran-sync-${Date.now()}@hifzpro`,
+          `DTSTAMP:${dtStart}`,
+          `DTSTART:${dtStart}`,
+          `DTEND:${dtEnd}`,
+          'RRULE:FREQ=DAILY',
+          'SUMMARY:Update Hifz Data on elearningquran.com',
+          'DESCRIPTION:Open Hifz Pro Daily Sync Queue (https://tzakstan.github.io/Hifz-Pro-app/?open=portal-sync) and upload today\\\'s Jadeed, Murajaat & Juz Haali logs to https://elearningquran.com',
+          'URL:https://elearningquran.com',
+          'BEGIN:VALARM',
+          'TRIGGER:-PT0M',
+          'ACTION:DISPLAY',
+          'DESCRIPTION:Time to update today\\\'s Hifz records on elearningquran.com!',
+          'END:VALARM',
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ];
+
+        const blob = new Blob([icsLines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Hifz_Pro_eLearningQuran_Daily_Reminder.ics';
+        a.click();
+        URL.revokeObjectURL(url);
+        this.triggerHaptic('celebrate');
+        this.showMilestoneToast('📅 Daily Calendar Alarm Ready', 'Open the downloaded .ics file to add the daily alert to your Phone Calendar!');
+      },
+
+      sendPortalReminderToSelfWhatsApp() {
+        const isoDateKey = document.getElementById('portal-sync-date')?.value || this.getTodayDateKey();
+        const items = this.getEvaluatedStudentsForDate(isoDateKey);
+        const pending = items.filter(i => !i.isSynced);
+        const phone = (this.teacherProfile && this.teacherProfile.phone) ? this.teacherProfile.phone.replace(/\D/g, '') : '';
+
+        let msg = `*HIFZ PRO – eLearningQuran.com DAILY SYNC CHECKLIST (${this.formatRecordDateFromIso(isoDateKey)})*\n` +
+                  `Total Evaluated: ${items.length} | Pending Upload: ${pending.length}\n` +
+                  `Portal Link: https://elearningquran.com\n\n`;
+        if (pending.length === 0) {
+          msg += `✅ All students synced for today!\n`;
+        } else {
+          pending.forEach((p, idx) => {
+            msg += `${idx + 1}. *${p.student.name}* (ITS: ${p.student.its || 'N/A'})\n`;
+            if (p.jadeed) msg += `   • Jadeed: ${p.jadeed}\n`;
+            if (p.murajaat) msg += `   • Muraja'at: ${p.murajaat}\n`;
+            if (p.juzhaali) msg += `   • Juz Haali: ${p.juzhaali}\n`;
+          });
+        }
+        const target = phone ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+        this.triggerHaptic('light');
+        window.open(target, '_blank');
       },
 
       // ---------------------------------------------------------
@@ -9057,6 +9979,10 @@ ${exam.overallRemarks.trim()}
         if (murEl) murEl.textContent = `${recsCount}`;
         const murSubEl = document.getElementById('kpi-murajaat-sub');
         if (murSubEl) murSubEl.textContent = recsCount > 0 ? 'Active in memory' : 'Empty database';
+
+        if (typeof this.updatePortalSyncIndicators === 'function') {
+          this.updatePortalSyncIndicators();
+        }
       },
 
       renderAllRecords(filterQuery = "") {
@@ -10600,8 +11526,9 @@ ${exam.overallRemarks.trim()}
         }).catch(err => console.log('SW registration note:', err));
 
         let refreshing = false;
+        const hadController = !!navigator.serviceWorker.controller;
         navigator.serviceWorker.addEventListener('controllerchange', () => {
-          if (!refreshing) {
+          if (hadController && !refreshing) {
             refreshing = true;
             console.log('[SW] Controller changed, reloading to apply latest update...');
             window.location.reload();

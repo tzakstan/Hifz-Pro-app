@@ -1,6 +1,6 @@
-// Hifz Pro – Progressive Web App Service Worker (v4.0 - Next Session Plan & Per-Section Carryover)
+// Hifz Pro – Progressive Web App Service Worker (v4.1 - eLearningQuran Daily Sync Queue & Reminders)
 // Network-First for HTML navigation + Stale-While-Revalidate for static assets
-const CACHE_NAME = 'hifz-pro-v4.0';
+const CACHE_NAME = 'hifz-pro-v4.1';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -117,4 +117,21 @@ self.addEventListener('message', (event) => {
       keys.forEach((key) => caches.delete(key));
     });
   }
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const targetUrl = (event.notification.data && event.notification.data.url) || './?open=portal-sync';
+  event.waitUntil(
+    clients.matchAll({ type: 'window', includeUncontrolled: true }).then((windowClients) => {
+      for (const client of windowClients) {
+        if ('focus' in client) {
+          return client.focus();
+        }
+      }
+      if (clients.openWindow) {
+        return clients.openWindow(targetUrl);
+      }
+    })
+  );
 });
