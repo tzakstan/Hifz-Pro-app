@@ -8,9 +8,9 @@
     <!-- Google Fonts: Amiri Quran, Amiri, Scheherazade New & Plus Jakarta Sans (High-Speed Async Preload) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Scheherazade+New:wght@600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Scheherazade+New:wght@600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Scheherazade+New:wght@600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Scheherazade+New:wght@600;700&display=swap">
   </noscript>
   <!-- Preload Authentic Dawoodi Bohra Kanz al-Lulu Font (كنز اللؤلؤ) -->
   <link rel="preload" href="./fonts/KanzalLulu-Regular.ttf" as="font" type="font/ttf" crossorigin="anonymous">
@@ -2270,6 +2270,315 @@
       background: #22c55e;
     }
 
+
+    /* =========================================================================
+       GOOGLE STITCH REDESIGN: ROYAL FATIMI PARCHMENT & CRIMSON (v4.3)
+       ========================================================================= */
+    :root {
+      --background: #fcf9f2;
+      --surface-warm: #f6f3ec;
+      --surface-bezel: #f0eee7;
+      --primary-deep: #490012;
+      --accent-gold-bright: #fdc348;
+      --outline-fatimi: rgba(220, 192, 193, 0.58);
+      --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    }
+
+    body {
+      background-color: #fcf9f2;
+      background-image:
+        radial-gradient(ellipse 90% 240px at 50% 0%, rgba(253, 195, 72, 0.14) 0%, rgba(198, 146, 20, 0.04) 55%, transparent 100%);
+    }
+
+    /* Editorial Serif Headlines + Tabular Metrics */
+    .brand-title,
+    .view-title,
+    .modal-title,
+    #sanad-profile-name {
+      font-family: var(--font-display) !important;
+      letter-spacing: -0.02em;
+    }
+    .kpi-value,
+    .counter-val,
+    .grade-pill,
+    .arena-stopwatch,
+    .sync-count-badge,
+    .dash-pill-count {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Translucent Frosted Manuscript Sticky Header (Stitch Pattern) */
+    header#main-header {
+      background: rgba(252, 249, 242, 0.92) !important;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: #490012 !important;
+      border-bottom: 1px solid rgba(220, 192, 193, 0.52);
+      box-shadow: 0 2px 14px rgba(73, 0, 18, 0.05) !important;
+    }
+    header#main-header .fatemi-shamsah-badge {
+      border-radius: 50%;
+      box-shadow: 0 2px 8px rgba(107, 15, 36, 0.16), 0 0 0 2px rgba(253, 195, 72, 0.55);
+      background: #ffffff;
+      padding: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    header#main-header .brand-title {
+      color: #490012 !important;
+      font-weight: 800;
+    }
+    header#main-header .brand-subtitle {
+      color: #564243 !important;
+      font-weight: 600;
+    }
+    header#main-header .header-actions .btn-icon {
+      background: #ffffff !important;
+      color: #6b0f24 !important;
+      border: 1px solid rgba(220, 192, 193, 0.65) !important;
+      box-shadow: 0 2px 6px rgba(73, 0, 18, 0.06) !important;
+    }
+    header#main-header .header-actions .btn-icon:hover {
+      background: #f6f3ec !important;
+      border-color: #c69214 !important;
+    }
+    header#main-header .lang-pill-btn {
+      background: #ffffff !important;
+      color: #6b0f24 !important;
+      border: 1px solid rgba(198, 146, 20, 0.55) !important;
+      box-shadow: 0 1px 4px rgba(73, 0, 18, 0.05);
+      font-weight: 700;
+    }
+    header#main-header .network-badge.net-online {
+      background: #ecfdf5 !important;
+      color: #047857 !important;
+      border: 1px solid #a7f3d0 !important;
+    }
+
+    /* Double-Bezel Hardware Card Polish Across Dashboard & Workspace */
+    .kpi-card,
+    .action-tile,
+    .card,
+    .section-card,
+    .portal-sync-banner,
+    .dash-section-block {
+      border-radius: 16px;
+      border-color: rgba(220, 192, 193, 0.55);
+      box-shadow:
+        0 0 0 3px rgba(246, 243, 236, 0.78),
+        0 6px 18px -2px rgba(73, 0, 18, 0.06),
+        0 1px 3px rgba(0, 0, 0, 0.03) !important;
+    }
+    .kpi-card .kpi-value {
+      font-family: var(--font-display);
+      color: #490012;
+      font-weight: 800;
+    }
+    .action-tile.primary-tile {
+      background: linear-gradient(145deg, #6b0f24 0%, #490012 100%) !important;
+      border-color: rgba(253, 195, 72, 0.45) !important;
+      box-shadow:
+        0 0 0 3px rgba(253, 195, 72, 0.22),
+        0 10px 24px -4px rgba(73, 0, 18, 0.28) !important;
+    }
+    .action-tile.primary-tile .action-title {
+      font-family: var(--font-display);
+      letter-spacing: -0.01em;
+    }
+
+    /* Stitch Pill CTAs & Section Switchers */
+    .btn-primary,
+    .btn-secondary,
+    .dash-pill-count,
+    .sticky-btn-save,
+    .sticky-btn-wa {
+      border-radius: 9999px !important;
+    }
+    .dash-section-banner {
+      background: linear-gradient(135deg, #ffffff 0%, #fcf9f2 100%);
+    }
+    .dash-section-banner.banner-pending .dash-pill-count {
+      background: #ffdadb;
+      color: #490012;
+      border: 1px solid rgba(131, 34, 52, 0.2);
+    }
+    .dash-section-banner.banner-done .dash-pill-count {
+      background: #dcfce7;
+      color: #003e2b;
+      border: 1px solid #86efac;
+    }
+
+    /* Stitch Ornate Mushaf Double-Bezel Frame & Gold Corner Brackets (Ikhtebaar) */
+    .arena-status-bar {
+      background: linear-gradient(135deg, #490012 0%, #6b0f24 100%) !important;
+      border: 1px solid rgba(253, 195, 72, 0.45);
+      border-radius: 16px !important;
+      box-shadow: 0 8px 22px rgba(73, 0, 18, 0.2) !important;
+    }
+    .prompt-box-gold {
+      background: linear-gradient(180deg, #ffffff 0%, #fcf9f2 100%) !important;
+      border: 1.5px solid #fdc348 !important;
+      border-radius: 18px !important;
+      box-shadow:
+        0 0 0 4px rgba(246, 243, 236, 0.9),
+        0 10px 26px rgba(123, 88, 0, 0.1) !important;
+      background-image:
+        linear-gradient(to right, #c69214 2px, transparent 2px),
+        linear-gradient(to bottom, #c69214 2px, transparent 2px),
+        linear-gradient(to left, #c69214 2px, transparent 2px),
+        linear-gradient(to bottom, #c69214 2px, transparent 2px),
+        linear-gradient(to right, #c69214 2px, transparent 2px),
+        linear-gradient(to top, #c69214 2px, transparent 2px),
+        linear-gradient(to left, #c69214 2px, transparent 2px),
+        linear-gradient(to top, #c69214 2px, transparent 2px),
+        linear-gradient(180deg, #ffffff 0%, #fcf9f2 100%) !important;
+      background-size:
+        14px 14px, 14px 14px,
+        14px 14px, 14px 14px,
+        14px 14px, 14px 14px,
+        14px 14px, 14px 14px,
+        100% 100% !important;
+      background-position:
+        8px 8px, 8px 8px,
+        calc(100% - 8px) 8px, calc(100% - 8px) 8px,
+        8px calc(100% - 8px), 8px calc(100% - 8px),
+        calc(100% - 8px) calc(100% - 8px), calc(100% - 8px) calc(100% - 8px),
+        0 0 !important;
+      background-repeat: no-repeat !important;
+      padding: 18px !important;
+    }
+    .prompt-ayah-display {
+      background: #ffffff !important;
+      color: #2c0710 !important;
+      border: 1px solid rgba(198, 146, 20, 0.42) !important;
+      border-radius: 14px !important;
+      box-shadow: inset 0 2px 8px rgba(123, 88, 0, 0.05);
+      padding: 16px 14px !important;
+    }
+    .deduction-touchpad {
+      border-radius: 16px !important;
+      box-shadow: 0 4px 14px rgba(73, 0, 18, 0.05) !important;
+    }
+    .deduction-touchpad.tanbeeh-pad {
+      background: linear-gradient(180deg, #fffdf5 0%, #fef9e7 100%) !important;
+      border: 1.5px solid #fdc348 !important;
+    }
+    .deduction-touchpad.talqeen-pad {
+      background: linear-gradient(180deg, #fff9f9 0%, #fef2f2 100%) !important;
+      border: 1.5px solid #fca5a5 !important;
+    }
+    input[type="range"] {
+      accent-color: #6b0f24;
+    }
+
+    /* Quick Tasmee Stepper Card Stitch Finish */
+    .student-stepper {
+      background: linear-gradient(180deg, #ffffff 0%, #fcf9f2 100%) !important;
+      border: 1.5px solid rgba(253, 195, 72, 0.55) !important;
+      border-radius: 18px !important;
+    }
+    .student-stepper .student-name {
+      font-family: var(--font-display);
+      color: #490012;
+      font-weight: 700;
+    }
+
+    /* Stitch Frosted 5-Tab Mobile Bottom Dock */
+    .stitch-bottom-nav {
+      display: none;
+    }
+    @media (max-width: 768px) {
+      .stitch-bottom-nav {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 940;
+        height: calc(60px + env(safe-area-inset-bottom));
+        padding: 4px 8px env(safe-area-inset-bottom);
+        background: rgba(252, 249, 242, 0.94);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-top: 1px solid rgba(220, 192, 193, 0.65);
+        box-shadow: 0 -6px 22px rgba(73, 0, 18, 0.08);
+        align-items: center;
+        justify-content: space-around;
+        gap: 2px;
+      }
+      .stitch-bottom-nav.stitch-nav-hidden {
+        display: none !important;
+      }
+      .stitch-dock-btn {
+        flex: 1;
+        border: none;
+        background: transparent;
+        color: #564243;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        padding: 5px 4px;
+        border-radius: 14px;
+        font-size: 10px;
+        font-weight: 700;
+        cursor: pointer;
+        position: relative;
+        transition: all 0.16s ease;
+        touch-action: manipulation;
+      }
+      .stitch-dock-btn .dock-ico {
+        font-size: 17px;
+        line-height: 1.1;
+      }
+      .stitch-dock-btn.active {
+        background: #6b0f24;
+        color: #ffffff;
+        box-shadow: 0 3px 10px rgba(107, 15, 36, 0.25);
+      }
+      .stitch-dock-badge {
+        position: absolute;
+        top: 2px;
+        right: 18%;
+        min-width: 15px;
+        height: 15px;
+        padding: 0 4px;
+        border-radius: 999px;
+        background: #fdc348;
+        color: #261900;
+        font-size: 9px;
+        font-weight: 800;
+        display: none;
+        align-items: center;
+        justify-content: center;
+      }
+      /* Lift mobile sticky action bar cleanly above the Stitch bottom dock */
+      .mobile-sticky-action-bar {
+        bottom: calc(60px + env(safe-area-inset-bottom)) !important;
+        border-top-left-radius: 14px;
+        border-top-right-radius: 14px;
+      }
+      .milestone-toast {
+        bottom: auto !important;
+        top: 68px !important;
+        border-radius: 16px !important;
+        max-width: min(92vw, 350px) !important;
+        width: max-content !important;
+        padding: 10px 14px !important;
+        transform: translateX(-50%) translateY(-18px) !important;
+      }
+      .milestone-toast.active {
+        transform: translateX(-50%) translateY(0) !important;
+      }
+      main {
+        padding-bottom: 138px !important;
+      }
+    }
+    @media print {
+      .stitch-bottom-nav { display: none !important; }
+    }
   </style>
   <link rel="manifest" href="./manifest.json">
 </head>
@@ -4594,6 +4903,31 @@
     </div>
   </div>
 
+  <!-- Stitch Frosted 5-Tab Mobile Bottom Navigation Dock -->
+  <nav class="stitch-bottom-nav stitch-nav-hidden no-print" id="stitch-bottom-nav" aria-label="Primary Mobile Navigation">
+    <button type="button" class="stitch-dock-btn active" id="dock-btn-dashboard" onclick="App.navTo('dashboard-view')">
+      <span class="dock-ico">🏠</span>
+      <span>Home</span>
+    </button>
+    <button type="button" class="stitch-dock-btn" id="dock-btn-tasmee" onclick="App.navTo('tasmee-view')">
+      <span class="dock-ico">⚡</span>
+      <span>Tasmee</span>
+    </button>
+    <button type="button" class="stitch-dock-btn" id="dock-btn-single" onclick="App.navTo('single-entry-view')">
+      <span class="dock-ico">📝</span>
+      <span>Entry</span>
+    </button>
+    <button type="button" class="stitch-dock-btn" id="dock-btn-ikhtebaar" onclick="App.navTo('ikhtebaar-view')">
+      <span class="dock-ico">🎓</span>
+      <span>Ikhtebaar</span>
+    </button>
+    <button type="button" class="stitch-dock-btn" id="dock-btn-sync" onclick="App.navTo('portal-sync-view')">
+      <span class="dock-ico">🌐</span>
+      <span>Sync</span>
+      <span class="stitch-dock-badge" id="dock-sync-badge">0</span>
+    </button>
+  </nav>
+
   </main>
 
   <!-- Add Student Modal (Bottom-Sheet Capable on Mobile) -->
@@ -5111,6 +5445,32 @@
           this.renderPortalSyncView();
         }
         this.updateMobileStickyBar();
+        if (typeof this.updateStitchBottomNav === 'function') {
+          this.updateStitchBottomNav(screenId);
+        }
+      },
+
+      updateStitchBottomNav(screenId) {
+        const dock = document.getElementById('stitch-bottom-nav');
+        if (!dock) return;
+        if (screenId === 'login-view') {
+          dock.classList.add('stitch-nav-hidden');
+          return;
+        }
+        dock.classList.remove('stitch-nav-hidden');
+        const map = {
+          'dashboard-view': 'dock-btn-dashboard',
+          'tasmee-view': 'dock-btn-tasmee',
+          'single-entry-view': 'dock-btn-single',
+          'ikhtebaar-view': 'dock-btn-ikhtebaar',
+          'portal-sync-view': 'dock-btn-sync',
+        };
+        dock.querySelectorAll('.stitch-dock-btn').forEach(b => b.classList.remove('active'));
+        const activeId = map[screenId];
+        if (activeId) {
+          const btn = document.getElementById(activeId);
+          if (btn) btn.classList.add('active');
+        }
       },
 
       // Auth & Profile State
@@ -7161,6 +7521,15 @@ ${exam.overallRemarks.trim()}
             hdrBadge.style.display = 'flex';
           } else {
             hdrBadge.style.display = 'none';
+          }
+        }
+        const dockBadge = document.getElementById('dock-sync-badge');
+        if (dockBadge) {
+          if (pendingCount > 0) {
+            dockBadge.textContent = pendingCount;
+            dockBadge.style.display = 'flex';
+          } else {
+            dockBadge.style.display = 'none';
           }
         }
 
