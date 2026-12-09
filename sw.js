@@ -1,6 +1,6 @@
 // Hifz Pro – Progressive Web App Service Worker (v4.1 - eLearningQuran Daily Sync Queue & Reminders)
 // Network-First for HTML navigation + Stale-While-Revalidate for static assets
-const CACHE_NAME = 'hifz-pro-v4.4';
+const CACHE_NAME = 'hifz-pro-v4.5';
 const CORE_ASSETS = [
   './',
   './index.html',

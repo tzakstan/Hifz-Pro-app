@@ -2626,8 +2626,7 @@
       <button id="btn-lang-toggle" class="lang-pill-btn" onclick="App.toggleLanguage()" title="Switch Language / تبديل اللغة">🌐 عربي</button>
       <button class="btn-icon" id="btn-nav-home" title="Dashboard Home" onclick="App.navTo('dashboard-view')">🏠</button>
       <button class="btn-icon" id="btn-nav-portal-sync" title="eLearningQuran Daily Sync Queue" onclick="App.navTo('portal-sync-view')" style="position: relative;">🌐<span id="header-portal-pending-badge" class="sync-count-badge" style="display: none;">0</span></button>
-      <button class="btn-icon" id="btn-nav-ikhtebaar" title="Ikhtebaar (Hifz Exam)" onclick="App.navTo('ikhtebaar-view')">🎓</button>
-      <button class="btn-icon" id="btn-nav-tasmee" title="Quick Tasmee" onclick="App.navTo('tasmee-view')">⚡</button>
+      <button class="btn-icon" id="btn-nav-single" title="Record Student Evaluation" onclick="App.navTo('single-entry-view')">📝</button>
       <button class="btn-icon" id="btn-nav-attendance" title="Attendance" onclick="App.navTo('attendance-view')">📅</button>
       <button class="btn-icon" id="btn-nav-records" title="Recitation Records" onclick="App.navTo('view-records-view')">📋</button>
       <button class="btn-icon" id="btn-nav-reports" title="Reports & Analytics" onclick="App.navTo('reports-view')">📊</button>
@@ -2922,10 +2921,10 @@
       </div>
 
       <div class="action-grid">
-        <div class="action-tile primary-tile" onclick="App.navTo('tasmee-view')">
-          <div class="action-icon">⚡</div>
-          <div class="action-title">Quick Tasmee Flow</div>
-          <div class="action-desc">Fast continuous entry for 20+ students with auto-continuation</div>
+        <div class="action-tile primary-tile" onclick="App.navTo('single-entry-view')">
+          <div class="action-icon">📝</div>
+          <div class="action-title">Record Student Tasmee</div>
+          <div class="action-desc">Select student & log Muraja'at, Juz Haali, Jadeed & Next Session Plan</div>
         </div>
 
         <div class="action-tile" onclick="App.navTo('portal-sync-view')" style="border-left: 4px solid #0284c7; background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 100%);">
@@ -2935,18 +2934,6 @@
             <span id="tile-portal-pending-pill" style="font-size: 10px; background: #fee2e2; color: #b91c1c; padding: 2px 7px; border-radius: 10px; font-weight: 800; display: none;">0 Pending</span>
           </div>
           <div class="action-desc">Daily upload checklist, 1-tap copy pack, CSV export & daily phone alarms</div>
-        </div>
-
-        <div class="action-tile" onclick="App.navTo('ikhtebaar-view')" style="border-left: 4px solid #b45309; background: linear-gradient(135deg, #fffbeb 0%, #ffffff 100%);">
-          <div class="action-icon" style="background: #fef3c7; color: #b45309;">🎓</div>
-          <div class="action-title" style="color: #92400e;">Ikhtebaar (Hifz Exam) • إختبار الحفظ</div>
-          <div class="action-desc">Formal examination: multi-siparah questions, Makhaarij & Ahkam scoring & sanad</div>
-        </div>
-
-        <div class="action-tile" onclick="App.navTo('single-entry-view')">
-          <div class="action-icon">📝</div>
-          <div class="action-title">Single Student Record</div>
-          <div class="action-desc">Select student & mark Muraja'at, Juz Haali or Jadeed</div>
         </div>
 
         <div class="action-tile" onclick="App.navTo('attendance-view')">
@@ -3279,361 +3266,6 @@
       </div>
     </div>
 
-    <!-- ============================================================= -->
-    <!-- 4. TASMEE QUICK ENTRY FLOW (CLASS MODE - 20+ STUDENTS) -->
-    <!-- ============================================================= -->
-    <div id="tasmee-view" class="view-screen">
-      <div class="view-title-bar">
-        <div class="view-title">⚡ Quick Tasmee Flow</div>
-        <button class="btn-back" onclick="App.navTo('dashboard-view')">← Dashboard</button>
-      </div>
-
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 11px;">
-        <span style="color: var(--text-muted); font-weight: 600;">⚡ 48px+ Touch Surfaces Active</span>
-        <button style="background: none; border: none; color: var(--primary); font-weight: 700; cursor: pointer; text-decoration: underline;" onclick="App.toggleShortcutsModal()">
-          ⌨️ Keyboard Shortcuts (Laptop/Tablet)
-        </button>
-      </div>
-
-      <!-- Fatemi Keel Arch Silhouette Crown (Al-Jami' al-Anwar / Al-Aqmar Architecture) -->
-      <div style="text-align: center; margin-bottom: 2px;">
-        <svg viewBox="0 0 160 26" fill="none" style="width: 140px; height: 22px; margin: 0 auto; display: block;">
-          <path d="M10 24 C 30 24, 45 16, 65 7 C 72 3, 76 1.5, 80 1 C 84 1.5, 88 3, 95 7 C 115 16, 130 24, 150 24" stroke="#c69214" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M18 24 C 34 24, 48 17, 66 9 C 72 6, 76 4, 80 3.5 C 84 4, 88 6, 94 9 C 112 17, 126 24, 142 24" stroke="rgba(107, 15, 36, 0.45)" stroke-width="1"/>
-          <circle cx="80" cy="1.5" r="2.5" fill="#c69214"/>
-        </svg>
-      </div>
-
-      <!-- Fatemi Calligraphic Bismillah Inscription -->
-      <div class="fatemi-bismillah-banner">
-        بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
-      </div>
-
-      <div class="student-stepper" id="tasmee-student-stepper" title="Swipe left/right to switch students • Tap avatar for Sanad Profile">
-        <button class="btn-step" id="btn-stepper-prev" onclick="App.prevStudent()" title="Previous Student">‹</button>
-        <div class="student-info" onclick="App.openStudentSanadDrawer(App.currentIndex)" style="cursor: pointer;" title="Tap to view Student Sanad Profile">
-          <div class="student-avatar" id="cur-avatar">ZA</div>
-          <div>
-            <div class="student-name" id="cur-name">Zayd Ali</div>
-            <div class="student-meta" id="cur-meta">ITS: 30491823 • Seat #4 of 24</div>
-            <div style="font-size: 10px; color: var(--accent-gold-dark); font-weight: 700;">👤 Tap for Sanad • ↔ Swipe to switch</div>
-          </div>
-        </div>
-        <div style="display: flex; gap: 4px; align-items: center;">
-          <button id="btn-undo-quick" onclick="App.undoLastStudentEntry()" title="Undo last student entry" style="display:none; font-size: 11px; font-weight: 700; background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; padding: 6px 10px; border-radius: var(--radius-sm); cursor: pointer;">
-            ↩️ Undo
-          </button>
-          <button class="btn-step" id="btn-stepper-next" onclick="App.nextStudent()" title="Next Student">›</button>
-        </div>
-      </div>
-
-      <div class="card" style="margin-bottom: 12px; padding: 10px 14px;">
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-          <span style="font-size: 13px; font-weight: 600;">Attendance Status:</span>
-          <div class="attendance-selector">
-            <button class="att-pill active-p" id="pill-p" onclick="App.setAttendance('Present')">P</button>
-            <button class="att-pill" id="pill-a" onclick="App.setAttendance('Absent')">A</button>
-            <button class="att-pill" id="pill-e" onclick="App.setAttendance('Excused')">E</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- SECTION 1: JADEED -->
-      <div class="section-card">
-        <div class="section-header">
-          <span class="section-title">1. Jadeed (New Lesson)</span>
-          <span class="grade-pill" id="jadeed-grade-pill">10.0/10</span>
-        </div>
-        <div class="prev-stop-badge session-plan-badge fallback-plan" id="jadeed-prev-badge" style="margin-bottom: 10px;">
-          Yesterday: Juz 29, Surah Al-Mulk, Page 562, Ayah 14
-        </div>
-        
-        <div class="form-row" style="grid-template-columns: 1fr 1fr; margin-bottom: 8px;">
-          <div class="form-group">
-            <label class="form-label">Juz</label>
-            <select class="form-select" id="jadeed-juz" onchange="App.onJadeedJuzChange()"></select>
-          </div>
-          <div class="form-group">
-            <label class="form-label">Surah (in this Juz)</label>
-            <select class="form-select" id="jadeed-surah" onchange="App.onJadeedSurahChange()"></select>
-          </div>
-        </div>
-
-        <div class="form-row" style="grid-template-columns: 1fr 1fr 1fr; margin-bottom: 10px;">
-          <div class="form-group">
-            <label class="form-label">Page (in Surah)</label>
-            <select class="form-select" id="jadeed-page-select" onchange="App.onJadeedPageChange()"></select>
-          </div>
-          <div class="form-group">
-            <label class="form-label">From Ayah</label>
-            <select class="form-select" id="jadeed-start-ayah-select"></select>
-          </div>
-          <div class="form-group">
-            <label class="form-label">To Ayah</label>
-            <select class="form-select" id="jadeed-end-ayah-select"></select>
-          </div>
-        </div>
-
-        <div class="counter-row">
-          <div class="counter-box">
-            <div class="counter-label">Tanbeeh (-0.5)</div>
-            <div class="counter-controls">
-              <button class="btn-step" id="btn-jadeed-tanbeeh-minus" onclick="App.updateCount('jadeed', 'tanbeeh', -1)">-</button>
-              <span class="counter-val" id="jadeed-tanbeeh-val">0</span>
-              <button class="btn-step" id="btn-jadeed-tanbeeh-plus" onclick="App.updateCount('jadeed', 'tanbeeh', 1)">+</button>
-            </div>
-          </div>
-          <div class="counter-box">
-            <div class="counter-label">Talqeen (-1.0)</div>
-            <div class="counter-controls">
-              <button class="btn-step" id="btn-jadeed-talqeen-minus" onclick="App.updateCount('jadeed', 'talqeen', -1)">-</button>
-              <span class="counter-val" id="jadeed-talqeen-val">0</span>
-              <button class="btn-step" id="btn-jadeed-talqeen-plus" onclick="App.updateCount('jadeed', 'talqeen', 1)">+</button>
-            </div>
-          </div>
-          <div style="display: flex; align-items: flex-end; padding-bottom: 2px;">
-            <button class="btn-secondary" id="btn-jadeed-reset" style="font-size: 11px; padding: 6px 10px; height: 38px; border-radius: var(--radius-sm);" onclick="App.resetCounters()" title="Reset Deductions">↺ Reset</button>
-          </div>
-        </div>
-        <input type="text" class="form-input" id="jadeed-remarks" placeholder="Jadeed remarks (e.g. makhraj of Qaf in Ayah 18)...">
-      </div>
-
-      <!-- SECTION 2: MURAJA'AT -->
-      <!-- SECTION 2: MURAJA'AT WITH MULTI-QUESTION ASSESSMENT & AVERAGE MARKS -->
-      <div class="section-card" id="murajaat-section-card">
-        <div class="section-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-          <div style="display: flex; align-items: center; gap: 8px;">
-            <span class="section-title">2. Muraja'at (Cumulative Revision)</span>
-            <span class="badge-questions-count" id="murajaat-q-count-badge" style="font-size: 11px; background: #e0f2fe; color: #0369a1; padding: 2px 8px; border-radius: 12px; font-weight: 700;">1 Question</span>
-          </div>
-          <span class="grade-pill" id="murajaat-grade-pill">10.0/10</span>
-        </div>
-
-        <div class="prev-stop-badge session-plan-badge fallback-plan" id="murajaat-prev-badge" style="margin-bottom: 10px;">
-          Yesterday: Juz 28, Surah Al-Hashr, Page 546
-        </div>
-
-        <!-- Live Average Marks Summary Banner & Formula -->
-        <div class="avg-grade-card" id="murajaat-avg-summary" style="display: none; background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%); border: 1.5px solid #22c55e; border-radius: var(--radius-sm); padding: 10px 14px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(34,197,94,0.1);">
-          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;">
-            <div>
-              <div style="display: flex; align-items: center; gap: 6px;">
-                <span style="font-size: 15px;">⚖️</span>
-                <span style="font-weight: 800; font-size: 13px; color: #166534;" id="murajaat-avg-title">Average Muraja'at Mark</span>
-              </div>
-              <div style="font-size: 11px; color: #15803d; margin-top: 2px; font-weight: 600;" id="murajaat-avg-breakdown">
-                Calculation: (Q1: 10.0 + Q2: 9.0) ÷ 2 = 9.5 / 10
-              </div>
-            </div>
-            <div style="display: flex; align-items: center; gap: 8px;">
-              <span class="grade-pill grade-mumtaz" id="murajaat-avg-pill" style="font-size: 14px; font-weight: 800; padding: 6px 12px;">9.5/10</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Dynamic Multi-Questions List for Muraja'at -->
-        <div id="murajaat-questions-list">
-          <div class="question-card" style="background: #ffffff; border: 1.5px solid #e2e8f0; border-left: 4px solid var(--primary); border-radius: var(--radius-sm); padding: 12px; margin-bottom: 10px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-              <span style="font-weight: 700; font-size: 13px; color: var(--text);">Question #1</span>
-              <button type="button" id="btn-murajaat-reset" style="background: none; border: none; color: var(--primary); font-size: 11px; cursor: pointer; text-decoration: underline;" onclick="App.resetCounters()">↺ Reset</button>
-            </div>
-            <div class="form-row" style="grid-template-columns: 1fr 1fr; margin-bottom: 8px;">
-              <div class="form-group">
-                <label class="form-label">Juz</label>
-                <select class="form-select" id="murajaat-juz" onchange="App.onMurajaatJuzChange()"></select>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Surah (in this Juz)</label>
-                <select class="form-select" id="murajaat-surah" onchange="App.onMurajaatSurahChange()"></select>
-              </div>
-            </div>
-            <div class="form-row" style="grid-template-columns: 1fr 1fr; margin-bottom: 6px;">
-              <div class="form-group">
-                <label class="form-label">Page (in Surah)</label>
-                <select class="form-select" id="murajaat-page-select" onchange="App.onQuestionPageChange('murajaat', 0, this.value)"></select>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Tanbeeh (-0.5)</label>
-                <div class="counter-controls">
-                  <button type="button" class="btn-step" id="btn-murajaat-tanbeeh-minus" onclick="App.updateCount('murajaat', 'tanbeeh', -1)">-</button>
-                  <span class="counter-val" id="murajaat-tanbeeh-val">0</span>
-                  <button type="button" class="btn-step" id="btn-murajaat-tanbeeh-plus" onclick="App.updateCount('murajaat', 'tanbeeh', 1)">+</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Action bar to add more questions in Muraja'at -->
-        <div style="margin-top: 6px; margin-bottom: 10px;">
-          <button type="button" class="btn-secondary" id="btn-add-murajaat-q" style="width: 100%; padding: 10px 14px; font-weight: 700; font-size: 12px; border: 1.5px dashed var(--primary); background: #fdf8f0; color: var(--primary); border-radius: var(--radius-sm); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;" onclick="App.addQuestion('murajaat')">
-            <span>➕</span>
-            <span id="btn-add-murajaat-q-label">+ Add Question in Muraja'at (سؤال إضافي)</span>
-          </button>
-        </div>
-
-        <input type="text" class="form-input" id="murajaat-remarks" placeholder="Muraja'at remarks (e.g. good flow)...">
-      </div>
-
-      <!-- SECTION 3: JUZ HAALI WITH MULTI-QUESTION ASSESSMENT & AVERAGE MARKS -->
-      <div class="section-card" id="juzhaali-section-card">
-        <div class="section-header" style="display: flex; justify-content: space-between; align-items: center;">
-          <div style="display: flex; align-items: center; gap: 8px;">
-            <span class="section-title">3. Juz Haali (Recent Revision)</span>
-            <span class="badge-questions-count" id="juzhaali-q-count-badge" style="font-size: 11px; background: #e0f2fe; color: #0369a1; padding: 2px 8px; border-radius: 12px; font-weight: 700; display: none;">1 Question</span>
-          </div>
-          <label style="font-size: 11px; display: flex; align-items: center; gap: 4px; cursor: pointer;">
-            <input type="checkbox" id="juzhaali-skip" onchange="App.toggleJuzHaaliSkip()" checked>
-            <span>Not assessed today</span>
-          </label>
-        </div>
-
-        <div class="prev-stop-badge session-plan-badge fallback-plan" id="juzhaali-prev-badge" style="margin-top: 8px; margin-bottom: 6px;">
-          No Juz Haali plan logged for this session yet.
-        </div>
-
-        <div id="juzhaali-inputs" style="display: none; margin-top: 10px;">
-          <!-- Live Average Marks Summary Banner & Formula -->
-          <div class="avg-grade-card" id="juzhaali-avg-summary" style="display: none; background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%); border: 1.5px solid #22c55e; border-radius: var(--radius-sm); padding: 10px 14px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(34,197,94,0.1);">
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;">
-              <div>
-                <div style="display: flex; align-items: center; gap: 6px;">
-                  <span style="font-size: 15px;">⚖️</span>
-                  <span style="font-weight: 800; font-size: 13px; color: #166534;" id="juzhaali-avg-title">Average Juz Haali Mark</span>
-                </div>
-                <div style="font-size: 11px; color: #15803d; margin-top: 2px; font-weight: 600;" id="juzhaali-avg-breakdown">
-                  Calculation: (Q1: 10.0 + Q2: 9.0) ÷ 2 = 9.5 / 10
-                </div>
-              </div>
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <span class="grade-pill grade-mumtaz" id="juzhaali-avg-pill" style="font-size: 14px; font-weight: 800; padding: 6px 12px;">9.5/10</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Dynamic Multi-Questions List for Juz Haali -->
-          <div id="juzhaali-questions-list">
-            <div class="question-card" style="background: #ffffff; border: 1.5px solid #e2e8f0; border-left: 4px solid var(--primary); border-radius: var(--radius-sm); padding: 12px; margin-bottom: 10px;">
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                <span style="font-weight: 700; font-size: 13px; color: var(--text);">Question #1</span>
-              </div>
-              <div class="form-row" style="grid-template-columns: 1fr 1fr; margin-bottom: 8px;">
-                <div class="form-group">
-                  <label class="form-label">Juz</label>
-                  <select class="form-select" id="juzhaali-juz" onchange="App.onJuzHaaliJuzChange()"></select>
-                </div>
-                <div class="form-group">
-                  <label class="form-label">Surah (in this Juz)</label>
-                  <select class="form-select" id="juzhaali-surah" onchange="App.onJuzHaaliSurahChange()"></select>
-                </div>
-              </div>
-              <div class="form-row" style="grid-template-columns: 1fr 1fr; margin-bottom: 6px;">
-                <div class="form-group">
-                  <label class="form-label">Page (in Surah)</label>
-                  <select class="form-select" id="juzhaali-page-select" onchange="App.onQuestionPageChange('juzhaali', 0, this.value)"></select>
-                </div>
-                <div class="form-group">
-                  <label class="form-label">Tanbeeh (-0.5)</label>
-                  <div class="counter-controls">
-                    <button type="button" class="btn-step" onclick="App.updateCount('juzhaali', 'tanbeeh', -1)">-</button>
-                    <span class="counter-val" id="juzhaali-tanbeeh-val">0</span>
-                    <button type="button" class="btn-step" onclick="App.updateCount('juzhaali', 'tanbeeh', 1)">+</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Action bar to add more questions in Juz Haali -->
-          <div style="margin-top: 6px; margin-bottom: 10px;">
-            <button type="button" class="btn-secondary" id="btn-add-juzhaali-q" style="width: 100%; padding: 10px 14px; font-weight: 700; font-size: 12px; border: 1.5px dashed var(--primary); background: #fdf8f0; color: var(--primary); border-radius: var(--radius-sm); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;" onclick="App.addQuestion('juzhaali')">
-              <span>➕</span>
-              <span id="btn-add-juzhaali-q-label">+ Add Question in Juz Haali (سؤال إضافي)</span>
-            </button>
-          </div>
-
-          <div style="display: flex; justify-content: space-between; align-items: center; margin: 8px 0;">
-            <span style="font-size: 12px; font-weight: 700;">Section Grade:</span>
-            <span class="grade-pill" id="juzhaali-grade-pill">10.0/10</span>
-          </div>
-          <input type="text" class="form-input" id="juzhaali-remarks" placeholder="Juz Haali remarks..." style="margin-top: 6px;">
-        </div>
-      </div>
-
-      <!-- Dedicated Next Session Plan & General Remarks Card -->
-      <div class="next-session-card" id="tasmee-next-session-card" style="margin-bottom: 14px;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 6px;">
-          <div style="display: flex; align-items: center; gap: 6px;">
-            <span style="font-size: 16px;">📅</span>
-            <span style="font-weight: 800; font-size: 13px; color: #78350f;">Next Session Plan (للجلسة القادمة)</span>
-          </div>
-          <span style="font-size: 10px; color: #92400e; background: #fef3c7; padding: 2px 8px; border-radius: 12px; font-weight: 700;">
-            Auto-carried into Next Day's Sections
-          </span>
-        </div>
-
-        <div class="next-session-field ns-murajaat">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-            <label class="form-label" style="margin-bottom: 0; font-size: 11px; color: #0369a1;">1. Muraja'at for Next Session</label>
-            <button type="button" class="btn-ns-helper" onclick="App.autoFillNextSession('tasmee', 'murajaat', 'today')">↺ Use Today's</button>
-          </div>
-          <input type="text" class="form-input" id="tasmee-next-murajaat" placeholder="e.g. Fajr si Amma or Juz 30, Page 593" oninput="App.onNextSessionFieldInput('tasmee')" style="font-size: 12px;">
-        </div>
-
-        <div class="next-session-field ns-juzhaali">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-            <label class="form-label" style="margin-bottom: 0; font-size: 11px; color: #b45309;">2. Juz Haali for Next Session</label>
-            <button type="button" class="btn-ns-helper" onclick="App.autoFillNextSession('tasmee', 'juzhaali', 'today')">↺ Use Today's</button>
-          </div>
-          <input type="text" class="form-input" id="tasmee-next-juzhaali" placeholder="e.g. Saff si Mujadalah or Juz 28, Page 552" oninput="App.onNextSessionFieldInput('tasmee')" style="font-size: 12px;">
-        </div>
-
-        <div class="next-session-field ns-jadeed">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-            <label class="form-label" style="margin-bottom: 0; font-size: 11px; color: #047857;">3. Jadeed for Next Session</label>
-            <button type="button" class="btn-ns-helper" onclick="App.autoFillNextSession('tasmee', 'jadeed', 'next')">⏭️ Suggest Next</button>
-          </div>
-          <input type="text" class="form-input" id="tasmee-next-jadeed" placeholder="e.g. Juz 27, Ar-Rahman, Page 533, Ayat 1-15" oninput="App.onNextSessionFieldInput('tasmee')" style="font-size: 12px;">
-        </div>
-
-        <div class="form-group" style="margin-top: 10px; margin-bottom: 4px;">
-          <label class="form-label" style="display: flex; justify-content: space-between; align-items: center; font-size: 11px;">
-            <span>Optional Overall Daily Remarks (ملاحظات عامة لليوم)</span>
-            <span style="font-size: 10px; color: var(--text-muted);">Shared in Consolidated Report</span>
-          </label>
-          <textarea class="form-input" id="tasmee-overall-remarks" rows="2" placeholder="Optional general remarks or Du'a..." style="resize: vertical; font-size: 12px;"></textarea>
-        </div>
-      </div>
-
-      <!-- Sticky Action Bar -->
-      <!-- Batch WhatsApp Dispatch Callout in Tasmee -->
-      <div style="background: linear-gradient(135deg, #f0fdf4, #ffffff); border: 1.5px solid #22c55e; border-radius: var(--radius); padding: 12px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between;">
-        <div>
-          <div style="font-size: 13px; font-weight: 700; color: #15803d;">📢 Done Evaluating for Today?</div>
-          <div style="font-size: 11px; color: var(--text-muted);">Send all evaluated recitation reports to parents simultaneously</div>
-        </div>
-        <button class="btn-primary" style="background: #16a34a; border-color: #15803d; font-size: 12px; padding: 8px 14px;" onclick="App.openBatchDispatchModal()">
-          Batch Send Reports
-        </button>
-      </div>
-
-      <div class="entry-footer" style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
-        <button class="btn-secondary" id="btn-undo-entry" style="padding: 12px 14px; font-weight: 700; border: 1.5px solid #fca5a5; color: #b91c1c; background: #fff1f2; display: none; align-items: center; gap: 4px; white-space: nowrap;" onclick="App.undoLastStudentEntry()" title="Undo last saved student entry">
-          <span>↩️</span>
-          <span id="undo-btn-label">Undo</span>
-        </button>
-        <button class="btn-save-wa" onclick="App.saveAndOpenWhatsApp()" title="Save and share section report">
-          <span>💬</span> Section WA
-        </button>
-        <button class="btn-primary" id="btn-tasmee-consolidated-report" style="background: #15803d; border-color: #166534; font-size: 12px; padding: 12px 14px; font-weight: 700; display: flex; align-items: center; gap: 6px; white-space: nowrap;" onclick="App.openConsolidatedReportModal('tasmee')" title="Open consolidated daily report for all 3 sections">
-          <span>📋</span> Daily Report
-        </button>
-        <button class="btn-save-next" id="btn-save-next" onclick="App.saveAndNextStudent()" style="flex: 1;">
-          Save & Next (Seat #5) ›
-        </button>
-      </div>
-    </div>
 
     <!-- ============================================================= -->
     <!-- 5. VIEW ALL RECORDS (MASKED DATABASE IDS) -->
@@ -4292,474 +3924,6 @@
       </div>
     </div>
 
-    <!-- ============================================================= -->
-    <!-- 9. IKHTEBAAR (EXAMINATION) MODULE VIEW                        -->
-    <!-- ============================================================= -->
-    <div id="ikhtebaar-view" class="view-screen">
-      <!-- Title & Tab Bar -->
-      <div class="view-title-bar" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
-        <div style="display: flex; align-items: center; gap: 8px;">
-          <span style="font-size: 26px;">🎓</span>
-          <div>
-            <div class="view-title" style="margin-bottom: 0;">Ikhtebaar (Live Examination Conductor)</div>
-            <div style="font-size: 11px; color: var(--text-muted); font-weight: 600;">نظام إجراء إختبارات حفظ القرآن الكريم المباشر سؤالاً بسؤال ومطابقة الأحكام</div>
-          </div>
-        </div>
-        <button class="btn-back" onclick="App.navTo('dashboard-view')">← Dashboard</button>
-      </div>
-
-      <!-- Main Navigation Tabs: Conduct Live Exam vs Past Exam History -->
-      <div class="analytics-nav" style="margin-bottom: 14px;">
-        <button class="analytics-tab-btn active" id="tab-btn-conduct-ikhtebaar" onclick="App.switchIkhtebaarMainTab('conduct')">
-          🎯 Conduct Live Exam (إجراء الإختبار المباشر)
-        </button>
-        <button class="analytics-tab-btn" id="tab-btn-past-ikhtebaar" onclick="App.switchIkhtebaarMainTab('past')">
-          📜 Past Exam Records (<span id="ikhtebaar-past-count">0</span>)
-        </button>
-      </div>
-
-      <!-- ========================================================= -->
-      <!-- TAB 1: LIVE EXAMINATION CONDUCTOR PANE                     -->
-      <!-- ========================================================= -->
-      <div id="ikhtebaar-conduct-pane">
-
-        <!-- ------------------------------------------------------- -->
-        <!-- STAGE 1: CANDIDATE & SCOPE SETUP (قبل الإختبار)         -->
-        <!-- ------------------------------------------------------- -->
-        <div id="ikhtebaar-stage-setup" style="display: block;">
-          <div class="ikhtebaar-header-gold">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 6px;">
-              <div style="display: flex; align-items: center; gap: 6px;">
-                <span style="font-size: 18px;">📋</span>
-                <span style="font-weight: 800; font-size: 14px; color: #78350f;">1. Candidate Selection & Examination Setup</span>
-              </div>
-              <span class="badge" id="ikhtebaar-date-badge" style="background: #ffffff; color: #78350f; font-weight: 700; border: 1px solid #facc15; font-size: 11px; padding: 3px 8px; border-radius: 6px;">
-                Today
-              </span>
-            </div>
-
-            <div class="form-row" style="grid-template-columns: 2fr 1fr; margin-bottom: 10px;">
-              <div class="form-group">
-                <label class="form-label" style="font-weight: 700; font-size: 12px;">Candidate (Student Name) *</label>
-                <select class="form-select" id="ikhtebaar-student-select" onchange="App.onIkhtebaarStudentChange()" style="font-weight: 700; font-size: 13px;">
-                  <!-- Populated dynamically -->
-                </select>
-              </div>
-              <div class="form-group">
-                <label class="form-label" style="font-size: 12px;">Class & Division</label>
-                <input type="text" class="form-input" id="ikhtebaar-class-display" readonly style="background: #f8fafc; font-weight: 600;">
-              </div>
-            </div>
-
-            <!-- Candidate Quick Info Pill Banner -->
-            <div style="display: flex; gap: 10px; flex-wrap: wrap; background: #ffffff; padding: 8px 12px; border-radius: var(--radius-sm); border: 1px solid #fde68a; font-size: 12px; margin-bottom: 12px;">
-              <div><strong>ITS ID:</strong> <span id="ikhtebaar-its-display">—</span></div>
-              <div style="color: #cbd5e1;">|</div>
-              <div><strong>Current Milestone:</strong> <span id="ikhtebaar-milestone-display" style="color: var(--accent-green); font-weight: 700;">—</span></div>
-              <div style="color: #cbd5e1;">|</div>
-              <div><strong>Guardian WhatsApp:</strong> <span id="ikhtebaar-phone-display">—</span></div>
-            </div>
-
-            <!-- Exam Scope / Title -->
-            <div class="form-row" style="grid-template-columns: 1fr 1fr; margin-bottom: 12px;">
-              <div class="form-group">
-                <label class="form-label" style="font-weight: 700; font-size: 12px;">Examination Title / Preset</label>
-                <select class="form-select" id="ikhtebaar-title-preset" onchange="App.onIkhtebaarTitleChange()">
-                  <option value="Juz 30 (Amma) Final Ikhtebaar">Juz 30 (Amma) Final Ikhtebaar • إختبار جزء عم</option>
-                  <option value="Juz 29 (Tabarak) Final Ikhtebaar">Juz 29 (Tabarak) Final Ikhtebaar • إختبار تبارك</option>
-                  <option value="Juz 28–30 (Akhir 3) Daur Ikhtebaar">Juz 28–30 (Akhir 3) Daur Ikhtebaar • دور آخر ثلاثة أجزاء</option>
-                  <option value="Juz 1–5 Initial Milestone Ikhtebaar">Juz 1–5 Initial Milestone Ikhtebaar</option>
-                  <option value="Kamil Quran Final Ikhtebaar (All 30 Siparahs)">Kamil Quran Final Ikhtebaar (All 30 Siparahs) • ختم القرآن</option>
-                  <option value="Custom Examination Scope">Custom Examination Scope (خصص العنوان)</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label class="form-label" style="font-weight: 700; font-size: 12px;">Examiner (الممتحن)</label>
-                <input type="text" class="form-input" id="ikhtebaar-examiner" value="Shaikh Murtaza Zakir">
-              </div>
-            </div>
-
-            <!-- Custom title input if custom selected -->
-            <div class="form-group" id="ikhtebaar-custom-title-box" style="display: none; margin-bottom: 12px;">
-              <label class="form-label">Custom Exam Title</label>
-              <input type="text" class="form-input" id="ikhtebaar-custom-title" placeholder="e.g. Mid-Term Daur Exam (Juz 25-27)...">
-            </div>
-
-            <!-- Multi-Siparah Selector -->
-            <div style="border-top: 1px dashed #fde68a; padding-top: 10px; margin-top: 4px;">
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; flex-wrap: wrap; gap: 4px;">
-                <label class="form-label" style="margin-bottom: 0; font-weight: 700;">
-                  <span>Tested Siparahs (الأجزاء الممتحنة):</span>
-                  <span id="ikhtebaar-selected-siparahs-label" style="color: #b45309; font-weight: 800; margin-left: 6px;">Siparah 30</span>
-                </label>
-                <div style="display: flex; gap: 4px; flex-wrap: wrap;">
-                  <button type="button" class="btn-secondary" style="font-size: 10px; padding: 2px 6px;" onclick="App.selectSiparahPreset('juz30')">Juz 30</button>
-                  <button type="button" class="btn-secondary" style="font-size: 10px; padding: 2px 6px;" onclick="App.selectSiparahPreset('juz29-30')">Juz 29-30</button>
-                  <button type="button" class="btn-secondary" style="font-size: 10px; padding: 2px 6px;" onclick="App.selectSiparahPreset('juz28-30')">Juz 28-30</button>
-                  <button type="button" class="btn-secondary" style="font-size: 10px; padding: 2px 6px;" onclick="App.selectSiparahPreset('juz1-5')">Juz 1-5</button>
-                  <button type="button" class="btn-secondary" style="font-size: 10px; padding: 2px 6px;" onclick="App.selectSiparahPreset('all')">All 30</button>
-                </div>
-              </div>
-              <div class="siparah-chips-grid" id="ikhtebaar-siparah-chips"></div>
-            </div>
-
-            <!-- Number of Questions Configuration -->
-            <div style="border-top: 1px dashed #fde68a; padding-top: 12px; margin-top: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
-              <div>
-                <label class="form-label" style="font-weight: 700; margin-bottom: 2px;">Number of Questions to Ask (عدد الأسئلة):</label>
-                <div style="font-size: 11px; color: var(--text-muted);">Standard Mahad al-Zahra ikhtebaar has 3 questions across tested portions.</div>
-              </div>
-              <div style="display: flex; gap: 6px;">
-                <button type="button" class="btn-secondary q-count-btn" id="q-count-btn-2" onclick="App.setIkhtebaarQuestionCount(2)" style="padding: 6px 12px; font-weight: 700; font-size: 12px;">2 Qs</button>
-                <button type="button" class="btn-primary q-count-btn active-q-count" id="q-count-btn-3" onclick="App.setIkhtebaarQuestionCount(3)" style="padding: 6px 12px; font-weight: 800; font-size: 12px; background: #c69214; border-color: #a1740d;">3 Qs (Standard)</button>
-                <button type="button" class="btn-secondary q-count-btn" id="q-count-btn-4" onclick="App.setIkhtebaarQuestionCount(4)" style="padding: 6px 12px; font-weight: 700; font-size: 12px;">4 Qs</button>
-                <button type="button" class="btn-secondary q-count-btn" id="q-count-btn-5" onclick="App.setIkhtebaarQuestionCount(5)" style="padding: 6px 12px; font-weight: 700; font-size: 12px;">5 Qs</button>
-              </div>
-            </div>
-
-            <!-- Big Golden Launch Button -->
-            <div style="margin-top: 18px;">
-              <button type="button" class="btn-primary" style="width: 100%; padding: 16px; font-size: 15px; font-weight: 800; background: linear-gradient(135deg, #b45309, #d97706); border: none; box-shadow: 0 4px 14px rgba(180, 83, 9, 0.35); display: flex; align-items: center; justify-content: center; gap: 10px;" onclick="App.startLiveIkhtebaar()">
-                <span style="font-size: 20px;">🚀</span>
-                <span>Start Live Examination (بدء الإختبار الشفهي المباشر)</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- ------------------------------------------------------- -->
-        <!-- STAGE 2: LIVE EXAMINATION ARENA (إجراء الإختبار المباشر)   -->
-        <!-- ------------------------------------------------------- -->
-        <div id="ikhtebaar-stage-arena" style="display: none;">
-          <!-- Top Conductor Status Bar -->
-          <div class="arena-status-bar">
-            <div>
-              <div style="font-size: 11px; color: #fde68a; font-weight: 700;">EXAM IN PROGRESS • جاري الإختبار</div>
-              <div style="font-size: 16px; font-weight: 800;" id="arena-candidate-name">Candidate Name</div>
-              <div style="font-size: 11px; opacity: 0.85;" id="arena-exam-scope">Juz 30 • 3 Questions</div>
-            </div>
-
-            <div style="display: flex; align-items: center; gap: 12px;">
-              <!-- Question Progress Dots -->
-              <div id="arena-step-dots" style="display: flex; gap: 6px; align-items: center;"></div>
-              <!-- Stopwatch -->
-              <div class="arena-stopwatch">
-                <span id="arena-timer-display">⏱️ 00:00</span>
-                <button type="button" style="background: none; border: none; color: #fde68a; cursor: pointer; font-size: 12px; padding: 0 2px;" onclick="App.toggleArenaTimer()" id="arena-timer-btn" title="Start/Pause Timer">▶️</button>
-                <button type="button" style="background: none; border: none; color: #fde68a; cursor: pointer; font-size: 12px; padding: 0 2px;" onclick="App.resetArenaTimer()" title="Reset Timer">↺</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Prompt Box (The Verses the Child Must Recite!) -->
-          <div class="prompt-box-gold">
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;">
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <span style="background: #b45309; color: #ffffff; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 800;" id="arena-q-number-pill">Question 1 of 3</span>
-                <span style="font-weight: 800; font-size: 13px; color: #92400e;" id="arena-prompt-surah-meta">Juz 30 • Surah An-Naba • Page 582</span>
-              </div>
-              <div style="display: flex; gap: 6px;">
-                <button type="button" class="btn-secondary" style="padding: 4px 10px; font-size: 11px; font-weight: 700; background: #ffffff; border-color: #d97706; color: #b45309;" onclick="App.reRollCurrentQuestionPrompt()" title="Generate another random question from tested Siparahs">
-                  🎲 Randomize Prompt
-                </button>
-                <button type="button" class="btn-secondary" style="padding: 4px 8px; font-size: 11px;" onclick="App.toggleManualPromptSelector()" title="Manually select Surah & Ayah">
-                  ✏️ Choose Manual
-                </button>
-              </div>
-            </div>
-
-            <!-- Manual Selection Controls (collapsible) -->
-            <div id="arena-manual-picker" style="display: none; background: #ffffff; padding: 10px; border-radius: var(--radius-sm); margin-top: 10px; border: 1px solid #fde68a;">
-              <div class="form-row" style="grid-template-columns: 1fr 1fr 1fr 1fr; gap: 6px;">
-                <div class="form-group">
-                  <label class="form-label" style="font-size: 11px;">Juz</label>
-                  <select class="form-select" id="arena-pick-juz" onchange="App.onArenaManualJuzChange(this.value)"></select>
-                </div>
-                <div class="form-group">
-                  <label class="form-label" style="font-size: 11px;">Surah</label>
-                  <select class="form-select" id="arena-pick-surah" onchange="App.onArenaManualSurahChange(this.value)"></select>
-                </div>
-                <div class="form-group">
-                  <label class="form-label" style="font-size: 11px;">Page</label>
-                  <select class="form-select" id="arena-pick-page" onchange="App.onArenaManualPageChange(this.value)"></select>
-                </div>
-                <div class="form-group">
-                  <label class="form-label" style="font-size: 11px;">From Ayah</label>
-                  <select class="form-select" id="arena-pick-ayah" onchange="App.onArenaManualAyahChange(this.value)"></select>
-                </div>
-              </div>
-            </div>
-
-            <!-- The Opening Prompt Verse in authentic Kanz al-Lulu -->
-            <div style="font-size: 12px; color: #78350f; font-weight: 700; margin-top: 10px; display: flex; align-items: center; gap: 6px;">
-              <span>🗣️</span> <span>Examiner Prompt (قل للطالب: اقرأ من قوله تعالى):</span>
-            </div>
-            <div class="prompt-ayah-display" id="arena-ayah-prompt-text">
-              عَمَّ يَتَسَآءَلُونَ ﴿١﴾ عَنِ النَّبَإِ الْعَظِيمِ ﴿٢﴾
-            </div>
-            <div style="text-align: right; font-size: 11px; color: #78350f; font-weight: 600;" id="arena-prompt-ayah-range">
-              Target Passage: Ayat 1 to 16
-            </div>
-          </div>
-
-          <!-- Real-time Live Deduction Touchpads (Large, ergonomic, haptic) -->
-          <div class="card" style="padding: 16px; margin-bottom: 14px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px;">
-              <div>
-                <strong style="font-size: 14px; color: var(--text);">Live Recitation Deductions</strong>
-                <div style="font-size: 11px; color: var(--text-muted);">Tap counters in real time as the candidate recites aloud.</div>
-              </div>
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <span class="grade-pill" id="arena-live-score-pill" style="font-size: 14px; font-weight: 800; padding: 4px 14px;">10.0 / 10</span>
-                <button type="button" style="background: none; border: none; color: var(--text-muted); font-size: 12px; cursor: pointer; text-decoration: underline;" onclick="App.resetCurrentArenaQCounters()">↺ Reset</button>
-              </div>
-            </div>
-
-            <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 14px;">
-              <!-- ⚠️ Tanbeeh Pad -->
-              <div class="deduction-touchpad tanbeeh-pad" onclick="App.adjustArenaDeduction('tanbeeh', 1)" title="Tap anywhere on card to add Tanbeeh">
-                <div style="font-weight: 800; font-size: 14px; color: #b45309; display: flex; align-items: center; gap: 6px;">
-                  <span>⚠️</span> Tanbeeh (تنبيه -0.5)
-                </div>
-                <div style="font-size: 11px; color: #78716c; margin-bottom: 8px;">Minor hesitation, reminder, or prompt</div>
-                <div class="counter-controls">
-                  <button type="button" class="btn-step touchpad-btn-step" onclick="event.stopPropagation(); App.adjustArenaDeduction('tanbeeh', -1)">-</button>
-                  <span class="counter-val" id="arena-tanbeeh-val" style="font-size: 24px !important; color: #b45309;">0</span>
-                  <button type="button" class="btn-step touchpad-btn-step" onclick="event.stopPropagation(); App.adjustArenaDeduction('tanbeeh', 1)" style="background: #fef3c7 !important; border-color: #facc15 !important;">+</button>
-                </div>
-              </div>
-
-              <!-- 🛑 Talqeen Pad -->
-              <div class="deduction-touchpad talqeen-pad" onclick="App.adjustArenaDeduction('talqeen', 1)" title="Tap anywhere on card to add Talqeen">
-                <div style="font-weight: 800; font-size: 14px; color: #b91c1c; display: flex; align-items: center; gap: 6px;">
-                  <span>🛑</span> Talqeen (تلقين -1.0)
-                </div>
-                <div style="font-size: 11px; color: #78716c; margin-bottom: 8px;">Word supplied by Ustadh / major stop</div>
-                <div class="counter-controls">
-                  <button type="button" class="btn-step touchpad-btn-step" onclick="event.stopPropagation(); App.adjustArenaDeduction('talqeen', -1)">-</button>
-                  <span class="counter-val" id="arena-talqeen-val" style="font-size: 24px !important; color: #b91c1c;">0</span>
-                  <button type="button" class="btn-step touchpad-btn-step" onclick="event.stopPropagation(); App.adjustArenaDeduction('talqeen', 1)" style="background: #fee2e2 !important; border-color: #fca5a5 !important;">+</button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Quick Observation Diagnostic Chips -->
-            <div style="margin-bottom: 10px;">
-              <label class="form-label" style="font-size: 11px; font-weight: 700; margin-bottom: 6px;">Quick Recitation Observations for this Question:</label>
-              <div style="display: flex; gap: 6px; flex-wrap: wrap;" id="arena-observation-chips">
-                <button type="button" class="tag-chip active" onclick="App.toggleArenaObservation(this, 'طلاقة ممتازة (Fluent)')">✓ طلاقة ممتازة (Fluent)</button>
-                <button type="button" class="tag-chip" onclick="App.toggleArenaObservation(this, 'تردد قليل (Slight Hesitation)')">⚠️ تردد قليل (Hesitation)</button>
-                <button type="button" class="tag-chip" onclick="App.toggleArenaObservation(this, 'توقف على رأس الآية (Stop on Ayah)')">⚠️ توقف على رأس الآية</button>
-                <button type="button" class="tag-chip" onclick="App.toggleArenaObservation(this, 'متشابهات (Mutashabihat confusion)')">⚠️ خلط في المتشابهات</button>
-                <button type="button" class="tag-chip" onclick="App.toggleArenaObservation(this, 'إعادة قراءة الآية (Re-read Verse)')">↩️ إعادة قراءة الآية</button>
-              </div>
-            </div>
-
-            <!-- Specific Remarks for this question -->
-            <input type="text" class="form-input" id="arena-q-remarks" placeholder="Optional notes on this question (e.g. prompt at ayah 12, excellent madd)..." oninput="App.onArenaRemarksChange(this.value)" style="font-size: 12px;">
-          </div>
-
-          <!-- Bottom Arena Conductor Navigation -->
-          <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
-            <button type="button" class="btn-secondary" id="arena-prev-btn" onclick="App.prevArenaQuestion()" style="padding: 12px 18px; font-weight: 700;">
-              ⬅️ Previous Question
-            </button>
-            <div style="display: flex; gap: 8px;">
-              <button type="button" class="btn-secondary" onclick="App.cancelExamToSetup()" style="padding: 12px 14px; font-size: 12px; color: #b91c1c;">
-                Cancel Exam
-              </button>
-              <button type="button" class="btn-primary" id="arena-next-btn" onclick="App.nextArenaQuestion()" style="padding: 12px 24px; font-weight: 800; font-size: 14px; background: var(--primary);">
-                <span>Next Question ➡️</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- ------------------------------------------------------- -->
-        <!-- STAGE 3: LIVE TAJWEED & MAKHAARIJ ASSESSMENT           -->
-        <!-- ------------------------------------------------------- -->
-        <div id="ikhtebaar-stage-tajweed" style="display: none;">
-          <!-- Summary of recitation questions -->
-          <div class="card" style="background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%); border-left: 4px solid #16a34a; margin-bottom: 14px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
-              <div>
-                <div style="font-size: 11px; color: #15803d; font-weight: 700;">PHASE 2: TAJWEED EVALUATION • تقييم التجويد</div>
-                <strong style="font-size: 15px; color: #166534;" id="tajweed-stage-candidate">Ahmed Mohammed Khan</strong>
-              </div>
-              <div style="display: flex; align-items: center; gap: 6px;">
-                <span style="font-size: 12px; color: #15803d; font-weight: 600;">Recitation Fluency Avg:</span>
-                <span class="grade-pill" id="tajweed-recitation-avg-pill" style="font-weight: 800; font-size: 13px;">9.5 / 10</span>
-              </div>
-            </div>
-            <div id="tajweed-questions-recap" style="margin-top: 8px; font-size: 12px; color: #374151;"></div>
-          </div>
-
-          <!-- 1. Makhaarij al-Huroof Criteria Card -->
-          <div class="ikhtebaar-card" style="margin-bottom: 12px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 6px;">
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <span style="font-size: 18px;">🗣️</span>
-                <span class="section-title" style="margin-bottom: 0;">1. Makhaarij al-Huroof (معايير مخارج الحروف)</span>
-                <span class="weight-badge">20% Weight</span>
-              </div>
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <div class="counter-controls">
-                  <button type="button" class="btn-step" onclick="App.updateMakhaarijScore(-0.5)">-</button>
-                  <span class="counter-val" id="ikhtebaar-makhaarij-val" style="min-width: 44px; font-size: 18px;">10.0</span>
-                  <button type="button" class="btn-step" onclick="App.updateMakhaarijScore(0.5)">+</button>
-                </div>
-                <span class="grade-pill" id="ikhtebaar-makhaarij-pill">10.0/10</span>
-              </div>
-            </div>
-
-            <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 8px;">
-              Evaluate precise articulation points: throat letters, tongue edges, deep palate, and lip closures.
-            </p>
-
-            <div id="ikhtebaar-makhaarij-tags" style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px;">
-              <div class="tag-chip active" onclick="App.toggleMakhaarijTag('Saliem al-Makhaarij')">✓ Saliem al-Makhaarij (سليم)</div>
-              <div class="tag-chip" onclick="App.toggleMakhaarijTag('Halqiyyah (ح خ ع غ هـ ء)')">⚠️ Halqiyyah (ح خ ع غ هـ ء)</div>
-              <div class="tag-chip" onclick="App.toggleMakhaarijTag('Dhad vs Zha (ض / ظ)')">⚠️ Dhad vs Zha (ض / ظ)</div>
-              <div class="tag-chip" onclick="App.toggleMakhaarijTag('Qaf & Kaf (ق / ك)')">⚠️ Qaf & Kaf (ق / ك)</div>
-              <div class="tag-chip" onclick="App.toggleMakhaarijTag('Lisaniyyah (طرف اللسان: ث ذ ظ / ص س ز)')">⚠️ Lisaniyyah (طرف اللسان)</div>
-              <div class="tag-chip" onclick="App.toggleMakhaarijTag('Khayshoom / Nasal Ghunnah (الخيشوم)')">⚠️ Khayshoom / Ghunnah</div>
-            </div>
-
-            <input type="text" class="form-input" id="ikhtebaar-makhaarij-notes" placeholder="Specific Makhaarij feedback for student (e.g. clear Halq, reinforce heavy Dhad)..." style="font-size: 12px;">
-          </div>
-
-          <!-- 2. Ahkam al-Tajweed Criteria Card -->
-          <div class="ikhtebaar-card" style="margin-bottom: 14px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 6px;">
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <span style="font-size: 18px;">📜</span>
-                <span class="section-title" style="margin-bottom: 0;">2. Ahkam al-Tajweed (أحكام وقواعد التجويد)</span>
-                <span class="weight-badge">20% Weight</span>
-              </div>
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <div class="counter-controls">
-                  <button type="button" class="btn-step" onclick="App.updateAhkamScore(-0.5)">-</button>
-                  <span class="counter-val" id="ikhtebaar-ahkam-val" style="min-width: 44px; font-size: 18px;">10.0</span>
-                  <button type="button" class="btn-step" onclick="App.updateAhkamScore(0.5)">+</button>
-                </div>
-                <span class="grade-pill" id="ikhtebaar-ahkam-pill">10.0/10</span>
-              </div>
-            </div>
-
-            <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 8px;">
-              Rules of Noon Sakinah/Tanween, Meem Sakinah, Madd lengths, Qalqalah, Tafkheem, and Waqf/Ibtida.
-            </p>
-
-            <div id="ikhtebaar-ahkam-tags" style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px;">
-              <div class="tag-chip active" onclick="App.toggleAhkamTag('Mutqin al-Ahkam')">✓ Mutqin al-Ahkam (متقن)</div>
-              <div class="tag-chip" onclick="App.toggleAhkamTag('Noon Sakinah / Tanween')">⚠️ Noon Sakinah / Tanween</div>
-              <div class="tag-chip" onclick="App.toggleAhkamTag('Meem Sakinah (إخفاء / إدغام)')">⚠️ Meem Sakinah</div>
-              <div class="tag-chip" onclick="App.toggleAhkamTag('Madd Lengths (طبيعي / متصل / منفصل / لازم)')">⚠️ Madd Lengths (المدود)</div>
-              <div class="tag-chip" onclick="App.toggleAhkamTag('Qalqalah (قطب جد)')">⚠️ Qalqalah (قطب جد)</div>
-              <div class="tag-chip" onclick="App.toggleAhkamTag('Tafkheem & Tarqeeq (الراء واللام)')">⚠️ Tafkheem & Tarqeeq</div>
-              <div class="tag-chip" onclick="App.toggleAhkamTag('Waqf & Ibtida (الوقف والابتداء)')">⚠️ Waqf & Ibtida</div>
-            </div>
-
-            <input type="text" class="form-input" id="ikhtebaar-ahkam-notes" placeholder="Specific Ahkam feedback (e.g. ensure 4-5 harakat on Madd Muttasil)..." style="font-size: 12px;">
-          </div>
-
-          <!-- Overall Remarks Textarea -->
-          <div class="card" style="padding: 12px; margin-bottom: 14px;">
-            <label class="form-label" style="font-size: 12px; font-weight: 700; margin-bottom: 4px;">Examiner Overall Remarks & Recommendations (ملاحظات الممتحن العامة):</label>
-            <textarea class="form-input" id="ikhtebaar-overall-remarks" rows="2" placeholder="General remarks on student's memorization consistency, speed, and advice for next Daur..." style="font-size: 12px;"></textarea>
-          </div>
-
-          <!-- Seal & Complete Button -->
-          <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
-            <button type="button" class="btn-secondary" onclick="App.backToArenaQuestions()" style="padding: 12px 18px; font-weight: 700;">
-              ⬅️ Back to Questions
-            </button>
-            <button type="button" class="btn-primary" style="padding: 14px 28px; font-weight: 800; font-size: 15px; background: linear-gradient(135deg, #15803d, #16a34a); border: none; box-shadow: 0 4px 14px rgba(22, 163, 74, 0.35); display: flex; align-items: center; gap: 8px;" onclick="App.finishAndSealExam()">
-              <span>🏆</span>
-              <span>Complete & Seal Ikhtebaar (ختم الإختبار وإعلان النتيجة)</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- ------------------------------------------------------- -->
-        <!-- STAGE 4: SEALED RESULT & SANAD REVEAL (النتيجة الرسمية)  -->
-        <!-- ------------------------------------------------------- -->
-        <div id="ikhtebaar-stage-result" style="display: none;">
-          <div class="card card-fatemi-accent" style="text-align: center; padding: 24px 16px; margin-bottom: 16px;">
-            <div style="font-size: 40px; margin-bottom: 6px;">🎖️</div>
-            <div style="font-size: 12px; font-weight: 800; color: #c69214; letter-spacing: 1px; text-transform: uppercase;">EXAMINATION SEALED • سَنَدُ إِخْتِبَارِ الحِفْظِ</div>
-            <h2 style="font-size: 22px; color: var(--primary); margin: 6px 0;" id="result-candidate-name">Candidate Name</h2>
-            <div style="font-size: 13px; color: var(--text-muted); font-weight: 600;" id="result-exam-title">Juz 30 (Amma) Final Ikhtebaar</div>
-
-            <!-- Big Composite Score & Bohra Merit Award -->
-            <div style="background: #fffdf8; border: 2px solid #fde68a; border-radius: var(--radius); padding: 16px; margin: 18px auto; max-width: 420px; box-shadow: 0 4px 14px rgba(180, 83, 9, 0.08);">
-              <div style="font-size: 11px; font-weight: 800; color: #78350f; text-transform: uppercase;">Official Composite Grade (التقدير النهائي)</div>
-              <div style="font-size: 38px; font-weight: 900; color: #b45309; line-height: 1.1; margin: 4px 0;" id="result-composite-score">9.2 / 10</div>
-              <div style="font-size: 13px; color: #92400e; font-weight: 700; margin-bottom: 10px;" id="result-percentage">92% Overall Proficiency</div>
-              <div style="display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap;">
-                <span class="merit-badge merit-mumtaz" id="result-merit-badge" style="font-size: 13px; padding: 4px 14px;">✨ MUMTAZ (ممتاز)</span>
-                <span class="badge" id="result-status-badge" style="background: #dcfce7; color: #15803d; font-weight: 800; border: 1px solid #86efac; font-size: 13px; padding: 4px 14px; border-radius: 12px;">✅ PASSED (ناجح ومجاز)</span>
-              </div>
-            </div>
-
-            <!-- 3-Component Breakdown Cards -->
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; max-width: 520px; margin: 0 auto 16px; text-align: center;">
-              <div style="background: #ffffff; border: 1px solid var(--border); padding: 10px; border-radius: var(--radius-sm);">
-                <div style="font-size: 11px; color: var(--text-muted);">Recitation (60%)</div>
-                <div style="font-weight: 800; font-size: 16px; color: var(--primary);" id="result-recitation-score">9.5/10</div>
-              </div>
-              <div style="background: #ffffff; border: 1px solid var(--border); padding: 10px; border-radius: var(--radius-sm);">
-                <div style="font-size: 11px; color: var(--text-muted);">Makhaarij (20%)</div>
-                <div style="font-weight: 800; font-size: 16px; color: #b45309;" id="result-makhaarij-score">8.5/10</div>
-              </div>
-              <div style="background: #ffffff; border: 1px solid var(--border); padding: 10px; border-radius: var(--radius-sm);">
-                <div style="font-size: 11px; color: var(--text-muted);">Ahkam (20%)</div>
-                <div style="font-weight: 800; font-size: 16px; color: #15803d;" id="result-ahkam-score">9.0/10</div>
-              </div>
-            </div>
-
-            <!-- Questions Detail Table -->
-            <div id="result-questions-table" style="max-width: 540px; margin: 0 auto 20px; text-align: left; font-size: 12px; background: #ffffff; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px;">
-              <!-- Dynamic table of questions asked -->
-            </div>
-
-            <!-- Primary Export & Dispatch Buttons -->
-            <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
-              <button type="button" class="btn-save-wa" style="padding: 12px 20px; font-weight: 800; font-size: 13px; display: flex; align-items: center; gap: 8px;" onclick="App.sendCurrentResultWhatsApp()">
-                <span>📲</span>
-                <span>Send Official WhatsApp Sanad to Parents</span>
-              </button>
-              <button type="button" class="btn-secondary" style="border: 1.5px solid #c69214; background: #fffdfa; color: #78350f; font-weight: 800; padding: 12px 18px; font-size: 13px; display: flex; align-items: center; gap: 8px;" onclick="App.openCurrentResultSanad()">
-                <span>📜</span>
-                <span>View & Print Framed Certificate</span>
-              </button>
-              <button type="button" class="btn-secondary" style="padding: 12px 18px; font-weight: 700; font-size: 13px;" onclick="App.conductAnotherExam()">
-                <span>🔄</span>
-                <span>Conduct Another Exam</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ========================================================= -->
-      <!-- TAB 2: PAST EXAM RECORDS HISTORY                          -->
-      <!-- ========================================================= -->
-      <div id="ikhtebaar-past-pane" style="display: none;">
-        <div class="card" style="padding: 10px 14px; margin-bottom: 12px;">
-          <div style="display: flex; gap: 8px; justify-content: space-between; align-items: center; flex-wrap: wrap;">
-            <input type="text" class="form-input" id="ikhtebaar-search" placeholder="Search past exams by student name or title..." oninput="App.filterPastExams()" style="flex: 1; min-width: 220px;">
-            <button class="btn-secondary" style="padding: 8px 12px; font-size: 12px; font-weight: 700;" onclick="App.exportIkhtebaarJSON()">
-              💾 Export Exam Records JSON
-            </button>
-          </div>
-        </div>
-
-        <div id="past-exams-list" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 40px;">
-          <!-- Dynamically populated past exams -->
-        </div>
-      </div>
-    </div>
 
     <!-- ============================================================= -->
     <!-- 10. ELEARNINGQURAN.COM DAILY SYNC QUEUE & REMINDERS VIEW      -->
@@ -4916,17 +4080,17 @@
       <span class="dock-ico">🏠</span>
       <span>Home</span>
     </button>
-    <button type="button" class="stitch-dock-btn" id="dock-btn-tasmee" onclick="App.navTo('tasmee-view')">
-      <span class="dock-ico">⚡</span>
-      <span>Tasmee</span>
-    </button>
     <button type="button" class="stitch-dock-btn" id="dock-btn-single" onclick="App.navTo('single-entry-view')">
       <span class="dock-ico">📝</span>
-      <span>Entry</span>
+      <span>Record</span>
     </button>
-    <button type="button" class="stitch-dock-btn" id="dock-btn-ikhtebaar" onclick="App.navTo('ikhtebaar-view')">
-      <span class="dock-ico">🎓</span>
-      <span>Ikhtebaar</span>
+    <button type="button" class="stitch-dock-btn" id="dock-btn-attendance" onclick="App.navTo('attendance-view')">
+      <span class="dock-ico">📅</span>
+      <span>Attend</span>
+    </button>
+    <button type="button" class="stitch-dock-btn" id="dock-btn-records" onclick="App.navTo('view-records-view')">
+      <span class="dock-ico">📋</span>
+      <span>Log</span>
     </button>
     <button type="button" class="stitch-dock-btn" id="dock-btn-sync" onclick="App.navTo('portal-sync-view')">
       <span class="dock-ico">🌐</span>
@@ -5304,10 +4468,8 @@
           this.initAllDropdowns();
           this._dropdownsInitialized = true;
           this.initQuestionsForStudent();
-          this.initIkhtebaarState();
           this.initPortalSyncAndReminders();
           this.initBottomSheetGestures();
-          this.initStudentStepperSwipe();
           this.renderSingleEntryView();
           this.updateAttendanceCounts();
           this.updateDashboardKPIs();
@@ -5424,12 +4586,6 @@
         // Lazy-render views on demand rather than blocking app startup:
         if (screenId === 'dashboard-view') {
           this.updateDashboardKPIs();
-        } else if (screenId === 'tasmee-view') {
-          if (!this._dropdownsInitialized) {
-            this.initAllDropdowns();
-            this._dropdownsInitialized = true;
-          }
-          this.renderCurrentStudent();
         } else if (screenId === 'single-entry-view') {
           this.renderSingleEntryView();
         } else if (screenId === 'students-view') {
@@ -5451,8 +4607,6 @@
         } else if (screenId === 'settings-view') {
           this.renderTeacherProfile();
           this.refreshWorldwideUrl();
-        } else if (screenId === 'ikhtebaar-view') {
-          this.renderIkhtebaarView();
         } else if (screenId === 'portal-sync-view') {
           this.renderPortalSyncView();
         }
@@ -5472,9 +4626,9 @@
         dock.classList.remove('stitch-nav-hidden');
         const map = {
           'dashboard-view': 'dock-btn-dashboard',
-          'tasmee-view': 'dock-btn-tasmee',
           'single-entry-view': 'dock-btn-single',
-          'ikhtebaar-view': 'dock-btn-ikhtebaar',
+          'attendance-view': 'dock-btn-attendance',
+          'view-records-view': 'dock-btn-records',
           'portal-sync-view': 'dock-btn-sync',
         };
         dock.querySelectorAll('.stitch-dock-btn').forEach(b => b.classList.remove('active'));
@@ -7652,9 +6806,9 @@ ${exam.overallRemarks.trim()}
                 ${total === 0 ? 'No evaluations logged for this date yet' : (filter === 'pending' ? 'All evaluations for this date are already synced!' : 'No matching students found')}
               </div>
               <div style="font-size: 12px; margin-top: 4px; margin-bottom: 12px;">
-                ${total === 0 ? 'Record students in Quick Tasmee or Single Student Record first.' : 'Great work keeping elearningquran.com up to date.'}
+                ${total === 0 ? 'Record student evaluations in Single Student Record first.' : 'Great work keeping elearningquran.com up to date.'}
               </div>
-              ${total === 0 ? `<button class="btn-primary" style="font-size: 12px; padding: 8px 14px;" onclick="App.navTo('tasmee-view')">⚡ Go to Quick Tasmee</button>` : ''}
+              ${total === 0 ? `<button class="btn-primary" style="font-size: 12px; padding: 8px 14px;" onclick="App.navTo('single-entry-view')">📝 Record Student</button>` : ''}
             </div>
           `;
           return;
@@ -8385,7 +7539,7 @@ ${exam.overallRemarks.trim()}
 
       switchSanadTab(tab) {
         this._sanadActiveTab = tab;
-        ['timeline', 'attendance', 'murajaat', 'ikhtebaar', 'remedial'].forEach(t => {
+        ['timeline', 'attendance', 'murajaat', 'remedial'].forEach(t => {
           const b = document.getElementById(`sanad-tab-${t}`);
           if (b) {
             if (t === tab) b.classList.add('active');
@@ -10029,8 +9183,8 @@ ${exam.overallRemarks.trim()}
         this._dropdownsInitializing = true;
         this._dropdownsInitialized = true;
 
-        // Populate Juz Dropdowns (1..30)
-        ['jadeed-juz', 'murajaat-juz', 'juzhaali-juz', 'single-juz', 'single-revision-juz'].forEach(id => {
+        // Populate Single Entry Juz Dropdowns (1..30)
+        ['single-juz', 'single-revision-juz'].forEach(id => {
           const el = document.getElementById(id);
           if (!el) return;
           el.innerHTML = "";
@@ -10046,10 +9200,7 @@ ${exam.overallRemarks.trim()}
           }
         });
 
-        // Initialize cascading chains
-        this.onJadeedJuzChange();
-        this.onMurajaatJuzChange();
-        this.onJuzHaaliJuzChange();
+        // Initialize Single Entry cascading chains
         this.onSingleJuzChange();
         this.onSingleRevisionJuzChange();
 
@@ -10624,6 +9775,7 @@ ${exam.overallRemarks.trim()}
       },
 
       renderCurrentStudent() {
+        if (!document.getElementById('cur-name')) return;
         if (!this.students || this.students.length === 0) {
           const curName = document.getElementById('cur-name');
           if (curName) curName.textContent = this.lang === 'ar' ? "لا يوجد طلاب في السجل" : "No Students in Roster";
@@ -10840,7 +9992,7 @@ ${exam.overallRemarks.trim()}
         const bar = document.getElementById('mobile-sticky-bar');
         if (!bar) return;
 
-        const isApplicableScreen = ['single-entry-view', 'tasmee-view', 'ikhtebaar-view'].includes(this.currentView);
+        const isApplicableScreen = this.currentView === 'single-entry-view';
         if (!isApplicableScreen) {
           bar.classList.add('hidden-bar');
           return;
@@ -10849,46 +10001,22 @@ ${exam.overallRemarks.trim()}
         const nameEl = document.getElementById('sticky-std-name');
         const pillEl = document.getElementById('sticky-grade-pill');
 
-        if (this.currentView === 'single-entry-view') {
-          const sel = document.getElementById('single-student-select');
-          const idx = sel && sel.value !== '' ? parseInt(sel.value, 10) : null;
-          const st = (idx !== null && !isNaN(idx)) ? this.students[idx] : null;
-          if (st) {
-            bar.classList.remove('hidden-bar');
-            if (nameEl) nameEl.textContent = st.name;
-            const gText = document.getElementById('single-grade-pill')?.textContent || "10.0/10";
-            if (pillEl) pillEl.textContent = `Grade: ${gText}`;
-          } else {
-            bar.classList.add('hidden-bar');
-          }
-        } else if (this.currentView === 'tasmee-view') {
-          const st = this.students && this.students[this.currentIndex];
-          if (st) {
-            bar.classList.remove('hidden-bar');
-            if (nameEl) nameEl.textContent = `${this.currentIndex + 1}. ${st.name}`;
-            const grade = document.getElementById('grade-display')?.textContent || "10.0";
-            if (pillEl) pillEl.textContent = `Grade: ${grade}`;
-          } else {
-            bar.classList.add('hidden-bar');
-          }
-        } else if (this.currentView === 'ikhtebaar-view') {
-          const st = this.students && this.students[this.ikhtebaarState ? this.ikhtebaarState.selectedStudentIndex : 0];
-          if (st) {
-            bar.classList.remove('hidden-bar');
-            if (nameEl) nameEl.textContent = `🎓 ${st.name}`;
-            const comp = this.calculateIkhtebaarComposite();
-            if (pillEl) pillEl.textContent = `Exam: ${comp.compStr}`;
-          }
+        const sel = document.getElementById('single-student-select');
+        const idx = sel && sel.value !== '' ? parseInt(sel.value, 10) : null;
+        const st = (idx !== null && !isNaN(idx)) ? this.students[idx] : null;
+        if (st) {
+          bar.classList.remove('hidden-bar');
+          if (nameEl) nameEl.textContent = st.name;
+          const gText = document.getElementById('single-grade-pill')?.textContent || "10.0/10";
+          if (pillEl) pillEl.textContent = `Grade: ${gText}`;
+        } else {
+          bar.classList.add('hidden-bar');
         }
       },
 
       handleStickySave() {
         if (this.currentView === 'single-entry-view') {
           this.saveSingleSectionRecord();
-        } else if (this.currentView === 'tasmee-view') {
-          this.nextStudent();
-        } else if (this.currentView === 'ikhtebaar-view') {
-          this.saveIkhtebaarRecord();
         }
         this.updateMobileStickyBar();
       },
@@ -10896,10 +10024,6 @@ ${exam.overallRemarks.trim()}
       handleStickyWA() {
         if (this.currentView === 'single-entry-view') {
           this.openConsolidatedReportModal('single');
-        } else if (this.currentView === 'tasmee-view') {
-          this.sendWhatsApp();
-        } else if (this.currentView === 'ikhtebaar-view') {
-          this.sendIkhtebaarWhatsApp();
         }
       },
 
@@ -11324,8 +10448,8 @@ ${exam.overallRemarks.trim()}
             <div style="text-align: center; padding: 40px 20px; background: #fff; border: 1.5px dashed var(--border); border-radius: var(--radius); color: var(--text-muted);">
               <div style="font-size: 32px; margin-bottom: 8px;">📋</div>
               <div style="font-weight: 700; font-size: 14px; color: var(--text-main); margin-bottom: 4px;">${filterQuery ? 'No matching records found' : 'No Recitation Records in Log'}</div>
-              <div style="font-size: 12px; margin-bottom: 14px;">${filterQuery ? 'Try searching another name or clear search.' : 'All dummy and test records have been cleared. Entries you record in Quick Tasmee will appear here.'}</div>
-              <button class="btn-primary" style="font-size: 12px; padding: 8px 16px;" onclick="App.navTo('tasmee-view')">⚡ Start Quick Tasmee</button>
+              <div style="font-size: 12px; margin-bottom: 14px;">${filterQuery ? 'Try searching another name or clear search.' : 'All dummy and test records have been cleared. Entries you record will appear here.'}</div>
+              <button class="btn-primary" style="font-size: 12px; padding: 8px 16px;" onclick="App.navTo('single-entry-view')">📝 Add Student Record</button>
             </div>
           `;
           return;
@@ -11526,8 +10650,7 @@ ${exam.overallRemarks.trim()}
             </div>
             <div style="display: flex; gap: 6px; flex-wrap: wrap;">
               <button class="btn-secondary" style="padding: 6px 9px; font-size: 11px; background: #fffbeb; border-color: #f59e0b; color: #92400e;" onclick="App.openStudentSanadDrawer(${idx})" title="View Student Sanad Dossier">📜 Sanad</button>
-              <button class="btn-primary" style="padding: 6px 10px; font-size: 11px; background: var(--primary); color: #fff;" onclick="App.openSingleEntryForStudent(${idx})" title="Record Tasmee for ${this.escapeHtmlStr(st.name)}">📝 Record</button>
-              <button class="btn-secondary" style="padding: 6px 10px; font-size: 11px;" onclick="App.selectStudentFromRoster(${idx})" title="Quick Tasmee carousel">⚡ Tasmee</button>
+              <button class="btn-primary" style="padding: 6px 10px; font-size: 11px; background: var(--primary); color: #fff;" onclick="App.openSingleEntryForStudent(${idx})" title="Record evaluation for ${this.escapeHtmlStr(st.name)}">📝 Record</button>
               <button class="btn-danger" style="padding: 6px 8px; font-size: 11px;" onclick="App.promptDeleteStudent('${st.id}', '${this.escapeHtmlStr(st.name).replace(/'/g, "\\'")}')" title="Delete student">🗑️</button>
             </div>
           `;
@@ -11536,9 +10659,7 @@ ${exam.overallRemarks.trim()}
       },
 
       selectStudentFromRoster(idx) {
-        this.currentIndex = idx;
-        this.renderCurrentStudent();
-        this.navTo('tasmee-view');
+        this.openSingleEntryForStudent(idx);
       },
 
       openAddStudentModal(source = null) {
@@ -12881,117 +12002,6 @@ ${exam.overallRemarks.trim()}
   </div>
 
 
-  <!-- ============================================================= -->
-  <!-- IKHTEBAAR PRINTABLE SANAD (CERTIFICATE) MODAL                -->
-  <!-- ============================================================= -->
-  <div class="modal-overlay bottom-sheet-capable" id="ikhtebaar-sanad-modal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 9999; align-items: center; justify-content: center; backdrop-filter: blur(3px); overflow-y: auto; padding: 16px;">
-    <div class="modal-card" style="max-width: 680px; width: 100%; max-height: 94vh; display: flex; flex-direction: column; background: #ffffff; border-radius: var(--radius); padding: 20px; box-shadow: 0 25px 35px -5px rgba(0, 0, 0, 0.3); overflow-y: auto;">
-      <div class="sheet-handle-wrap no-print"><div class="sheet-handle"></div></div>
-      <div class="no-print" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;">
-        <div style="font-weight: 800; font-size: 14px; color: #78350f; display: flex; align-items: center; gap: 6px;">
-          <span>📜</span> Formal Examination Sanad Preview (شهادة الإختبار)
-        </div>
-        <div style="display: flex; gap: 8px;">
-          <button class="btn-primary" style="padding: 6px 14px; font-size: 12px; background: #c69214; border-color: #a1740d;" onclick="App.printIkhtebaarSanad()">
-            🖨️ Print / Save as PDF
-          </button>
-          <button class="btn-icon" style="background: #f1f5f9; color: #475569; width: 28px; height: 28px; border-radius: 50%; border: none; font-size: 14px; cursor: pointer;" onclick="App.closeIkhtebaarSanad()">✕</button>
-        </div>
-      </div>
-
-      <!-- Printable Fatemi Framed Certificate -->
-      <div class="sanad-frame" id="sanad-print-area">
-        <!-- Certificate Shamsah & Heading -->
-        <div style="text-align: center; margin-bottom: 16px;">
-          <div style="font-size: 13px; font-weight: 800; color: #c69214; letter-spacing: 1px;">MSB EDUCATIONAL INSTITUTE • MAHAD AL-ZAHRA</div>
-          <div style="font-size: 11px; color: #6b0f24; font-weight: 700; margin-top: 2px;">معهد الزهراء لحفظ القرآن الكريم • قسم الإختبارات والتسميع</div>
-          <div class="sanad-title-gold" style="margin-top: 10px;">سَنَدُ إِخْتِبَارِ حِفْظِ القُرْآنِ الكَرِيمِ</div>
-          <div style="font-size: 12px; font-weight: 800; color: #1e293b; text-transform: uppercase; letter-spacing: 0.5px;" id="sanad-exam-title">
-            Juz 30 (Amma) Final Ikhtebaar
-          </div>
-        </div>
-
-        <!-- Student Details -->
-        <div style="background: #fdfaf3; border: 1.5px solid #facc15; border-radius: 6px; padding: 12px 16px; margin-bottom: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 12px;">
-          <div>
-            <span style="color: #78350f;">Candidate / الطالب:</span> <strong style="font-size: 14px; color: #1e293b;" id="sanad-std-name">Hakimuddin Electricwala</strong>
-          </div>
-          <div>
-            <span style="color: #78350f;">ITS Number:</span> <strong id="sanad-std-its">50607080</strong>
-          </div>
-          <div>
-            <span style="color: #78350f;">Sanah / Class:</span> <strong id="sanad-std-class">Class 4-B</strong>
-          </div>
-          <div>
-            <span style="color: #78350f;">Date / التاريخ:</span> <strong id="sanad-date-display">19 Nov 2026 • 8 Jumada al-Ukhra 1448 H</strong>
-          </div>
-        </div>
-
-        <!-- Tested Siparahs & Questions Summary -->
-        <div style="margin-bottom: 12px;">
-          <div style="font-size: 11px; font-weight: 800; color: #78350f; margin-bottom: 6px;">EXAMINATION QUESTIONS & RECITAION SCORES:</div>
-          <div id="sanad-questions-summary" style="font-size: 11px; line-height: 1.6; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px 12px; background: #ffffff;"></div>
-        </div>
-
-        <!-- Marks Grid -->
-        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; font-size: 11px; text-align: center;">
-          <div style="border: 1px solid #bbf7d0; background: #f0fdf4; border-radius: 6px; padding: 6px;">
-            <div style="color: #166534;">Recitation (60%)</div>
-            <strong style="font-size: 13px;" id="sanad-recitation-score">10.0</strong>
-          </div>
-          <div style="border: 1px solid #fef08a; background: #fefce8; border-radius: 6px; padding: 6px;">
-            <div style="color: #854d0e;">Makhaarij (20%)</div>
-            <strong style="font-size: 13px;" id="sanad-makhaarij-score">10.0</strong>
-          </div>
-          <div style="border: 1px solid #bae6fd; background: #f0f9ff; border-radius: 6px; padding: 6px;">
-            <div style="color: #0369a1;">Ahkam (20%)</div>
-            <strong style="font-size: 13px;" id="sanad-ahkam-score">10.0</strong>
-          </div>
-          <div style="border: 1.5px solid #22c55e; background: #dcfce7; border-radius: 6px; padding: 6px;">
-            <div style="color: #14532d; font-weight: 700;">Final Composite</div>
-            <strong style="font-size: 14px; color: #15803d;" id="sanad-final-score">10.0 / 10</strong>
-          </div>
-        </div>
-
-        <!-- Merit & Result -->
-        <div style="text-align: center; margin-bottom: 14px; padding: 8px; background: #fdfbf7; border-radius: 6px; border: 1px dashed #c69214;">
-          <span style="font-size: 12px; color: #78350f;">Official Bohra Merit Designation: </span>
-          <strong style="font-size: 15px; color: #15803d; margin-left: 6px;" id="sanad-merit-award">✨ MUMTAZ (ممتاز)</strong>
-          <span style="margin: 0 10px; color: #cbd5e1;">|</span>
-          <span style="font-size: 12px; color: #78350f;">Result: </span>
-          <strong style="font-size: 14px; color: #16a34a;" id="sanad-result-status">PASSED (ناجح ومجاز)</strong>
-        </div>
-
-        <!-- Remarks -->
-        <div style="margin-bottom: 20px; font-size: 11px;">
-          <div style="font-weight: 700; color: #78350f; margin-bottom: 4px;">Examiner Remarks & Du'a:</div>
-          <div style="font-style: italic; color: #334155; line-height: 1.5; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 4px; padding: 8px 10px;" id="sanad-remarks-text">
-            Mubarak! Commendable fluency in Daur.
-          </div>
-        </div>
-
-        <!-- Signatures & Seal -->
-        <div style="display: flex; justify-content: space-between; align-items: flex-end; padding-top: 10px; font-size: 11px;">
-          <div style="text-align: center; width: 180px;">
-            <div style="border-bottom: 1.5px solid #334155; height: 30px;"></div>
-            <div style="margin-top: 4px; font-weight: 700; color: #334155;" id="sanad-examiner-sign">Shaikh Murtaza Zakir</div>
-            <div style="color: var(--text-muted); font-size: 10px;">Mumtahin / Examiner</div>
-          </div>
-          <div style="text-align: center;">
-            <div style="width: 50px; height: 50px; border: 2px dashed #c69214; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #c69214; margin: 0 auto;">
-              ⚜️
-            </div>
-            <div style="font-size: 9px; color: #c69214; font-weight: 700; margin-top: 2px;">MADRASA SEAL</div>
-          </div>
-          <div style="text-align: center; width: 180px;">
-            <div style="border-bottom: 1.5px solid #334155; height: 30px;"></div>
-            <div style="margin-top: 4px; font-weight: 700; color: #334155;">Head Mudarris</div>
-            <div style="color: var(--text-muted); font-size: 10px;">Hifz Department Seal</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <!-- ============================================================= -->
   <!-- CONSOLIDATED DAILY REPORT WHATSAPP MODAL -->
@@ -13138,17 +12148,15 @@ ${exam.overallRemarks.trim()}
 
       <!-- Quick Action Strip -->
       <div style="display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap;">
-        <button type="button" class="btn-primary" style="flex: 1; padding: 7px 10px; font-size: 11px;" onclick="App.sanadJumpToTasmee()">⚡ Quick Tasmee</button>
-        <button type="button" class="btn-secondary" style="flex: 1; padding: 7px 10px; font-size: 11px;" onclick="App.sanadJumpToSingle()">📝 Single Entry</button>
+        <button type="button" class="btn-primary" style="flex: 1; padding: 7px 10px; font-size: 11px;" onclick="App.sanadJumpToSingle()">📝 Record Evaluation</button>
         <button type="button" class="btn-save-wa" style="flex: 1; padding: 7px 10px; font-size: 11px;" onclick="App.sanadOpenConsolidatedWA()">📲 Daily WA</button>
       </div>
 
-      <!-- 5-Tab Navigation Strip -->
+      <!-- 4-Tab Navigation Strip -->
       <div class="analytics-nav" style="margin-bottom: 12px; flex-wrap: wrap; gap: 4px;" id="sanad-tabs-bar">
         <button type="button" class="analytics-tab-btn active" id="sanad-tab-timeline" onclick="App.switchSanadTab('timeline')" style="font-size: 11px; padding: 6px 8px;">📅 Timeline</button>
         <button type="button" class="analytics-tab-btn" id="sanad-tab-attendance" onclick="App.switchSanadTab('attendance')" style="font-size: 11px; padding: 6px 8px;">✓ Attendance</button>
         <button type="button" class="analytics-tab-btn" id="sanad-tab-murajaat" onclick="App.switchSanadTab('murajaat')" style="font-size: 11px; padding: 6px 8px;">📖 Muraja'at</button>
-        <button type="button" class="analytics-tab-btn" id="sanad-tab-ikhtebaar" onclick="App.switchSanadTab('ikhtebaar')" style="font-size: 11px; padding: 6px 8px;">🎓 Ikhtebaar</button>
         <button type="button" class="analytics-tab-btn" id="sanad-tab-remedial" onclick="App.switchSanadTab('remedial')" style="font-size: 11px; padding: 6px 8px;">🎯 Remedial</button>
       </div>
 
@@ -13234,28 +12242,6 @@ ${exam.overallRemarks.trim()}
     </div>
   </div>
 
-  <!-- Keyboard Shortcuts Modal -->
-  <div class="modal-overlay" id="shortcuts-modal" style="display: none;">
-    <div class="modal-card" style="max-width: 420px; text-align: left;">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-        <div style="font-weight: 800; font-size: 16px; color: var(--primary);">⌨️ Classroom Keyboard Shortcuts</div>
-        <button class="btn-icon" style="background: #e2e8f0; color: #000; width: 26px; height: 26px; font-size: 12px;" onclick="App.toggleShortcutsModal()">✕</button>
-      </div>
-      <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 14px;">
-        Grade effortlessly without touching the mouse when pair-evaluating on a laptop:
-      </p>
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 12px; margin-bottom: 18px;">
-        <div style="background: var(--surface-warm); padding: 8px; border-radius: 6px; border: 1px solid var(--border);"><kbd style="background: #fff; padding: 2px 6px; border-radius: 4px; border: 1px solid #cbd5e1; font-weight: 800;">+ / =</kbd> Tanbeeh +1</div>
-        <div style="background: var(--surface-warm); padding: 8px; border-radius: 6px; border: 1px solid var(--border);"><kbd style="background: #fff; padding: 2px 6px; border-radius: 4px; border: 1px solid #cbd5e1; font-weight: 800;">-</kbd> Tanbeeh -1</div>
-        <div style="background: var(--surface-warm); padding: 8px; border-radius: 6px; border: 1px solid var(--border);"><kbd style="background: #fff; padding: 2px 6px; border-radius: 4px; border: 1px solid #cbd5e1; font-weight: 800;">T</kbd> Talqeen +1</div>
-        <div style="background: var(--surface-warm); padding: 8px; border-radius: 6px; border: 1px solid var(--border);"><kbd style="background: #fff; padding: 2px 6px; border-radius: 4px; border: 1px solid #cbd5e1; font-weight: 800;">P / A / E</kbd> Attendance</div>
-        <div style="background: var(--surface-warm); padding: 8px; border-radius: 6px; border: 1px solid var(--border);"><kbd style="background: #fff; padding: 2px 6px; border-radius: 4px; border: 1px solid #cbd5e1; font-weight: 800;">→</kbd> Next Student</div>
-        <div style="background: var(--surface-warm); padding: 8px; border-radius: 6px; border: 1px solid var(--border);"><kbd style="background: #fff; padding: 2px 6px; border-radius: 4px; border: 1px solid #cbd5e1; font-weight: 800;">←</kbd> Prev Student</div>
-        <div style="background: var(--surface-warm); padding: 8px; border-radius: 6px; border: 1px solid var(--border); grid-column: span 2;"><kbd style="background: #fff; padding: 2px 6px; border-radius: 4px; border: 1px solid #cbd5e1; font-weight: 800;">Enter</kbd> Save & Next Student</div>
-      </div>
-      <button class="btn-primary" style="width: 100%;" onclick="App.toggleShortcutsModal()">Close & Continue</button>
-    </div>
-  </div>
 
 
   <!-- Safe Mode / Emergency Startup Error Screen (Prevents white-screen crashes) -->
