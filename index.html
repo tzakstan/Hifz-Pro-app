@@ -819,8 +819,8 @@
         width: 100% !important;
         max-height: 92dvh !important;
         border-radius: 22px 22px 0 0 !important;
-        padding: 10px 16px calc(20px + env(safe-area-inset-bottom)) !important;
-        animation: sheetUp 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+        padding: 10px 16px calc(22px + env(safe-area-inset-bottom)) !important;
+        animation: sheetUp 0.16s cubic-bezier(0.16, 1, 0.3, 1) both;
         transition: transform 0.18s ease-out;
       }
       .modal-overlay.bottom-sheet-capable .sheet-handle-wrap,
@@ -1126,22 +1126,29 @@
     .btn-save-wa:active, .btn-save-next:active { transform: scale(0.98); }
 
     /* Modals & Dialogs */
-    .modal-backdrop {
+    .modal-backdrop,
+    .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.5);
+      background: rgba(28, 25, 23, 0.56);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 100;
+      z-index: 10050 !important;
     }
     .modal-card {
       background: #ffffff;
       border-radius: var(--radius);
       padding: 20px;
       width: 100%;
-      max-width: 420px;
+      max-width: 440px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      position: relative;
+      z-index: 1;
       box-shadow: var(--shadow-lg);
     }
     .modal-title { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
@@ -4931,41 +4938,46 @@
   </main>
 
   <!-- Add Student Modal (Bottom-Sheet Capable on Mobile) -->
-  <div class="modal-backdrop bottom-sheet-capable" id="add-student-modal" style="display: none;">
-    <div class="modal-card">
+  <div class="modal-backdrop bottom-sheet-capable" id="add-student-modal" style="display: none;" onclick="if(event.target===this) App.closeAddStudentModal()">
+    <div class="modal-card" style="display: flex; flex-direction: column; overflow: hidden; max-height: 90dvh; padding: 14px 18px 18px;">
       <div class="sheet-handle-wrap"><div class="sheet-handle"></div></div>
-      <div class="modal-title">Add New Student</div>
-      <div class="form-group" style="margin-bottom: 8px;">
-        <label class="form-label">Student Full Name</label>
-        <input type="text" id="new-std-name" class="form-input" placeholder="e.g. Ali Mohammed">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid #f1f5f9; flex-shrink: 0;">
+        <div class="modal-title" style="margin-bottom: 0;">Add New Student</div>
+        <button type="button" class="btn-icon" style="background: #f1f5f9; color: #1c1917; width: 32px; height: 32px; font-size: 14px;" onclick="App.closeAddStudentModal()" aria-label="Close">✕</button>
       </div>
-      <div class="form-row" style="grid-template-columns: 1fr 1fr; margin-bottom: 8px;">
-        <div class="form-group">
-          <label class="form-label">Class & Division</label>
-          <input type="text" id="new-std-class" class="form-input" value="4-B">
+      <div style="flex: 1; overflow-y: auto; padding-right: 2px; min-height: 0;">
+        <div class="form-group" style="margin-bottom: 8px;">
+          <label class="form-label">Student Full Name</label>
+          <input type="text" id="new-std-name" class="form-input" placeholder="e.g. Ali Mohammed">
         </div>
-        <div class="form-group">
-          <label class="form-label">ITS Number (8 digits)</label>
-          <input type="text" id="new-std-its" class="form-input" placeholder="30491899" maxlength="8" inputmode="numeric" pattern="[0-9]*">
+        <div class="form-row" style="grid-template-columns: 1fr 1fr; margin-bottom: 8px;">
+          <div class="form-group">
+            <label class="form-label">Class & Division</label>
+            <input type="text" id="new-std-class" class="form-input" value="4-B">
+          </div>
+          <div class="form-group">
+            <label class="form-label">ITS Number (8 digits)</label>
+            <input type="text" id="new-std-its" class="form-input" placeholder="30491899" maxlength="8" inputmode="numeric" pattern="[0-9]*">
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom: 8px;">
+          <label class="form-label">Guardian Mobile (for WhatsApp)</label>
+          <input type="tel" id="new-std-phone" class="form-input" placeholder="919876543210">
+        </div>
+        <div class="form-row" style="grid-template-columns: 1fr 1fr; margin-bottom: 12px;">
+          <div class="form-group">
+            <label class="form-label">Current Juz</label>
+            <input type="number" id="new-std-juz" class="form-input" value="1" min="1" max="30" inputmode="numeric">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Current Page</label>
+            <input type="number" id="new-std-page" class="form-input" value="1" min="1" max="604" inputmode="numeric">
+          </div>
         </div>
       </div>
-      <div class="form-group" style="margin-bottom: 8px;">
-        <label class="form-label">Guardian Mobile (for WhatsApp)</label>
-        <input type="tel" id="new-std-phone" class="form-input" placeholder="919876543210">
-      </div>
-      <div class="form-row" style="grid-template-columns: 1fr 1fr; margin-bottom: 16px;">
-        <div class="form-group">
-          <label class="form-label">Current Juz</label>
-          <input type="number" id="new-std-juz" class="form-input" value="1" min="1" max="30" inputmode="numeric">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Current Page</label>
-          <input type="number" id="new-std-page" class="form-input" value="1" min="1" max="604" inputmode="numeric">
-        </div>
-      </div>
-      <div class="modal-actions">
-        <button class="btn-secondary" onclick="App.closeAddStudentModal()">Cancel</button>
-        <button class="btn-primary" onclick="App.saveNewStudent()">Add to Class</button>
+      <div class="modal-actions" style="flex-shrink: 0; border-top: 1px solid #f1f5f9; padding-top: 12px; margin-top: 6px; padding-bottom: env(safe-area-inset-bottom); background: #ffffff;">
+        <button type="button" class="btn-secondary" onclick="App.closeAddStudentModal()">Cancel</button>
+        <button type="button" class="btn-primary" id="btn-save-new-student" onclick="App.saveNewStudent()" style="font-weight: 800; padding: 10px 20px;">✓ Save Student</button>
       </div>
     </div>
   </div>
@@ -11592,6 +11604,8 @@ ${exam.overallRemarks.trim()}
         this.renderAttendanceRoster();
         this.renderInboundMessages();
         this.updateDashboardKPIs();
+        if (typeof this.renderDashboardCollapsibleLists === 'function') this.renderDashboardCollapsibleLists();
+        if (typeof this.updateDashboardAmbientAura === 'function') this.updateDashboardAmbientAura();
 
         if (this.backendConnected) {
           this.syncToBackend();
