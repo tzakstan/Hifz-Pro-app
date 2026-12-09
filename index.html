@@ -2356,6 +2356,8 @@
       border: 1px solid rgba(198, 146, 20, 0.55) !important;
       box-shadow: 0 1px 4px rgba(73, 0, 18, 0.05);
       font-weight: 700;
+      white-space: nowrap !important;
+      flex-shrink: 0;
     }
     header#main-header .network-badge.net-online {
       background: #ecfdf5 !important;
@@ -2392,6 +2394,15 @@
     .action-tile.primary-tile .action-title {
       font-family: var(--font-display);
       letter-spacing: -0.01em;
+      color: #ffffff !important;
+    }
+    .action-tile.primary-tile .action-desc {
+      color: rgba(255, 255, 255, 0.88) !important;
+    }
+    .action-tile.primary-tile .action-icon {
+      background: rgba(255, 255, 255, 0.16) !important;
+      color: #fdc348 !important;
+      border: 1px solid rgba(253, 195, 72, 0.35);
     }
 
     /* Stitch Pill CTAs & Section Switchers */
